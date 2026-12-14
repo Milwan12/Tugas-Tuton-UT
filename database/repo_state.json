@@ -8,8 +8,20 @@
     "id": "root",
     "name": "Database Utama",
     "type": "folder",
-    "children": [
-      {
+    "children": []
+  },
+  "trashItems": [
+    {
+      "trashId": "trash-1797280095237-ogla",
+      "deletedAt": "2026-12-14T20:28:15.237Z",
+      "originalParentId": "root",
+      "originalPathIds": [
+        "root"
+      ],
+      "originalPathNames": [
+        "Database Utama"
+      ],
+      "node": {
         "id": "folder-1797279371101-8p9k2",
         "name": "Tuton_Semester-1",
         "type": "folder",
@@ -260,18 +272,17 @@
           }
         ]
       }
-    ]
-  },
-  "trashItems": [],
+    }
+  ],
   "activeCurriculum": {
     "label": "Tuton_Semester-1",
     "semesterNumber": 1,
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Membuka Penjelajah Database Tugas",
+    "action": "Memindahkan \"Tuton_Semester-1\" ke Sampah",
     "device": "Laptop Windows",
-    "updatedAt": 1797280091592
+    "updatedAt": 1797280095237
   },
   "latestNavigation": {
     "currentPathIds": [
@@ -280,5 +291,5 @@
     "activeTab": "database",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797280091592
+  "updatedAt": 1797280095237
 }
