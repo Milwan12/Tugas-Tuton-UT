@@ -267,17 +267,16 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Membuka direktori \"Tuton_Semester-1\"",
+    "action": "Membuka folder \"Database Utama\"",
     "device": "HP Android",
-    "updatedAt": 1797257230594
+    "updatedAt": 1797257256073
   },
   "latestNavigation": {
     "currentPathIds": [
-      "root",
-      "tuton-sem-1"
+      "root"
     ],
     "activeTab": "database",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797257230594
+  "updatedAt": 1797257256073
 }
