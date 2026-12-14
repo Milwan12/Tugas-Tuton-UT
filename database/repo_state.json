@@ -100,8 +100,32 @@
                     "size": 233480,
                     "course": "Pendidikan Kewarganegaraan_MKWN4109",
                     "githubPath": "database/files/file-1797279390010-cw7qp_MILWAN-Tugas_1.pdf"
+                  },
+                  {
+                    "id": "file-1797279393463-l6y94",
+                    "name": "MILWAN-Tugas_2.pdf",
+                    "type": "file",
+                    "ext": "pdf",
+                    "size": 315035,
+                    "course": "Pendidikan Kewarganegaraan_MKWN4109",
+                    "githubPath": "database/files/file-1797279393463-l6y94_MILWAN-Tugas_2.pdf"
+                  },
+                  {
+                    "id": "file-1797279396751-b661n",
+                    "name": "MILWAN-Tugas_3.pdf",
+                    "type": "file",
+                    "ext": "pdf",
+                    "size": 233298,
+                    "course": "Pendidikan Kewarganegaraan_MKWN4109",
+                    "githubPath": "database/files/file-1797279396751-b661n_MILWAN-Tugas_3.pdf"
                   }
                 ]
+              },
+              {
+                "id": "folder-1797279399553-6wqfa",
+                "name": "Pancasila_MKWN4110",
+                "type": "folder",
+                "children": []
               }
             ]
           }
@@ -116,16 +140,16 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Mengosongkan seluruh folder Sampah",
+    "action": "Membuka Penjelajah Database Tugas",
     "device": "Laptop Windows",
-    "updatedAt": 1797279395628
+    "updatedAt": 1797279399577
   },
   "latestNavigation": {
     "currentPathIds": [
       "root"
     ],
-    "activeTab": "trash",
+    "activeTab": "database",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797279395628
+  "updatedAt": 1797279399577
 }
