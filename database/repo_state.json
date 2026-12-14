@@ -260,6 +260,50 @@
             ]
           }
         ]
+      },
+      {
+        "id": "tuton-sem-2-1797280230103",
+        "name": "Tuton_Semester-2",
+        "type": "folder",
+        "children": [
+          {
+            "id": "tugas-tuton-sem-2-1797280230103",
+            "name": "Tugas_Tuton",
+            "type": "folder",
+            "children": [
+              {
+                "id": "mk-fsih4104-1797280230103-fbg",
+                "name": "Hukum Perdata_FSIH4104",
+                "type": "folder",
+                "children": []
+              },
+              {
+                "id": "mk-fsih4105-1797280230103-n0h",
+                "name": "Hukum Pidana_FSIH4105",
+                "type": "folder",
+                "children": []
+              },
+              {
+                "id": "mk-fsih4106-1797280230103-imq",
+                "name": "Hukum Tata Negara_FSIH4106",
+                "type": "folder",
+                "children": []
+              },
+              {
+                "id": "mk-fsih4107-1797280230103-ojc",
+                "name": "Hukum Administrasi Negara_FSIH4107",
+                "type": "folder",
+                "children": []
+              },
+              {
+                "id": "mk-mkdi4203-1797280230103-uhs",
+                "name": "Kewirausahaan di Era Digital_MKDI4203",
+                "type": "folder",
+                "children": []
+              }
+            ]
+          }
+        ]
       }
     ]
   },
@@ -533,16 +577,18 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Mengunggah folder \"Format_UT-S1\" (21 berkas)",
+    "action": "Menyiapkan struktur folder Tuton_Semester-2 (5 MK baru)",
     "device": "Laptop Windows",
-    "updatedAt": 1797280173985
+    "updatedAt": 1797280230104
   },
   "latestNavigation": {
     "currentPathIds": [
-      "root"
+      "root",
+      "tuton-sem-2-1797280230103",
+      "tugas-tuton-sem-2-1797280230103"
     ],
     "activeTab": "database",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797280173985
+  "updatedAt": 1797280230104
 }
