@@ -325,16 +325,16 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Mengubah nama folder \"Tuton_Semester-1\" menjadi \"Tuton_Semester-1\"",
+    "action": "Membuka Folder Sampah",
     "device": "Laptop Windows",
-    "updatedAt": 1797279501135
+    "updatedAt": 1797279508900
   },
   "latestNavigation": {
     "currentPathIds": [
       "root"
     ],
-    "activeTab": "database",
+    "activeTab": "trash",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797279501135
+  "updatedAt": 1797279508900
 }
