@@ -595,17 +595,18 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Membuka direktori \"Tuton_Semester-2\"",
+    "action": "Menyiapkan struktur folder Tuton_Semester-2 (0 MK baru)",
     "device": "Laptop Windows",
-    "updatedAt": 1797254858425
+    "updatedAt": 1797254887431
   },
   "latestNavigation": {
     "currentPathIds": [
       "root",
-      "tuton-sem-2-1797254821775"
+      "tuton-sem-2-1797254821775",
+      "tugas-tuton-sem-2-1797254821775"
     ],
     "activeTab": "database",
     "selectedCertSemester": 2
   },
-  "updatedAt": 1797254858425
+  "updatedAt": 1797254887431
 }
