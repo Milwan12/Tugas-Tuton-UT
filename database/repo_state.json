@@ -267,9 +267,9 @@
     "semesterNum": 1
   },
   "lastActivity": {
-    "action": "Inisialisasi Database Utama di GitHub Repository",
+    "action": "Menghubungkan perangkat Laptop Windows ke GitHub",
     "device": "Laptop Windows",
-    "updatedAt": 1797253996365
+    "updatedAt": 1797253999492
   },
   "latestNavigation": {
     "currentPathIds": [
@@ -278,5 +278,5 @@
     "activeTab": "database",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797253996365
+  "updatedAt": 1797253999492
 }
