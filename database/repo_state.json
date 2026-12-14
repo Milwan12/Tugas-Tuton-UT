@@ -8,7 +8,260 @@
     "id": "root",
     "name": "Database Utama",
     "type": "folder",
-    "children": []
+    "children": [
+      {
+        "id": "folder-1797254060054-e1hob",
+        "name": "Format_UT-S1",
+        "type": "folder",
+        "children": [
+          {
+            "id": "folder-1797254060054-75kkl",
+            "name": "Tugas_Tuton",
+            "type": "folder",
+            "children": [
+              {
+                "id": "folder-1797254060054-q6qzp",
+                "name": "Sistem Hukum Indonesia_FSIH4102",
+                "type": "folder",
+                "children": [
+                  {
+                    "id": "file-1797254060054-ynclo",
+                    "name": "MILWAN-Tugas_1.pdf",
+                    "type": "file",
+                    "ext": "pdf",
+                    "size": 287582,
+                    "course": "Sistem Hukum Indonesia_FSIH4102",
+                    "githubPath": "database/files/file-1797254060054-ynclo_MILWAN-Tugas_1.pdf"
+                  },
+                  {
+                    "id": "file-1797254063209-tlpro",
+                    "name": "MILWAN-Tugas_2.pdf",
+                    "type": "file",
+                    "ext": "pdf",
+                    "size": 277515,
+                    "course": "Sistem Hukum Indonesia_FSIH4102",
+                    "githubPath": "database/files/file-1797254063209-tlpro_MILWAN-Tugas_2.pdf"
+                  },
+                  {
+                    "id": "file-1797254066239-ririw",
+                    "name": "MILWAN-Tugas_3.pdf",
+                    "type": "file",
+                    "ext": "pdf",
+                    "size": 239063,
+                    "course": "Sistem Hukum Indonesia_FSIH4102",
+                    "githubPath": "database/files/file-1797254066239-ririw_MILWAN-Tugas_3.pdf"
+                  }
+                ]
+              },
+              {
+                "id": "folder-1797254069354-lf69u",
+                "name": "Pengantar Ilmu Hukum_FSIH4101",
+                "type": "folder",
+                "children": [
+                  {
+                    "id": "file-1797254069354-efa05",
+                    "name": "MILWAN-Tugas_1.pdf",
+                    "type": "file",
+                    "ext": "pdf",
+                    "size": 237934,
+                    "course": "Pengantar Ilmu Hukum_FSIH4101",
+                    "githubPath": "database/files/file-1797254069354-efa05_MILWAN-Tugas_1.pdf"
+                  },
+                  {
+                    "id": "file-1797254072529-ul7oo",
+                    "name": "MILWAN-Tugas_2.pdf",
+                    "type": "file",
+                    "ext": "pdf",
+                    "size": 300118,
+                    "course": "Pengantar Ilmu Hukum_FSIH4101",
+                    "githubPath": "database/files/file-1797254072529-ul7oo_MILWAN-Tugas_2.pdf"
+                  },
+                  {
+                    "id": "file-1797254076783-025jn",
+                    "name": "MILWAN-Tugas_3.pdf",
+                    "type": "file",
+                    "ext": "pdf",
+                    "size": 414417,
+                    "course": "Pengantar Ilmu Hukum_FSIH4101",
+                    "githubPath": "database/files/file-1797254076783-025jn_MILWAN-Tugas_3.pdf"
+                  }
+                ]
+              },
+              {
+                "id": "folder-1797254080572-37ced",
+                "name": "Pendidikan Kewarganegaraan_MKWN4109",
+                "type": "folder",
+                "children": [
+                  {
+                    "id": "file-1797254080572-lil8n",
+                    "name": "MILWAN-Tugas_1.pdf",
+                    "type": "file",
+                    "ext": "pdf",
+                    "size": 233480,
+                    "course": "Pendidikan Kewarganegaraan_MKWN4109",
+                    "githubPath": "database/files/file-1797254080572-lil8n_MILWAN-Tugas_1.pdf"
+                  },
+                  {
+                    "id": "file-1797254083942-fy1s1",
+                    "name": "MILWAN-Tugas_2.pdf",
+                    "type": "file",
+                    "ext": "pdf",
+                    "size": 315035,
+                    "course": "Pendidikan Kewarganegaraan_MKWN4109",
+                    "githubPath": "database/files/file-1797254083942-fy1s1_MILWAN-Tugas_2.pdf"
+                  },
+                  {
+                    "id": "file-1797254087413-f83sw",
+                    "name": "MILWAN-Tugas_3.pdf",
+                    "type": "file",
+                    "ext": "pdf",
+                    "size": 233298,
+                    "course": "Pendidikan Kewarganegaraan_MKWN4109",
+                    "githubPath": "database/files/file-1797254087413-f83sw_MILWAN-Tugas_3.pdf"
+                  }
+                ]
+              },
+              {
+                "id": "folder-1797254089890-acj3i",
+                "name": "Pancasila_MKWN4110",
+                "type": "folder",
+                "children": [
+                  {
+                    "id": "file-1797254089890-esnak",
+                    "name": "MILWAN-Tugas_1.docx",
+                    "type": "file",
+                    "ext": "docx",
+                    "size": 24521,
+                    "course": "Pancasila_MKWN4110",
+                    "githubPath": "database/files/file-1797254089890-esnak_MILWAN-Tugas_1.docx"
+                  },
+                  {
+                    "id": "file-1797254092451-xgpp3",
+                    "name": "MILWAN-Tugas_2.pdf",
+                    "type": "file",
+                    "ext": "pdf",
+                    "size": 333524,
+                    "course": "Pancasila_MKWN4110",
+                    "githubPath": "database/files/file-1797254092451-xgpp3_MILWAN-Tugas_2.pdf"
+                  },
+                  {
+                    "id": "file-1797254095542-k0gtd",
+                    "name": "MILWAN-Tugas_3.pdf",
+                    "type": "file",
+                    "ext": "pdf",
+                    "size": 306491,
+                    "course": "Pancasila_MKWN4110",
+                    "githubPath": "database/files/file-1797254095542-k0gtd_MILWAN-Tugas_3.pdf"
+                  }
+                ]
+              },
+              {
+                "id": "folder-1797254099181-c76zt",
+                "name": "PAI_MKWN4101",
+                "type": "folder",
+                "children": [
+                  {
+                    "id": "file-1797254099181-374l8",
+                    "name": "MILWAN-Tugas_1.pdf",
+                    "type": "file",
+                    "ext": "pdf",
+                    "size": 438971,
+                    "course": "PAI_MKWN4101",
+                    "githubPath": "database/files/file-1797254099181-374l8_MILWAN-Tugas_1.pdf"
+                  },
+                  {
+                    "id": "file-1797254102628-vmgjy",
+                    "name": "MILWAN-Tugas_2.pdf",
+                    "type": "file",
+                    "ext": "pdf",
+                    "size": 305404,
+                    "course": "PAI_MKWN4101",
+                    "githubPath": "database/files/file-1797254102628-vmgjy_MILWAN-Tugas_2.pdf"
+                  },
+                  {
+                    "id": "file-1797254105656-ztsds",
+                    "name": "MILWAN-Tugas_3.png",
+                    "type": "file",
+                    "ext": "png",
+                    "size": 4572835,
+                    "course": "PAI_MKWN4101",
+                    "githubPath": "database/files/file-1797254105656-ztsds_MILWAN-Tugas_3.png"
+                  }
+                ]
+              },
+              {
+                "id": "folder-1797254110608-z8bmg",
+                "name": "Ilmu Negara_FSIH4103",
+                "type": "folder",
+                "children": [
+                  {
+                    "id": "file-1797254110608-m04ig",
+                    "name": "MILWAN-Tugas_1.pdf",
+                    "type": "file",
+                    "ext": "pdf",
+                    "size": 412254,
+                    "course": "Ilmu Negara_FSIH4103",
+                    "githubPath": "database/files/file-1797254110608-m04ig_MILWAN-Tugas_1.pdf"
+                  },
+                  {
+                    "id": "file-1797254114310-97f16",
+                    "name": "MILWAN-Tugas_2.pdf",
+                    "type": "file",
+                    "ext": "pdf",
+                    "size": 329442,
+                    "course": "Ilmu Negara_FSIH4103",
+                    "githubPath": "database/files/file-1797254114310-97f16_MILWAN-Tugas_2.pdf"
+                  },
+                  {
+                    "id": "file-1797254117533-7go8k",
+                    "name": "MILWAN-Tugas_3.pdf",
+                    "type": "file",
+                    "ext": "pdf",
+                    "size": 243001,
+                    "course": "Ilmu Negara_FSIH4103",
+                    "githubPath": "database/files/file-1797254117533-7go8k_MILWAN-Tugas_3.pdf"
+                  }
+                ]
+              },
+              {
+                "id": "folder-1797254120445-ovyqc",
+                "name": "BAHASA INDONESIA_MKWN4108",
+                "type": "folder",
+                "children": [
+                  {
+                    "id": "file-1797254120445-plrvf",
+                    "name": "MILWAN-Tugas_1.pdf",
+                    "type": "file",
+                    "ext": "pdf",
+                    "size": 500806,
+                    "course": "BAHASA INDONESIA_MKWN4108",
+                    "githubPath": "database/files/file-1797254120445-plrvf_MILWAN-Tugas_1.pdf"
+                  },
+                  {
+                    "id": "file-1797254123937-2l9cr",
+                    "name": "MILWAN-Tugas_2.pdf",
+                    "type": "file",
+                    "ext": "pdf",
+                    "size": 384118,
+                    "course": "BAHASA INDONESIA_MKWN4108",
+                    "githubPath": "database/files/file-1797254123937-2l9cr_MILWAN-Tugas_2.pdf"
+                  },
+                  {
+                    "id": "file-1797254127778-jsyl3",
+                    "name": "MILWAN-Tugas_3.pdf",
+                    "type": "file",
+                    "ext": "pdf",
+                    "size": 342871,
+                    "course": "BAHASA INDONESIA_MKWN4108",
+                    "githubPath": "database/files/file-1797254127778-jsyl3_MILWAN-Tugas_3.pdf"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   "trashItems": [
     {
@@ -278,9 +531,9 @@
     "semesterNum": 1
   },
   "lastActivity": {
-    "action": "Memindahkan \"Tuton_Semester-1\" ke Sampah",
+    "action": "Mengunggah folder \"Format_UT-S1\" (21 berkas)",
     "device": "Laptop Windows",
-    "updatedAt": 1797254011252
+    "updatedAt": 1797254130955
   },
   "latestNavigation": {
     "currentPathIds": [
@@ -289,5 +542,5 @@
     "activeTab": "database",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797254011252
+  "updatedAt": 1797254130955
 }
