@@ -267,16 +267,17 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Mereset seluruh database ke bawaan Tuton_Semester-1",
+    "action": "Membuka direktori \"Tuton_Semester-1\"",
     "device": "HP Android",
-    "updatedAt": 1797257222424
+    "updatedAt": 1797257230594
   },
   "latestNavigation": {
     "currentPathIds": [
-      "root"
+      "root",
+      "tuton-sem-1"
     ],
     "activeTab": "database",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797257222424
+  "updatedAt": 1797257230594
 }
