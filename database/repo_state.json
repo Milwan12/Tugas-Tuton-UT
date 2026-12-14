@@ -270,16 +270,16 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Memeriksa kelengkapan Tuton Semester 1",
+    "action": "Membuka Penjelajah Database Tugas",
     "device": "Laptop Windows",
-    "updatedAt": 1797255040913
+    "updatedAt": 1797255065337
   },
   "latestNavigation": {
     "currentPathIds": [
       "root"
     ],
-    "activeTab": "certificate",
+    "activeTab": "database",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797255040913
+  "updatedAt": 1797255065337
 }
