@@ -321,21 +321,22 @@
     }
   ],
   "activeCurriculum": {
-    "label": "Tuton_Semester-2",
-    "semesterNumber": 2,
+    "label": "Tuton_Semester-1",
+    "semesterNumber": 1,
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Menghubungkan perangkat HP Android ke GitHub",
+    "action": "Membuka direktori \"Tuton_Semester-1\"",
     "device": "HP Android",
-    "updatedAt": 1797256511937
+    "updatedAt": 1797256527917
   },
   "latestNavigation": {
     "currentPathIds": [
-      "root"
+      "root",
+      "folder-1797254060054-e1hob"
     ],
     "activeTab": "database",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797256511937
+  "updatedAt": 1797256527917
 }
