@@ -326,16 +326,16 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Membuka Status Tuton & Surat Semester 2",
+    "action": "Membuka Penjelajah Database Tugas",
     "device": "Laptop Windows",
-    "updatedAt": 1797256441628
+    "updatedAt": 1797256449450
   },
   "latestNavigation": {
     "currentPathIds": [
       "root"
     ],
-    "activeTab": "certificate",
-    "selectedCertSemester": 2
+    "activeTab": "database",
+    "selectedCertSemester": 1
   },
-  "updatedAt": 1797256441628
+  "updatedAt": 1797256449450
 }
