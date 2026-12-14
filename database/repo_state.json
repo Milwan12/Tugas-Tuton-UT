@@ -260,6 +260,50 @@
             ]
           }
         ]
+      },
+      {
+        "id": "tuton-sem-2-1797256556412",
+        "name": "Tuton_Semester-2",
+        "type": "folder",
+        "children": [
+          {
+            "id": "tugas-tuton-sem-2-1797256556412",
+            "name": "Tugas_Tuton",
+            "type": "folder",
+            "children": [
+              {
+                "id": "mk-fsih4104-1797256556412-ldb",
+                "name": "Hukum Perdata_FSIH4104",
+                "type": "folder",
+                "children": []
+              },
+              {
+                "id": "mk-fsih4105-1797256556412-cin",
+                "name": "Hukum Pidana_FSIH4105",
+                "type": "folder",
+                "children": []
+              },
+              {
+                "id": "mk-fsih4106-1797256556412-tip",
+                "name": "Hukum Tata Negara_FSIH4106",
+                "type": "folder",
+                "children": []
+              },
+              {
+                "id": "mk-fsih4107-1797256556412-59l",
+                "name": "Hukum Administrasi Negara_FSIH4107",
+                "type": "folder",
+                "children": []
+              },
+              {
+                "id": "mk-mkdi4203-1797256556412-dxr",
+                "name": "Kewirausahaan di Era Digital_MKDI4203",
+                "type": "folder",
+                "children": []
+              }
+            ]
+          }
+        ]
       }
     ]
   },
@@ -326,16 +370,18 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Membuka folder \"Database Utama\"",
+    "action": "Menyiapkan struktur folder Tuton_Semester-2 (5 MK baru)",
     "device": "HP Android",
-    "updatedAt": 1797256542689
+    "updatedAt": 1797256556412
   },
   "latestNavigation": {
     "currentPathIds": [
-      "root"
+      "root",
+      "tuton-sem-2-1797256556412",
+      "tugas-tuton-sem-2-1797256556412"
     ],
     "activeTab": "database",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797256542689
+  "updatedAt": 1797256556412
 }
