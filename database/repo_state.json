@@ -326,16 +326,16 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Memindahkan \"Tuton_Semester-2\" ke Sampah",
+    "action": "Membuka Status Tuton & Surat Semester 2",
     "device": "Laptop Windows",
-    "updatedAt": 1797256436994
+    "updatedAt": 1797256441628
   },
   "latestNavigation": {
     "currentPathIds": [
       "root"
     ],
-    "activeTab": "database",
+    "activeTab": "certificate",
     "selectedCertSemester": 2
   },
-  "updatedAt": 1797256436994
+  "updatedAt": 1797256441628
 }
