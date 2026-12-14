@@ -260,8 +260,21 @@
             ]
           }
         ]
-      },
-      {
+      }
+    ]
+  },
+  "trashItems": [
+    {
+      "trashId": "trash-1797254663097-e6p9",
+      "deletedAt": "2026-12-14T13:24:23.097Z",
+      "originalParentId": "root",
+      "originalPathIds": [
+        "root"
+      ],
+      "originalPathNames": [
+        "Database Utama"
+      ],
+      "node": {
         "id": "file-1797254647663-gitwb",
         "name": "MILWAN-Tugas_1.pdf_INFO (1).txt",
         "type": "file",
@@ -270,9 +283,7 @@
         "course": "Unggahan Umum",
         "githubPath": "database/files/file-1797254647663-gitwb_MILWAN-Tugas_1.pdf_INFO__1_.txt"
       }
-    ]
-  },
-  "trashItems": [
+    },
     {
       "trashId": "trash-1797254011251-ux4d",
       "deletedAt": "2026-12-14T13:13:31.251Z",
@@ -540,9 +551,9 @@
     "semesterNum": 1
   },
   "lastActivity": {
-    "action": "Mengunggah 1 berkas (MILWAN-Tugas_1.pdf_INFO (1).txt) ke \"Database Utama\"",
-    "device": "HP Android",
-    "updatedAt": 1797254650255
+    "action": "Memindahkan \"MILWAN-Tugas_1.pdf_INFO (1).txt\" ke Sampah",
+    "device": "Laptop Windows",
+    "updatedAt": 1797254663098
   },
   "latestNavigation": {
     "currentPathIds": [
@@ -551,5 +562,5 @@
     "activeTab": "database",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797254650255
+  "updatedAt": 1797254663098
 }
