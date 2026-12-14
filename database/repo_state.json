@@ -572,21 +572,21 @@
     }
   ],
   "activeCurriculum": {
-    "label": "Tuton_Semester-2",
-    "semesterNumber": 2,
+    "label": "Tuton_Semester-1",
+    "semesterNumber": 1,
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Mengubah nama folder \"Format_UT-S1\" menjadi \"Tuton_Semester-1\"",
+    "action": "Mengubah nama folder \"Tuton_Semester-1\" menjadi \"Tuton_Semester-1\"",
     "device": "Laptop Windows",
-    "updatedAt": 1797280247417
+    "updatedAt": 1797280249387
   },
   "latestNavigation": {
     "currentPathIds": [
       "root"
     ],
     "activeTab": "database",
-    "selectedCertSemester": 2
+    "selectedCertSemester": 1
   },
-  "updatedAt": 1797280247417
+  "updatedAt": 1797280249387
 }
