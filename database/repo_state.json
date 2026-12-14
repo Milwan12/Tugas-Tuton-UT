@@ -269,18 +269,19 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Membuka direktori \"Tugas_Tuton\"",
+    "action": "Membuka direktori \"BAHASA INDONESIA_MKWN4108\"",
     "device": "Laptop Windows",
-    "updatedAt": 1797279453806
+    "updatedAt": 1797279456190
   },
   "latestNavigation": {
     "currentPathIds": [
       "root",
       "folder-1797279371101-8p9k2",
-      "folder-1797279371101-wrnyu"
+      "folder-1797279371101-wrnyu",
+      "folder-1797279430735-6i8s5"
     ],
     "activeTab": "database",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797279453806
+  "updatedAt": 1797279456190
 }
