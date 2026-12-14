@@ -11,7 +11,7 @@
     "children": [
       {
         "id": "folder-1797254060054-e1hob",
-        "name": "Format_UT-S1",
+        "name": "Tuton_Semester-1",
         "type": "folder",
         "children": [
           {
@@ -595,9 +595,9 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Membuka folder \"Database Utama\"",
+    "action": "Mengubah nama folder \"Format_UT-S1\" menjadi \"Tuton_Semester-1\"",
     "device": "Laptop Windows",
-    "updatedAt": 1797254893064
+    "updatedAt": 1797254907129
   },
   "latestNavigation": {
     "currentPathIds": [
@@ -606,5 +606,5 @@
     "activeTab": "database",
     "selectedCertSemester": 2
   },
-  "updatedAt": 1797254893064
+  "updatedAt": 1797254907129
 }
