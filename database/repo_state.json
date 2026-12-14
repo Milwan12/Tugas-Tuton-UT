@@ -125,6 +125,108 @@
                 "id": "folder-1797279399553-6wqfa",
                 "name": "Pancasila_MKWN4110",
                 "type": "folder",
+                "children": [
+                  {
+                    "id": "file-1797279399553-3cyxi",
+                    "name": "MILWAN-Tugas_1.docx",
+                    "type": "file",
+                    "ext": "docx",
+                    "size": 24521,
+                    "course": "Pancasila_MKWN4110",
+                    "githubPath": "database/files/file-1797279399553-3cyxi_MILWAN-Tugas_1.docx"
+                  },
+                  {
+                    "id": "file-1797279402279-g85xe",
+                    "name": "MILWAN-Tugas_2.pdf",
+                    "type": "file",
+                    "ext": "pdf",
+                    "size": 333524,
+                    "course": "Pancasila_MKWN4110",
+                    "githubPath": "database/files/file-1797279402279-g85xe_MILWAN-Tugas_2.pdf"
+                  },
+                  {
+                    "id": "file-1797279405502-s2nhh",
+                    "name": "MILWAN-Tugas_3.pdf",
+                    "type": "file",
+                    "ext": "pdf",
+                    "size": 306491,
+                    "course": "Pancasila_MKWN4110",
+                    "githubPath": "database/files/file-1797279405502-s2nhh_MILWAN-Tugas_3.pdf"
+                  }
+                ]
+              },
+              {
+                "id": "folder-1797279408445-7st09",
+                "name": "PAI_MKWN4101",
+                "type": "folder",
+                "children": [
+                  {
+                    "id": "file-1797279408445-m6kzr",
+                    "name": "MILWAN-Tugas_1.pdf",
+                    "type": "file",
+                    "ext": "pdf",
+                    "size": 438971,
+                    "course": "PAI_MKWN4101",
+                    "githubPath": "database/files/file-1797279408445-m6kzr_MILWAN-Tugas_1.pdf"
+                  },
+                  {
+                    "id": "file-1797279411538-7gszi",
+                    "name": "MILWAN-Tugas_2.pdf",
+                    "type": "file",
+                    "ext": "pdf",
+                    "size": 305404,
+                    "course": "PAI_MKWN4101",
+                    "githubPath": "database/files/file-1797279411538-7gszi_MILWAN-Tugas_2.pdf"
+                  },
+                  {
+                    "id": "file-1797279414696-rumu7",
+                    "name": "MILWAN-Tugas_3.png",
+                    "type": "file",
+                    "ext": "png",
+                    "size": 4572835,
+                    "course": "PAI_MKWN4101",
+                    "githubPath": "database/files/file-1797279414696-rumu7_MILWAN-Tugas_3.png"
+                  }
+                ]
+              },
+              {
+                "id": "folder-1797279420486-j02m9",
+                "name": "Ilmu Negara_FSIH4103",
+                "type": "folder",
+                "children": [
+                  {
+                    "id": "file-1797279420486-wk7nk",
+                    "name": "MILWAN-Tugas_1.pdf",
+                    "type": "file",
+                    "ext": "pdf",
+                    "size": 412254,
+                    "course": "Ilmu Negara_FSIH4103",
+                    "githubPath": "database/files/file-1797279420486-wk7nk_MILWAN-Tugas_1.pdf"
+                  },
+                  {
+                    "id": "file-1797279424118-r0xr4",
+                    "name": "MILWAN-Tugas_2.pdf",
+                    "type": "file",
+                    "ext": "pdf",
+                    "size": 329442,
+                    "course": "Ilmu Negara_FSIH4103",
+                    "githubPath": "database/files/file-1797279424118-r0xr4_MILWAN-Tugas_2.pdf"
+                  },
+                  {
+                    "id": "file-1797279427250-8epcu",
+                    "name": "MILWAN-Tugas_3.pdf",
+                    "type": "file",
+                    "ext": "pdf",
+                    "size": 243001,
+                    "course": "Ilmu Negara_FSIH4103",
+                    "githubPath": "database/files/file-1797279427250-8epcu_MILWAN-Tugas_3.pdf"
+                  }
+                ]
+              },
+              {
+                "id": "folder-1797279430735-6i8s5",
+                "name": "BAHASA INDONESIA_MKWN4108",
+                "type": "folder",
                 "children": []
               }
             ]
@@ -140,16 +242,17 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Membuka Penjelajah Database Tugas",
+    "action": "Membuka direktori \"Format_UT-S1\"",
     "device": "Laptop Windows",
-    "updatedAt": 1797279399577
+    "updatedAt": 1797279432460
   },
   "latestNavigation": {
     "currentPathIds": [
-      "root"
+      "root",
+      "folder-1797279371101-8p9k2"
     ],
     "activeTab": "database",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797279399577
+  "updatedAt": 1797279432460
 }
