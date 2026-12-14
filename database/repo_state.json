@@ -531,19 +531,16 @@
     "semesterNum": 1
   },
   "lastActivity": {
-    "action": "Membuka Penjelajah Database Tugas",
+    "action": "Membuka folder \"Database Utama\"",
     "device": "Laptop Windows",
-    "updatedAt": 1797254206998
+    "updatedAt": 1797254217654
   },
   "latestNavigation": {
     "currentPathIds": [
-      "root",
-      "folder-1797254060054-e1hob",
-      "folder-1797254060054-75kkl",
-      "folder-1797254120445-ovyqc"
+      "root"
     ],
     "activeTab": "database",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797254206998
+  "updatedAt": 1797254217654
 }
