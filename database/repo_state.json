@@ -8,8 +8,20 @@
     "id": "root",
     "name": "Database Utama",
     "type": "folder",
-    "children": [
-      {
+    "children": []
+  },
+  "trashItems": [
+    {
+      "trashId": "trash-1797254011251-ux4d",
+      "deletedAt": "2026-12-14T13:13:31.251Z",
+      "originalParentId": "root",
+      "originalPathIds": [
+        "root"
+      ],
+      "originalPathNames": [
+        "Database Utama"
+      ],
+      "node": {
         "id": "tuton-sem-1",
         "name": "Tuton_Semester-1",
         "type": "folder",
@@ -258,18 +270,17 @@
           }
         ]
       }
-    ]
-  },
-  "trashItems": [],
+    }
+  ],
   "activeCurriculum": {
     "label": "Tuton Semester 1",
     "rawFormat": "Tuton_Semester-1",
     "semesterNum": 1
   },
   "lastActivity": {
-    "action": "Menghubungkan perangkat Laptop Windows ke GitHub",
+    "action": "Memindahkan \"Tuton_Semester-1\" ke Sampah",
     "device": "Laptop Windows",
-    "updatedAt": 1797253999492
+    "updatedAt": 1797254011252
   },
   "latestNavigation": {
     "currentPathIds": [
@@ -278,5 +289,5 @@
     "activeTab": "database",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797253999492
+  "updatedAt": 1797254011252
 }
