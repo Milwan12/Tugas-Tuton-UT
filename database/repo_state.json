@@ -595,19 +595,16 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Membuka direktori \"Hukum Administrasi Negara_FSIH4107\"",
+    "action": "Membuka folder \"Database Utama\"",
     "device": "Laptop Windows",
-    "updatedAt": 1797254839630
+    "updatedAt": 1797254843050
   },
   "latestNavigation": {
     "currentPathIds": [
-      "root",
-      "tuton-sem-2-1797254821775",
-      "tugas-tuton-sem-2-1797254821775",
-      "mk-fsih4107-1797254821775-whd"
+      "root"
     ],
     "activeTab": "database",
     "selectedCertSemester": 2
   },
-  "updatedAt": 1797254839630
+  "updatedAt": 1797254843050
 }
