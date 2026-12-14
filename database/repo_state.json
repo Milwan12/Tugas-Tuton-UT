@@ -309,23 +309,21 @@
   },
   "trashItems": [],
   "activeCurriculum": {
-    "label": "Tuton_Semester-1",
-    "semesterNumber": 1,
+    "label": "Tuton_Semester-2",
+    "semesterNumber": 2,
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Menyiapkan struktur folder Tuton_Semester-2 (5 MK baru)",
+    "action": "Membuka folder \"Database Utama\"",
     "device": "Laptop Windows",
-    "updatedAt": 1797256425902
+    "updatedAt": 1797256431514
   },
   "latestNavigation": {
     "currentPathIds": [
-      "root",
-      "tuton-sem-2-1797256425901",
-      "tugas-tuton-sem-2-1797256425901"
+      "root"
     ],
     "activeTab": "database",
-    "selectedCertSemester": 1
+    "selectedCertSemester": 2
   },
-  "updatedAt": 1797256425902
+  "updatedAt": 1797256431514
 }
