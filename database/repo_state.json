@@ -326,17 +326,16 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Membuka Penjelajah Database Tugas",
+    "action": "Membuka folder \"Database Utama\"",
     "device": "HP Android",
-    "updatedAt": 1797256537434
+    "updatedAt": 1797256542689
   },
   "latestNavigation": {
     "currentPathIds": [
-      "root",
-      "folder-1797254060054-e1hob"
+      "root"
     ],
     "activeTab": "database",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797256537434
+  "updatedAt": 1797256542689
 }
