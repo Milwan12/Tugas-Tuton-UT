@@ -269,18 +269,16 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Mengunggah folder \"Format_UT-S1\" (21 berkas)",
+    "action": "Membuka folder \"Database Utama\"",
     "device": "Laptop Windows",
-    "updatedAt": 1797279441446
+    "updatedAt": 1797279449271
   },
   "latestNavigation": {
     "currentPathIds": [
-      "root",
-      "folder-1797279371101-8p9k2",
-      "folder-1797279371101-wrnyu"
+      "root"
     ],
     "activeTab": "database",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797279441446
+  "updatedAt": 1797279449271
 }
