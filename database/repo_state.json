@@ -8,7 +8,81 @@
     "id": "root",
     "name": "Database Utama",
     "type": "folder",
-    "children": []
+    "children": [
+      {
+        "id": "folder-1797279371101-8p9k2",
+        "name": "Format_UT-S1",
+        "type": "folder",
+        "children": [
+          {
+            "id": "folder-1797279371101-wrnyu",
+            "name": "Tugas_Tuton",
+            "type": "folder",
+            "children": [
+              {
+                "id": "folder-1797279371101-ndv2z",
+                "name": "Sistem Hukum Indonesia_FSIH4102",
+                "type": "folder",
+                "children": [
+                  {
+                    "id": "file-1797279371101-99rio",
+                    "name": "MILWAN-Tugas_1.pdf",
+                    "type": "file",
+                    "ext": "pdf",
+                    "size": 287582,
+                    "course": "Sistem Hukum Indonesia_FSIH4102",
+                    "githubPath": "database/files/file-1797279371101-99rio_MILWAN-Tugas_1.pdf"
+                  },
+                  {
+                    "id": "file-1797279373988-jhslb",
+                    "name": "MILWAN-Tugas_2.pdf",
+                    "type": "file",
+                    "ext": "pdf",
+                    "size": 277515,
+                    "course": "Sistem Hukum Indonesia_FSIH4102",
+                    "githubPath": "database/files/file-1797279373988-jhslb_MILWAN-Tugas_2.pdf"
+                  },
+                  {
+                    "id": "file-1797279377518-aoihg",
+                    "name": "MILWAN-Tugas_3.pdf",
+                    "type": "file",
+                    "ext": "pdf",
+                    "size": 239063,
+                    "course": "Sistem Hukum Indonesia_FSIH4102",
+                    "githubPath": "database/files/file-1797279377518-aoihg_MILWAN-Tugas_3.pdf"
+                  }
+                ]
+              },
+              {
+                "id": "folder-1797279379915-6dw3w",
+                "name": "Pengantar Ilmu Hukum_FSIH4101",
+                "type": "folder",
+                "children": [
+                  {
+                    "id": "file-1797279379915-otiic",
+                    "name": "MILWAN-Tugas_1.pdf",
+                    "type": "file",
+                    "ext": "pdf",
+                    "size": 237934,
+                    "course": "Pengantar Ilmu Hukum_FSIH4101",
+                    "githubPath": "database/files/file-1797279379915-otiic_MILWAN-Tugas_1.pdf"
+                  },
+                  {
+                    "id": "file-1797279383189-rgx2n",
+                    "name": "MILWAN-Tugas_2.pdf",
+                    "type": "file",
+                    "ext": "pdf",
+                    "size": 300118,
+                    "course": "Pengantar Ilmu Hukum_FSIH4101",
+                    "githubPath": "database/files/file-1797279383189-rgx2n_MILWAN-Tugas_2.pdf"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   "trashItems": [
     {
@@ -278,16 +352,16 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Membuka Penjelajah Database Tugas",
+    "action": "Membuka Folder Sampah",
     "device": "Laptop Windows",
-    "updatedAt": 1797279357754
+    "updatedAt": 1797279389316
   },
   "latestNavigation": {
     "currentPathIds": [
       "root"
     ],
-    "activeTab": "database",
+    "activeTab": "trash",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797279357754
+  "updatedAt": 1797279389316
 }
