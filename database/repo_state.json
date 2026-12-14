@@ -269,16 +269,16 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Mengosongkan seluruh folder Sampah",
+    "action": "Membuka Status Tuton & Surat Semester 1",
     "device": "Laptop Windows",
-    "updatedAt": 1797279511996
+    "updatedAt": 1797279515453
   },
   "latestNavigation": {
     "currentPathIds": [
       "root"
     ],
-    "activeTab": "trash",
+    "activeTab": "certificate",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797279511996
+  "updatedAt": 1797279515453
 }
