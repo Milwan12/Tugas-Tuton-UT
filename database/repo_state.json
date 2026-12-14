@@ -531,18 +531,19 @@
     "semesterNum": 1
   },
   "lastActivity": {
-    "action": "Membuka direktori \"Tugas_Tuton\"",
+    "action": "Membuka Folder Sampah",
     "device": "Laptop Windows",
-    "updatedAt": 1797254193862
+    "updatedAt": 1797254202368
   },
   "latestNavigation": {
     "currentPathIds": [
       "root",
       "folder-1797254060054-e1hob",
-      "folder-1797254060054-75kkl"
+      "folder-1797254060054-75kkl",
+      "folder-1797254120445-ovyqc"
     ],
-    "activeTab": "database",
+    "activeTab": "trash",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797254193862
+  "updatedAt": 1797254202368
 }
