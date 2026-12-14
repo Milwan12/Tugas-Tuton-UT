@@ -551,16 +551,16 @@
     "semesterNum": 1
   },
   "lastActivity": {
-    "action": "Memindahkan \"MILWAN-Tugas_1.pdf_INFO (1).txt\" ke Sampah",
+    "action": "Membuka Status Tuton & Surat Semester 1",
     "device": "Laptop Windows",
-    "updatedAt": 1797254663098
+    "updatedAt": 1797254757249
   },
   "latestNavigation": {
     "currentPathIds": [
       "root"
     ],
-    "activeTab": "database",
+    "activeTab": "certificate",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797254663098
+  "updatedAt": 1797254757249
 }
