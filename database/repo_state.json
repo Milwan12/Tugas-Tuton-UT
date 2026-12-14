@@ -278,16 +278,16 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Sinkronisasi manual dengan GitHub Repository",
+    "action": "Membuka Status Tuton & Surat Semester 1",
     "device": "HP Android",
-    "updatedAt": 1797277589412
+    "updatedAt": 1797277605482
   },
   "latestNavigation": {
     "currentPathIds": [
       "root"
     ],
-    "activeTab": "database",
+    "activeTab": "certificate",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797277589412
+  "updatedAt": 1797277605482
 }
