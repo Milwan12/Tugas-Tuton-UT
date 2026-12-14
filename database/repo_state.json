@@ -421,23 +421,21 @@
     }
   ],
   "activeCurriculum": {
-    "label": "Tuton_Semester-2",
-    "semesterNumber": 2,
+    "label": "Tuton_Semester-3",
+    "semesterNumber": 3,
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Menyiapkan struktur folder Tuton_Semester-3 (7 MK baru)",
+    "action": "Membuka folder \"Database Utama\"",
     "device": "HP Android",
-    "updatedAt": 1797256566191
+    "updatedAt": 1797256574480
   },
   "latestNavigation": {
     "currentPathIds": [
-      "root",
-      "tuton-sem-3-1797256566191",
-      "tugas-tuton-sem-3-1797256566191"
+      "root"
     ],
     "activeTab": "database",
-    "selectedCertSemester": 2
+    "selectedCertSemester": 3
   },
-  "updatedAt": 1797256566191
+  "updatedAt": 1797256574480
 }
