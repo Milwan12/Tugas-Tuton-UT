@@ -262,50 +262,6 @@
         ]
       },
       {
-        "id": "tuton-sem-2-1797256556412",
-        "name": "Tuton_Semester-2",
-        "type": "folder",
-        "children": [
-          {
-            "id": "tugas-tuton-sem-2-1797256556412",
-            "name": "Tugas_Tuton",
-            "type": "folder",
-            "children": [
-              {
-                "id": "mk-fsih4104-1797256556412-ldb",
-                "name": "Hukum Perdata_FSIH4104",
-                "type": "folder",
-                "children": []
-              },
-              {
-                "id": "mk-fsih4105-1797256556412-cin",
-                "name": "Hukum Pidana_FSIH4105",
-                "type": "folder",
-                "children": []
-              },
-              {
-                "id": "mk-fsih4106-1797256556412-tip",
-                "name": "Hukum Tata Negara_FSIH4106",
-                "type": "folder",
-                "children": []
-              },
-              {
-                "id": "mk-fsih4107-1797256556412-59l",
-                "name": "Hukum Administrasi Negara_FSIH4107",
-                "type": "folder",
-                "children": []
-              },
-              {
-                "id": "mk-mkdi4203-1797256556412-dxr",
-                "name": "Kewirausahaan di Era Digital_MKDI4203",
-                "type": "folder",
-                "children": []
-              }
-            ]
-          }
-        ]
-      },
-      {
         "id": "tuton-sem-3-1797256566191",
         "name": "Tuton_Semester-3",
         "type": "folder",
@@ -364,6 +320,61 @@
     ]
   },
   "trashItems": [
+    {
+      "trashId": "trash-1797256577075-t4zj",
+      "deletedAt": "2026-12-14T13:56:17.075Z",
+      "originalParentId": "root",
+      "originalPathIds": [
+        "root"
+      ],
+      "originalPathNames": [
+        "Database Utama"
+      ],
+      "node": {
+        "id": "tuton-sem-2-1797256556412",
+        "name": "Tuton_Semester-2",
+        "type": "folder",
+        "children": [
+          {
+            "id": "tugas-tuton-sem-2-1797256556412",
+            "name": "Tugas_Tuton",
+            "type": "folder",
+            "children": [
+              {
+                "id": "mk-fsih4104-1797256556412-ldb",
+                "name": "Hukum Perdata_FSIH4104",
+                "type": "folder",
+                "children": []
+              },
+              {
+                "id": "mk-fsih4105-1797256556412-cin",
+                "name": "Hukum Pidana_FSIH4105",
+                "type": "folder",
+                "children": []
+              },
+              {
+                "id": "mk-fsih4106-1797256556412-tip",
+                "name": "Hukum Tata Negara_FSIH4106",
+                "type": "folder",
+                "children": []
+              },
+              {
+                "id": "mk-fsih4107-1797256556412-59l",
+                "name": "Hukum Administrasi Negara_FSIH4107",
+                "type": "folder",
+                "children": []
+              },
+              {
+                "id": "mk-mkdi4203-1797256556412-dxr",
+                "name": "Kewirausahaan di Era Digital_MKDI4203",
+                "type": "folder",
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    },
     {
       "trashId": "trash-1797256436994-5chw",
       "deletedAt": "2026-12-14T13:53:56.994Z",
@@ -426,9 +437,9 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Membuka folder \"Database Utama\"",
+    "action": "Memindahkan \"Tuton_Semester-2\" ke Sampah",
     "device": "HP Android",
-    "updatedAt": 1797256574480
+    "updatedAt": 1797256577079
   },
   "latestNavigation": {
     "currentPathIds": [
@@ -437,5 +448,5 @@
     "activeTab": "database",
     "selectedCertSemester": 3
   },
-  "updatedAt": 1797256574480
+  "updatedAt": 1797256577079
 }
