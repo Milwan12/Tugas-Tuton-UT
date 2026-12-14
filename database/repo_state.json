@@ -242,17 +242,18 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Membuka direktori \"Format_UT-S1\"",
+    "action": "Membuka direktori \"Tugas_Tuton\"",
     "device": "Laptop Windows",
-    "updatedAt": 1797279432460
+    "updatedAt": 1797279434434
   },
   "latestNavigation": {
     "currentPathIds": [
       "root",
-      "folder-1797279371101-8p9k2"
+      "folder-1797279371101-8p9k2",
+      "folder-1797279371101-wrnyu"
     ],
     "activeTab": "database",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797279432460
+  "updatedAt": 1797279434434
 }
