@@ -1,26 +1,667 @@
-<!-- ... existing code ... -->
-        <!-- Catatan Informasi Kredensial GitHub Tersimpan (Supaya Tidak Lupa) -->
-        <div class="bg-navy-900/5 border border-navy-800/20 rounded-xl p-3.5 space-y-2">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <p class="font-bold text-navy-900 flex items-center gap-1.5">
-              <i data-lucide="bookmark-check" class="w-4 h-4 text-gold-600 shrink-0"></i>
-              <span>Catatan Informasi GitHub Anda:</span>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Database Tugas S1 Ilmu Hukum — Muhammad Milwan Kurniawan | Universitas Terbuka</title>
+
+  <!-- Google Fonts: Inter, JetBrains Mono & Merriweather (untuk Dokumen Resmi) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Merriweather:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- html2pdf.js CDN untuk Unduh Surat Keterangan Resmi sebagai PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <!-- Konfigurasi Tema Akademik Universitas Terbuka -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+            serif: ['Merriweather', 'Georgia', 'serif'],
+          },
+          colors: {
+            navy: {
+              950: '#071226',
+              900: '#0B1D3A',
+              800: '#132C54',
+              700: '#1E4079',
+            },
+            gold: {
+              400: '#FBBF24',
+              500: '#EAB308',
+              600: '#CA8A04',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shake 0.35s ease-in-out;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.25s ease-out forwards;
+    }
+
+    @keyframes progressSweep {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+    .animate-progress-sweep {
+      animation: progressSweep 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printable-certificate-area,
+      #printable-certificate-area * {
+        visibility: visible;
+      }
+      #printable-certificate-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0 !important;
+        padding: 16px !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-navy-800 selection:text-white min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- HALAMAN 1: PORTAL AUTENTIKASI PUBLIK (TANPA DATA NIM DEMI PRIVASI)    -->
+  <!-- ===================================================================== -->
+  <main id="page-home" class="min-h-screen flex items-center justify-center p-4 sm:p-6 bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 relative overflow-hidden">
+    <div class="absolute -top-24 -left-24 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-gold-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="w-full max-w-xl bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border border-white/20 overflow-hidden animate-fade-up relative z-10">
+      <div class="h-2 bg-gradient-to-r from-navy-800 via-gold-500 to-navy-800"></div>
+
+      <div class="p-6 sm:p-10">
+        <!-- Badge Institusi -->
+        <div class="flex items-center justify-center gap-2 mb-6">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide uppercase bg-navy-900/5 text-navy-800 border border-navy-800/15">
+            <i data-lucide="scale" class="w-4 h-4 text-gold-600"></i>
+            Repositori Akademik • Universitas Terbuka
+          </span>
+        </div>
+
+        <!-- Identitas Utama Mahasiswa (Tanpa Menampilkan Angka NIM di Halaman Awal) -->
+        <div class="text-center space-y-3 mb-8">
+          <p class="text-xs font-bold tracking-[0.2em] uppercase text-gold-600">
+            Data Base
+          </p>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight leading-tight">
+            MUHAMMAD MILWAN KURNIAWAN
+          </h1>
+          <div class="w-16 h-1 bg-gold-500 mx-auto rounded-full"></div>
+          <p class="text-sm sm:text-base text-slate-600 max-w-md mx-auto leading-relaxed pt-1">
+            Database Tugas selama menempuh <span class="font-semibold text-navy-800">Program Sarjana Hukum</span> Universitas Terbuka
+          </p>
+        </div>
+
+        <!-- Kartu Informasi Arsip -->
+        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 mb-6 flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center shrink-0 mt-0.5">
+            <i data-lucide="folder-lock" class="w-5 h-5"></i>
+          </div>
+          <div class="text-xs sm:text-sm text-slate-600 space-y-1">
+            <p class="font-semibold text-slate-800">Akses Publik Terproteksi</p>
+            <p class="leading-relaxed">
+              Arsip tugas Tutorial Online (Tuton) terstruktur berdasarkan kurikulum resmi dan kode mata kuliah. Masukkan sandi akses untuk membuka direktori file.
             </p>
+          </div>
+        </div>
+
+        <!-- Form Input Sandi / NIM -->
+        <form id="login-form" class="space-y-4" novalidate>
+          <div>
+            <label for="password-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">
+              Sandi Akses Database
+            </label>
+            <div class="relative">
+              <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                <i data-lucide="key-round" class="w-5 h-5"></i>
+              </div>
+              <input
+                type="password"
+                id="password-input"
+                autocomplete="off"
+                placeholder="Masukkan sandi akses..."
+                class="w-full pl-11 pr-12 py-3.5 bg-white border border-slate-300 rounded-xl text-slate-900 placeholder-slate-400 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-navy-800 focus:border-navy-800 transition-all"
+                required
+              />
+              <button
+                type="button"
+                id="toggle-password-btn"
+                aria-label="Tampilkan atau sembunyikan sandi"
+                class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-navy-800 transition-colors cursor-pointer"
+              >
+                <i id="eye-icon" data-lucide="eye" class="w-5 h-5"></i>
+              </button>
+            </div>
+            <p id="login-error" class="hidden mt-2 text-xs font-medium text-rose-600 flex items-center gap-1.5">
+              <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+              <span>Sandi akses yang Anda masukkan salah. Silakan periksa kembali.</span>
+            </p>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-3.5 px-6 bg-navy-900 hover:bg-navy-800 active:scale-[0.99] text-white font-semibold rounded-xl shadow-lg shadow-navy-900/20 flex items-center justify-center gap-2.5 transition-all cursor-pointer"
+          >
+            <span>Buka Database Tugas</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 text-gold-400"></i>
+          </button>
+        </form>
+
+        <!-- Footer Halaman Awal -->
+        <div class="mt-8 pt-5 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+          <span>Program Studi Ilmu Hukum (S1)</span>
+          <span>Universitas Terbuka • Arsip Digital</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+
+  <!-- ===================================================================== -->
+  <!-- LAYAR NOTIFIKASI TRANSISI LOGIN ("Powerd by Tim IT Milwan Percussion") -->
+  <!-- ===================================================================== -->
+  <div id="login-transition-overlay" class="hidden fixed inset-0 z-50 bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 flex items-center justify-center p-6">
+    <div class="max-w-md w-full bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-8 text-center text-white shadow-2xl animate-fade-up space-y-5">
+      <div class="w-16 h-16 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center mx-auto shadow-lg">
+        <i data-lucide="shield-check" class="w-9 h-9"></i>
+      </div>
+      <div class="space-y-1.5">
+        <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest bg-gold-500/20 text-gold-400 border border-gold-500/30">
+          Akses Terverifikasi
+        </span>
+        <h2 class="text-lg sm:text-xl font-extrabold tracking-tight text-white pt-1">
+          Membuka Repositori Akademik...
+        </h2>
+      </div>
+
+      <!-- Bar Progres Animasi -->
+      <div class="w-full h-2 bg-white/15 rounded-full overflow-hidden">
+        <div id="transition-progress-bar" class="h-full bg-gradient-to-r from-gold-400 via-emerald-400 to-gold-500 rounded-full"></div>
+      </div>
+
+      <!-- Notifikasi Utama Sesuai Permintaan -->
+      <div class="pt-2">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-navy-950/70 border border-gold-500/40 shadow-inner">
+          <i data-lucide="cpu" class="w-4 h-4 text-gold-400 shrink-0"></i>
+          <p class="text-xs sm:text-sm font-bold tracking-wide text-gold-400">
+            Powerd by Tim IT Milwan Percussion
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ===================================================================== -->
+  <!-- HALAMAN 2: PENJELAJAH DATABASE FILE, SURAT KETERANGAN & SAMPAH        -->
+  <!-- ===================================================================== -->
+  <section id="page-database" class="hidden min-h-screen flex-col">
+
+    <!-- Top Header / Navbar (Menampilkan NIM 059888616 setelah masuk dashboard) -->
+    <header class="bg-navy-900 text-white border-b border-navy-800 sticky top-0 z-30 shadow-md">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+        <!-- Brand & Identitas Mahasiswa (Klik 3x berturut-turut untuk Logout & Kunci) -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-gold-500/15 border border-gold-500/40 flex items-center justify-center text-gold-400 shrink-0">
+            <i data-lucide="scale" class="w-5 h-5"></i>
+          </div>
+          <div
+            id="navbar-secret-logout-trigger"
+            title="Database Akademik Mahasiswa"
+            class="min-w-0 select-none cursor-pointer group"
+          >
+            <h2 class="text-sm sm:text-base font-bold tracking-tight truncate text-white group-hover:text-gold-400 transition-colors">
+              MUHAMMAD MILWAN KURNIAWAN
+            </h2>
+            <p class="text-[11px] text-slate-300 truncate">
+              <span class="font-mono text-gold-400 font-semibold">NIM: 059888616</span> • S1 Ilmu Hukum — Universitas Terbuka
+            </p>
+          </div>
+        </div>
+
+        <!-- Aksi Navbar Kanan: Tombol Integrasi GitHub, Kurikulum Aktif & Reset -->
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <!-- Tombol Integrasi GitHub Repository (Tampil Jelas di Navbar) -->
+          <button
+            type="button"
+            id="github-sync-badge"
+            title="Klik untuk menghubungkan & menyinkronkan ke GitHub Repository"
+            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/40 text-xs hover:brightness-110 transition-all cursor-pointer"
+          >
+            <i data-lucide="github" class="w-4 h-4 text-white shrink-0"></i>
+            <span id="github-sync-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span id="github-sync-text" class="text-amber-200 font-semibold">Hubungkan GitHub</span>
+          </button>
+
+          <!-- Indikator Kurikulum / Semester Otomatis -->
+          <div id="navbar-curriculum-pill" class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-gold-500/30 text-xs">
+            <i data-lucide="graduation-cap" class="w-4 h-4 text-gold-400"></i>
+            <span class="text-slate-300">Kurikulum:</span>
+            <span id="navbar-curriculum-text" class="font-mono font-semibold text-gold-400">Tuton_Semester-1</span>
+          </div>
+
+          <button
+            type="button"
+            id="btn-reset-db"
+            title="Reset struktur database ke bawaan Tuton_Semester-1"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-navy-800 hover:bg-navy-700 text-slate-200 border border-white/10 transition-colors cursor-pointer"
+          >
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Reset</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sub-Navbar Navigasi Fitur Utama -->
+      <div class="bg-navy-950/70 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-1.5 sm:gap-2 py-2 overflow-x-auto">
+          <button
+            type="button"
+            data-tab="database"
+            class="nav-tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-navy-900 shadow-xs transition-all shrink-0 cursor-pointer"
+          >
+            <i data-lucide="hard-drive" class="w-4 h-4 text-navy-800"></i>
+            <span>Penjelajah Database</span>
+          </button>
+
+          <button
+            type="button"
+            data-tab="certificate"
+            class="nav-tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition-all shrink-0 cursor-pointer"
+          >
+            <i data-lucide="file-badge" class="w-4 h-4 text-gold-400"></i>
+            <span>Surat Keterangan &amp; Status Tuton</span>
+          </button>
+
+          <button
+            type="button"
+            data-tab="trash"
+            class="nav-tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition-all shrink-0 cursor-pointer"
+          >
+            <i data-lucide="trash-2" class="w-4 h-4 text-rose-400"></i>
+            <span>Sampah</span>
+            <span id="trash-count-badge" class="px-1.5 py-0.5 text-[10px] font-mono font-bold rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">
+              0
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- KONTEN TAB 1: PENJELAJAH DATABASE TUGAS                             -->
+    <!-- =================================================================== -->
+    <div id="view-tab-database" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
+
+      <!-- Banner Peringatan & Tombol Cepat Menghubungkan GitHub Repository -->
+      <div id="github-setup-banner" class="bg-slate-900 text-white border border-slate-700 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-md">
+        <div class="flex items-start gap-3.5">
+          <div class="w-11 h-11 rounded-2xl bg-white/10 border border-white/15 text-white flex items-center justify-center shrink-0 mt-0.5">
+            <i data-lucide="github" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="text-sm font-bold text-white">Integrasi Penyimpanan GitHub Repository</h3>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-400/30">
+                Belum Terhubung
+              </span>
+            </div>
+            <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+              Hubungkan <strong>Repository GitHub</strong> Anda sekali saja agar setiap file PDF/Word yang diunggah, folder semester baru, penghapusan, maupun aktivitas terakhir langsung tersimpan ke GitHub dan otomatis tersinkron saat dibuka dari HP atau laptop lain.
+            </p>
+          </div>
+        </div>
+        <button
+          type="button"
+          id="btn-banner-open-github"
+          class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-gold-500 hover:bg-gold-400 text-navy-950 shadow-sm shrink-0 transition-all cursor-pointer"
+        >
+          <i data-lucide="github" class="w-4 h-4"></i>
+          <span>Hubungkan GitHub Sekarang</span>
+        </button>
+      </div>
+
+      <!-- Bar Status Aktivitas Terakhir Real-Time Lintas Perangkat -->
+      <div id="live-activity-bar" class="bg-white px-4 py-2.5 rounded-2xl border border-slate-200/90 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-navy-800/10 text-navy-800 shrink-0">
+            <i data-lucide="activity" class="w-3 h-3"></i>
+            Aktivitas Terakhir
+          </span>
+          <span id="live-activity-text" class="text-slate-700 font-medium truncate">
+            Repositori akademik siap digunakan
+          </span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0 text-[11px] font-mono text-slate-400">
+          <span id="live-activity-meta">Perangkat: —</span>
+          <button
+            type="button"
+            id="btn-force-sync-now"
+            title="Sinkronkan sekarang dengan GitHub Repository"
+            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-sans font-semibold text-[11px] transition-colors cursor-pointer"
+          >
+            <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+            <span>Sinkronkan</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Ringkasan Statistik & Metadata Koleksi + Kurikulum Otomatis -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+            <i data-lucide="folder" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <p class="text-xs font-medium text-slate-500">Total Folder</p>
+            <p id="stat-folders" class="text-lg font-bold text-slate-900">12 Folder</p>
+          </div>
+        </div>
+
+        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+            <i data-lucide="file-text" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <p class="text-xs font-medium text-slate-500">Total Berkas Tugas</p>
+            <p id="stat-files" class="text-lg font-bold text-slate-900">21 Berkas</p>
+          </div>
+        </div>
+
+        <div class="bg-white p-4 rounded-2xl border border-gold-500/40 shadow-xs flex items-center gap-3.5 relative overflow-hidden">
+          <div class="w-11 h-11 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center shrink-0">
+            <i data-lucide="book-open-check" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <p class="text-[11px] font-semibold text-gold-600 uppercase tracking-wider">Kurikulum Aktif</p>
+            <p id="stat-curriculum" class="text-sm sm:text-base font-extrabold text-navy-900 font-mono truncate">Tuton_Semester-1</p>
+            <p id="stat-curriculum-sub" class="text-[11px] text-slate-500 truncate">Semester 1 • Kurikulum 20252</p>
+          </div>
+        </div>
+
+        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
+            <i data-lucide="database" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <p class="text-xs font-medium text-slate-500">Total Ukuran Arsip</p>
+            <p id="stat-size" class="text-lg font-bold text-slate-900">10.24 MB</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toolbar: Breadcrumb, Pencarian, Upload File/Folder, Template Semester & Tampilan -->
+      <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <!-- Navigasi Breadcrumb -->
+          <nav aria-label="Breadcrumb" class="flex items-center flex-wrap gap-1.5 text-sm bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200/70 min-h-[42px]">
+            <i data-lucide="hard-drive" class="w-4 h-4 text-navy-800 mr-1 shrink-0"></i>
+            <div id="breadcrumb-nav" class="flex items-center flex-wrap gap-1"></div>
+          </nav>
+
+          <!-- Pencarian & Kontrol -->
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="relative flex-1 sm:flex-initial sm:w-60">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input
+                type="text"
+                id="search-input"
+                placeholder="Cari mata kuliah / file..."
+                class="w-full pl-9 pr-8 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-navy-800 focus:bg-white transition-all"
+              />
+              <button
+                type="button"
+                id="clear-search-btn"
+                class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer"
+              >
+                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+
+            <!-- Toggle Tampilan Grid / List -->
+            <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200/70">
+              <button
+                type="button"
+                id="view-grid-btn"
+                title="Tampilan Grid"
+                class="p-1.5 rounded-lg bg-white text-navy-900 shadow-xs transition-all cursor-pointer"
+              >
+                <i data-lucide="layout-grid" class="w-4 h-4"></i>
+              </button>
+              <button
+                type="button"
+                id="view-list-btn"
+                title="Tampilan Daftar"
+                class="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 transition-all cursor-pointer"
+              >
+                <i data-lucide="list" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <!-- Tambah Folder Baru -->
             <button
               type="button"
-              id="btn-fill-saved-github"
-              class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-navy-900 hover:bg-navy-800 text-gold-400 transition-colors cursor-pointer"
+              id="btn-new-folder"
+              class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 transition-colors cursor-pointer"
             >
-              <i data-lucide="wand-2" class="w-3 h-3"></i>
-              <span>Isi Otomatis ke Form</span>
+              <i data-lucide="folder-plus" class="w-4 h-4 text-navy-800"></i>
+              <span>+ Folder</span>
             </button>
+
+            <!-- Generate Template Mata Kuliah Semester 1-8 (LKAM) -->
+            <button
+              type="button"
+              id="btn-template-semester"
+              class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 transition-colors cursor-pointer"
+            >
+              <i data-lucide="sparkles" class="w-4 h-4 text-amber-600"></i>
+              <span>Template Semester (1-8)</span>
+            </button>
+
+            <!-- Upload Folder Utuh dari Perangkat -->
+            <label
+              for="folder-upload-input"
+              class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-navy-800 hover:bg-navy-700 text-white shadow-xs transition-colors cursor-pointer"
+            >
+              <i data-lucide="folder-up" class="w-4 h-4 text-gold-400"></i>
+              <span>Upload Folder</span>
+            </label>
+            <input type="file" id="folder-upload-input" class="hidden" webkitdirectory directory multiple />
+
+            <!-- Upload File ke Folder Aktif -->
+            <label
+              for="file-upload-input"
+              class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-navy-900 hover:bg-navy-800 text-white shadow-xs transition-colors cursor-pointer"
+            >
+              <i data-lucide="upload" class="w-4 h-4 text-gold-400"></i>
+              <span>Upload File</span>
+            </label>
+            <input type="file" id="file-upload-input" class="hidden" multiple />
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px] font-mono bg-white p-2.5 rounded-lg border border-slate-200 text-slate-700">
-            <div><span class="text-slate-400 font-sans">Username:</span> <strong class="text-navy-900 select-all">Milwan12</strong></div>
-            <div><span class="text-slate-400 font-sans">Repository:</span> <strong class="text-navy-900 select-all">Tugas-Tuton-UT</strong></div>
-            <div><span class="text-slate-400 font-sans">Branch:</span> <strong class="text-navy-900 select-all">main</strong></div>
-            <div class="sm:col-span-2 truncate"><span class="text-slate-400 font-sans">Token PAT:</span> <strong id="saved-gh-token-display" class="text-emerald-700 select-all">Buat Token Baru di GitHub</strong></div>
+        </div>
+
+        <!-- Bar Informasi Sub-direktori -->
+        <div class="flex items-center justify-between text-xs text-slate-500 pt-1 border-t border-slate-100">
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              id="btn-back-folder"
+              class="hidden inline-flex items-center gap-1 text-navy-800 font-semibold hover:underline cursor-pointer"
+            >
+              <i data-lucide="arrow-up-left" class="w-3.5 h-3.5"></i>
+              <span>Kembali ke folder induk</span>
+            </button>
+            <span id="folder-info-text">Menampilkan direktori utama</span>
           </div>
+          <span id="search-status-badge" class="hidden px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-medium"></span>
+        </div>
+      </div>
+
+      <!-- Area Konten Direktori (Folder & File) -->
+      <div id="explorer-container" class="min-h-[340px]"></div>
+    </div>
+
+
+    <!-- =================================================================== -->
+    <!-- KONTEN TAB 2: SURAT KETERANGAN & VALIDASI 3 TUGAS TUTON (SEM 1-8)   -->
+    <!-- =================================================================== -->
+    <div id="view-tab-certificate" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+      <!-- Panel Pilihan Semester 1 - 8 -->
+      <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-navy-900 flex items-center gap-2">
+              <i data-lucide="award" class="w-5 h-5 text-gold-600"></i>
+              <span>Validasi Kelengkapan Tugas Tuton &amp; Surat Keterangan Resmi</span>
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Syarat penerbitan surat: setiap mata kuliah pada semester terpilih wajib memiliki minimal <strong>3 berkas Tugas Tuton</strong> (<span class="font-mono text-navy-800">3/3 Tuton</span>).
+            </p>
+          </div>
+          <div id="cert-semester-pills" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Ringkasan Progres Semester Terpilih -->
+        <div id="cert-progress-summary" class="p-4 rounded-xl bg-slate-50 border border-slate-200/80"></div>
+      </div>
+
+      <!-- Area Surat Keterangan Resmi (Hanya Terbuka Jika Seluruh MK Semester = 3/3 Tugas Tuton) -->
+      <div id="cert-document-wrapper"></div>
+    </div>
+
+
+    <!-- =================================================================== -->
+    <!-- KONTEN TAB 3: SAMPAH (RECYCLE BIN & PEMULIHAN FILE/FOLDER)          -->
+    <!-- =================================================================== -->
+    <div id="view-tab-trash" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
+      <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-start gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+            <i data-lucide="trash-2" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">Folder Sampah (Recycle Bin)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              File atau folder yang dihapus dari database disimpan di sini sementara. Klik <strong>Pulihkan</strong> untuk mengembalikannya ke lokasi folder semula.
+            </p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="btn-empty-trash"
+          class="hidden inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white shadow-xs transition-colors shrink-0 cursor-pointer"
+        >
+          <i data-lucide="flame" class="w-4 h-4"></i>
+          <span>Kosongkan Sampah Permanen</span>
+        </button>
+      </div>
+
+      <div id="trash-container" class="min-h-[300px]"></div>
+    </div>
+
+    <!-- Footer Halaman Database -->
+    <footer class="bg-white border-t border-slate-200/80 py-4 mt-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+        <span>Repositori Tugas Tuton • Muhammad Milwan Kurniawan (NIM: 059888616)</span>
+        <span>Program Sarjana Hukum — Universitas Terbuka Purwokerto</span>
+      </div>
+    </footer>
+  </section>
+
+
+  <!-- ===================================================================== -->
+  <!-- MODAL INTEGRASI GITHUB REPOSITORY & SINKRONISASI LINTAS PERANGKAT      -->
+  <!-- ===================================================================== -->
+  <div id="github-config-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[92vh]">
+      <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <h3 class="text-sm sm:text-base font-bold flex items-center gap-2.5">
+          <i data-lucide="github" class="w-5 h-5 text-gold-400"></i>
+          <span>Integrasi GitHub Repository &amp; Sinkronisasi Real-Time</span>
+        </h3>
+        <button type="button" id="close-github-modal" class="text-slate-300 hover:text-white cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5 text-xs">
+        <!-- Kartu Status Koneksi GitHub -->
+        <div id="github-modal-status-box" class="p-4 rounded-xl border bg-amber-50 border-amber-200 flex items-start justify-between gap-3">
+          <div class="space-y-1">
+            <p class="font-bold text-slate-900 text-sm" id="github-modal-status-title">Belum Terhubung ke GitHub Repository</p>
+            <p class="text-slate-600 leading-relaxed" id="github-modal-status-desc">
+              Hubungkan repository GitHub Anda di bawah ini agar seluruh file tugas, folder baru, penghapusan, dan aktivitas terakhir tersimpan otomatis ke GitHub.
+            </p>
+          </div>
+          <span id="github-modal-badge" class="px-2.5 py-1 rounded-lg font-mono font-bold text-[11px] bg-amber-600 text-white shrink-0">
+            OFFLINE
+          </span>
+        </div>
+
+        <!-- Panduan Singkat 3 Langkah -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-slate-800 space-y-1.5">
+          <p class="font-bold flex items-center gap-1.5 text-navy-900">
+            <i data-lucide="book-open" class="w-4 h-4 text-navy-800 shrink-0"></i>
+            Cara Menghubungkan Website ke GitHub Anda (3 Langkah):
+          </p>
+          <ol class="list-decimal list-inside space-y-1 text-[11px] text-slate-700 leading-relaxed">
+            <li>Buat repository baru di <a href="https://github.com/new" target="_blank" rel="noopener" class="text-blue-600 underline font-semibold">github.com/new</a> (misal: <code class="font-mono bg-white px-1 rounded border">database-tugas-ut</code>, boleh <em>Public</em> atau <em>Private</em>).</li>
+            <li>Buka <a href="https://github.com/settings/tokens/new" target="_blank" rel="noopener" class="text-blue-600 underline font-semibold">github.com/settings/tokens</a> &rarr; pilih <strong>Generate new token (classic)</strong> &rarr; centang kotak <strong><code class="font-mono">repo</code></strong> &rarr; klik <strong>Generate token</strong> lalu salin kode (<code class="font-mono">ghp_...</code>).</li>
+            <li>Isi formulir di bawah ini lalu klik <strong>Hubungkan &amp; Sinkronkan GitHub</strong>.</li>
+          </ol>
         </div>
 
         <!-- Form Kredensial Repository GitHub -->
@@ -33,7 +674,7 @@
               <input
                 type="text"
                 id="gh-owner-input"
-                placeholder="contoh: Milwan12"
+                placeholder="contoh: milwankurniawan"
                 class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl font-mono text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-navy-800 focus:bg-white"
                 required
               />
@@ -46,7 +687,7 @@
               <input
                 type="text"
                 id="gh-repo-input"
-                placeholder="contoh: Tugas-Tuton-UT"
+                placeholder="contoh: database-tugas-ut"
                 class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl font-mono text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-navy-800 focus:bg-white"
                 required
               />
@@ -61,6 +702,7 @@
               <input
                 type="text"
                 id="gh-branch-input"
+                value="main"
                 placeholder="main"
                 class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl font-mono text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-navy-800 focus:bg-white"
               />
@@ -74,7 +716,7 @@
                 <input
                   type="password"
                   id="gh-token-input"
-                  placeholder="Tempel Personal Access Token (ghp_...)"
+                  placeholder="ghp_xxxxxxxxxxxxxxxxxxxx"
                   class="w-full pl-3 pr-10 py-2.5 bg-slate-50 border border-slate-300 rounded-xl font-mono text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-navy-800 focus:bg-white"
                   required
                 />
@@ -89,132 +731,3048 @@
               </div>
             </div>
           </div>
-<!-- ... existing code ... -->
-    const DEFAULT_GITHUB_PRESET = {
-      owner: 'Milwan12',
-      repo: 'Tugas-Tuton-UT',
-      branch: 'main',
-      token: ''
-    };
+
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button
+              type="submit"
+              id="btn-save-github-config"
+              class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl font-bold bg-navy-900 hover:bg-navy-800 text-white shadow-xs cursor-pointer"
+            >
+              <i data-lucide="github" class="w-4 h-4 text-gold-400"></i>
+              <span>Hubungkan &amp; Sinkronkan GitHub</span>
+            </button>
+
+            <button
+              type="button"
+              id="btn-clear-github-config"
+              class="hidden inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl font-semibold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 cursor-pointer"
+            >
+              <i data-lucide="unplug" class="w-3.5 h-3.5"></i>
+              <span>Putuskan Koneksi</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Alat Akses Lintas Perangkat (Link Auto-Connect HP & Unduh index.html) -->
+        <div id="github-share-tools" class="hidden pt-4 border-t border-slate-200 space-y-3">
+          <p class="font-bold text-slate-800">Akses Otomatis dari HP &amp; Upload ke GitHub Pages:</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button
+              type="button"
+              id="btn-copy-github-autoconnect"
+              class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs cursor-pointer"
+            >
+              <i data-lucide="link" class="w-4 h-4"></i>
+              <span>Salin Link Auto-Connect HP</span>
+            </button>
+
+            <button
+              type="button"
+              id="btn-download-github-html"
+              class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl font-bold bg-slate-800 hover:bg-slate-700 text-white shadow-xs cursor-pointer"
+            >
+              <i data-lucide="download" class="w-4 h-4 text-gold-400"></i>
+              <span>Download index.html (Upload GitHub)</span>
+            </button>
+          </div>
+          <p class="text-[11px] text-slate-500 leading-relaxed">
+            *<strong>Salin Link Auto-Connect HP</strong> menyertakan kredensial Anda secara lokal di tautan URL untuk dibuka langsung di HP. Sementara file <strong>index.html</strong> yang diunduh aman di-upload ke GitHub tanpa membocorkan token rahasia Anda.
+          </p>
+        </div>
+      </div>
+
+      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end">
+        <button
+          type="button"
+          id="btn-close-github-footer"
+          class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-200 hover:bg-slate-300 text-slate-800 cursor-pointer"
+        >
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ===================================================================== -->
+  <!-- MODAL PRATINJAU & UNDUH DOKUMEN                                       -->
+  <!-- ===================================================================== -->
+  <div id="file-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="px-5 py-4 bg-navy-900 text-white flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="modal-file-icon" class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center text-gold-400 shrink-0">
+            <i data-lucide="file-text" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <h3 id="modal-file-name" class="text-sm sm:text-base font-bold truncate">MILWAN-Tugas_1.pdf</h3>
+            <p id="modal-file-meta" class="text-xs text-slate-300 truncate">Ukuran: 500.8 KB</p>
+          </div>
+        </div>
+        <button type="button" id="close-modal-btn" class="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="modal-preview-body" class="p-5 overflow-y-auto flex-1 bg-slate-50 flex flex-col items-center justify-center min-h-[280px]"></div>
+
+      <div class="px-5 py-3.5 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <label for="replace-file-input" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer transition-colors">
+            <i data-lucide="paperclip" class="w-3.5 h-3.5"></i>
+            <span>Lampirkan File Asli dari Perangkat</span>
+          </label>
+          <input type="file" id="replace-file-input" class="hidden" />
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            id="modal-download-btn"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-navy-900 hover:bg-navy-800 text-white shadow-xs transition-colors cursor-pointer"
+          >
+            <i data-lucide="download" class="w-4 h-4 text-gold-400"></i>
+            <span>Unduh Berkas</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ===================================================================== -->
+  <!-- MODAL BUAT / UBAH NAMA FOLDER                                         -->
+  <!-- ===================================================================== -->
+  <div id="folder-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-5 py-4 bg-navy-900 text-white flex items-center justify-between">
+        <h3 id="folder-modal-title" class="text-sm font-bold flex items-center gap-2">
+          <i data-lucide="folder-plus" class="w-4 h-4 text-gold-400"></i>
+          <span>Buat Folder Baru</span>
+        </h3>
+        <button type="button" id="close-folder-modal-btn" class="text-slate-300 hover:text-white cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="folder-form" class="p-5 space-y-4">
+        <div>
+          <label for="folder-name-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+            Nama Folder / Mata Kuliah
+          </label>
+          <input
+            type="text"
+            id="folder-name-input"
+            placeholder="Contoh: Tuton_Semester-2 atau Hukum Perdata_FSIH4104"
+            class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-navy-800 focus:bg-white"
+            required
+          />
+          <p class="mt-1.5 text-[11px] text-slate-500">
+            *Jika membuat folder berformat <span class="font-mono text-navy-800">Tuton_Semester-2</span>, <span class="font-mono text-navy-800">Tuton_Semester-3</span>, dst., kurikulum aktif akan menyesuaikan otomatis.
+          </p>
+        </div>
+        <div class="flex justify-end gap-2">
+          <button type="button" id="cancel-folder-btn" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">
+            Batal
+          </button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-navy-900 hover:bg-navy-800 text-white cursor-pointer">
+            Simpan Folder
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ===================================================================== -->
+  <!-- MODAL GENERATOR TEMPLATE SEMESTER 1-8 (SESUAI LKAM 20252)             -->
+  <!-- ===================================================================== -->
+  <div id="template-sem-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-5 py-4 bg-navy-900 text-white flex items-center justify-between">
+        <h3 class="text-sm font-bold flex items-center gap-2">
+          <i data-lucide="sparkles" class="w-4 h-4 text-gold-400"></i>
+          <span>Buat Struktur Folder Mata Kuliah (LKAM Kurikulum 20252)</span>
+        </h3>
+        <button type="button" id="close-template-modal" class="text-slate-300 hover:text-white cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4">
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Pilih semester di bawah ini untuk membuat struktur folder <span class="font-mono font-semibold text-navy-800">Tuton_Semester-X/Tugas_Tuton/</span> beserta seluruh folder mata kuliah sesuai Lembar Kemajuan Akademik Mahasiswa (LKAM) Anda secara otomatis.
+        </p>
+        <div id="template-semester-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ===================================================================== -->
+  <!-- MODAL KONFIRMASI HAPUS (PINDAH KE SAMPAH / HAPUS PERMANEN)            -->
+  <!-- ===================================================================== -->
+  <div id="delete-confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-5 py-4 bg-rose-600 text-white flex items-center justify-between">
+        <h3 id="delete-modal-title" class="text-sm font-bold flex items-center gap-2">
+          <i data-lucide="trash-2" class="w-4 h-4"></i>
+          <span>Konfirmasi Hapus</span>
+        </h3>
+        <button type="button" id="close-delete-modal-btn" class="text-rose-100 hover:text-white cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4">
+        <p id="delete-confirm-message" class="text-sm text-slate-600 leading-relaxed">
+          Apakah Anda yakin ingin menghapus item ini?
+        </p>
+        <div class="flex justify-end gap-2">
+          <button type="button" id="cancel-delete-btn" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">
+            Batal
+          </button>
+          <button type="button" id="confirm-delete-btn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white shadow-xs cursor-pointer">
+            Ya, Lanjutkan
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ===================================================================== -->
+  <!-- NOTIFIKASI TOAST                                                      -->
+  <!-- ===================================================================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT LOGIC: GITHUB API REAL-TIME SYNC, KURIKULUM LKAM & SURAT   -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. KONFIGURASI IDENTITAS MAHASISWA, NIM & KURIKULUM LKAM 20252 (SEM 1-8)
+    // =========================================================================
+    const VALID_NIM = '059888616';
+    const PERSISTENT_AUTH_KEY = 'milwan_ut_persistent_auth_v1';
+    const STORAGE_KEY_CURRICULUM = 'milwan_ut_curriculum_v1';
+    const STORAGE_KEY_GITHUB_CFG = 'milwan_ut_github_config_v1';
     const MAX_GITHUB_FILE_BYTES = 20 * 1024 * 1024;
-<!-- ... existing code ... -->
-    function loadGitHubConfig() {
+    const DEVICE_FINGERPRINT = detectDeviceLabel();
+
+    function detectDeviceLabel() {
+      const ua = navigator.userAgent || '';
+      if (/Android/i.test(ua)) return 'HP Android';
+      if (/iPhone|iPad|iPod/i.test(ua)) return 'iPhone / iPad';
+      if (/Windows/i.test(ua)) return 'Laptop Windows';
+      if (/Mac/i.test(ua)) return 'MacBook / macOS';
+      if (/Linux/i.test(ua)) return 'Perangkat Linux';
+      return 'Perangkat Web';
+    }
+
+    const STUDENT_PROFILE = {
+      nim: '059888616',
+      nama: 'MUHAMMAD MILWAN KURNIAWAN',
+      prodiKode: '321',
+      prodiNama: 'Ilmu Hukum (S1)',
+      utDaerahKode: '41',
+      utDaerahNama: 'UPBJJ-UT Purwokerto',
+      kurikulum: '20252',
+      regisAwal: '20261',
+      ttl: 'Brebes, 12 Juli 2007',
+      alamat: 'Dk. Krajan Lor, RT. 003 RW. 002, Desa Kaliwadas, Kec. Bumiayu, Kab. Brebes 52273',
+      kantorUT: {
+        judul: 'KEMENTERIAN PENDIDIKAN TINGGI, SAINS, DAN TEKNOLOGI',
+        universitas: 'UNIVERSITAS TERBUKA',
+        unit: 'UNIT PROGRAM BELAJAR JARAK JAUH (UPBJJ-UT) PURWOKERTO',
+        alamat: 'Jl. Kampus No. 54, Grendeng, Kec. Purwokerto Utara, Kabupaten Banyumas, Jawa Tengah 53122',
+        kontak: 'Telp: (0281) 624317 | Laman: purwokerto.ut.ac.id | Email: ut-purwokerto@ecampus.ut.ac.id'
+      }
+    };
+
+    const LKAM_CURRICULUM = {
+      1: [
+        { code: 'FSIH4101', name: 'Pengantar Ilmu Hukum', folderName: 'Pengantar Ilmu Hukum_FSIH4101', sks: 3 },
+        { code: 'FSIH4102', name: 'Sistem Hukum Indonesia', folderName: 'Sistem Hukum Indonesia_FSIH4102', sks: 3 },
+        { code: 'FSIH4103', name: 'Ilmu Negara', folderName: 'Ilmu Negara_FSIH4103', sks: 2 },
+        { code: 'MKWN4101', name: 'Pendidikan Agama Islam', folderName: 'PAI_MKWN4101', sks: 3 },
+        { code: 'MKWN4108', name: 'Bahasa Indonesia', folderName: 'BAHASA INDONESIA_MKWN4108', sks: 2 },
+        { code: 'MKWN4109', name: 'Pendidikan Kewarganegaraan', folderName: 'Pendidikan Kewarganegaraan_MKWN4109', sks: 2 },
+        { code: 'MKWN4110', name: 'Pancasila', folderName: 'Pancasila_MKWN4110', sks: 2 }
+      ],
+      2: [
+        { code: 'FSIH4104', name: 'Hukum Perdata', folderName: 'Hukum Perdata_FSIH4104', sks: 4 },
+        { code: 'FSIH4105', name: 'Hukum Pidana', folderName: 'Hukum Pidana_FSIH4105', sks: 4 },
+        { code: 'FSIH4106', name: 'Hukum Tata Negara', folderName: 'Hukum Tata Negara_FSIH4106', sks: 4 },
+        { code: 'FSIH4107', name: 'Hukum Administrasi Negara', folderName: 'Hukum Administrasi Negara_FSIH4107', sks: 3 },
+        { code: 'MKDI4203', name: 'Kewirausahaan di Era Digital', folderName: 'Kewirausahaan di Era Digital_MKDI4203', sks: 3 }
+      ],
+      3: [
+        { code: 'FSIH4201', name: 'Hukum Internasional', folderName: 'Hukum Internasional_FSIH4201', sks: 3 },
+        { code: 'FSIH4202', name: 'Hukum Acara Perdata', folderName: 'Hukum Acara Perdata_FSIH4202', sks: 3 },
+        { code: 'FSIH4203', name: 'Hukum Acara Pidana', folderName: 'Hukum Acara Pidana_FSIH4203', sks: 3 },
+        { code: 'FSIH4204', name: 'Hukum Islam dan Acara Peradilan Agama', folderName: 'Hukum Islam dan Acara Peradilan Agama_FSIH4204', sks: 3 },
+        { code: 'FSIH4205', name: 'Hukum Agraria', folderName: 'Hukum Agraria_FSIH4205', sks: 3 },
+        { code: 'FSIH4206', name: 'Hukum Adat', folderName: 'Hukum Adat_FSIH4206', sks: 2 },
+        { code: 'MKDI4202', name: 'Belajar di Era Digital', folderName: 'Belajar di Era Digital_MKDI4202', sks: 3 }
+      ],
+      4: [
+        { code: 'FSIH4207', name: 'Ilmu Perundang-Undangan', folderName: 'Ilmu Perundang-Undangan_FSIH4207', sks: 3 },
+        { code: 'FSIH4208', name: 'Hukum Perjanjian', folderName: 'Hukum Perjanjian_FSIH4208', sks: 3 },
+        { code: 'FSIH4209', name: 'Praktik Peradilan Perdata', folderName: 'Praktik Peradilan Perdata_FSIH4209', sks: 3 },
+        { code: 'FSIH4210', name: 'Praktik Peradilan Pidana', folderName: 'Praktik Peradilan Pidana_FSIH4210', sks: 3 },
+        { code: 'FSIH4211', name: 'Hukum dan Masyarakat', folderName: 'Hukum dan Masyarakat_FSIH4211', sks: 3 },
+        { code: 'FSIH4212', name: 'Hukum Dagang dan Kepailitan', folderName: 'Hukum Dagang dan Kepailitan_FSIH4212', sks: 3 },
+        { code: 'MKDI4201', name: 'Bahasa Inggris', folderName: 'Bahasa Inggris_MKDI4201', sks: 3 }
+      ],
+      5: [
+        { code: 'EMBS4320', name: 'Hukum Bisnis', folderName: 'Hukum Bisnis_EMBS4320', sks: 2 },
+        { code: 'FSIH4301', name: 'Hukum Perdata Internasional', folderName: 'Hukum Perdata Internasional_FSIH4301', sks: 2 },
+        { code: 'FSIH4302', name: 'Tindak Pidana Korupsi', folderName: 'Tindak Pidana Korupsi_FSIH4302', sks: 2 },
+        { code: 'FSIH4303', name: 'Hukum Pidana Ekonomi', folderName: 'Hukum Pidana Ekonomi_FSIH4303', sks: 3 },
+        { code: 'FSIH4304', name: 'Hukum Perusahaan (Pilihan)', folderName: 'Hukum Perusahaan_FSIH4304', sks: 3 },
+        { code: 'FSIH4305', name: 'Hukum Persaingan Usaha (Pilihan)', folderName: 'Hukum Persaingan Usaha_FSIH4305', sks: 3 },
+        { code: 'FSIH4306', name: 'Hukum Pajak dan Acara Perpajakan', folderName: 'Hukum Pajak dan Acara Perpajakan_FSIH4306', sks: 3 },
+        { code: 'FSIH4310', name: 'Pengujian Peraturan Perundang-Undangan', folderName: 'Pengujian Peraturan Perundang-Undangan_FSIH4310', sks: 2 },
+        { code: 'SPKN4301', name: 'Kriminologi dan Kenakalan Remaja di Era Globalisasi', folderName: 'Kriminologi dan Kenakalan Remaja_SPKN4301', sks: 3 }
+      ],
+      6: [
+        { code: 'ESHA4417', name: 'Perbankan Umum dan Syariah (Pilihan)', folderName: 'Perbankan Umum dan Syariah_ESHA4417', sks: 3 },
+        { code: 'FSAP4303', name: 'Advokasi Kebijakan Publik (Pilihan)', folderName: 'Advokasi Kebijakan Publik_FSAP4303', sks: 3 },
+        { code: 'FSIH4307', name: 'Hukum Pidana Internasional', folderName: 'Hukum Pidana Internasional_FSIH4307', sks: 3 },
+        { code: 'FSIH4308', name: 'Tindak Pidana Khusus', folderName: 'Tindak Pidana Khusus_FSIH4308', sks: 2 },
+        { code: 'FSIH4309', name: 'Metode Penelitian Hukum', folderName: 'Metode Penelitian Hukum_FSIH4309', sks: 3 },
+        { code: 'FSIK4103', name: 'Public Speaking (Pilihan)', folderName: 'Public Speaking_FSIK4103', sks: 3 },
+        { code: 'FSIK4202', name: 'Komunikasi Multi Kultural (Pilihan)', folderName: 'Komunikasi Multi Kultural_FSIK4202', sks: 3 },
+        { code: 'FSIK4206', name: 'Bahasa Inggris Komunikasi', folderName: 'Bahasa Inggris Komunikasi_FSIK4206', sks: 3 },
+        { code: 'FSIK4207', name: 'Digital Media (Pilihan)', folderName: 'Digital Media_FSIK4207', sks: 3 },
+        { code: 'MKKI4301', name: 'Pemberdayaan Masyarakat (Pilihan)', folderName: 'Pemberdayaan Masyarakat_MKKI4301', sks: 3 }
+      ],
+      7: [
+        { code: 'FSIH4401', name: 'Hukum dan Hak Asasi Manusia', folderName: 'Hukum dan Hak Asasi Manusia_FSIH4401', sks: 3 },
+        { code: 'FSIH4402', name: 'Interpretasi dan Penalaran Hukum', folderName: 'Interpretasi dan Penalaran Hukum_FSIH4402', sks: 2 },
+        { code: 'FSIH4403', name: 'Arbitrase, Mediasi, dan Negosiasi', folderName: 'Arbitrase Mediasi dan Negosiasi_FSIH4403', sks: 3 },
+        { code: 'FSIH4404', name: 'Hukum Lingkungan', folderName: 'Hukum Lingkungan_FSIH4404', sks: 2 },
+        { code: 'FSIH4450', name: 'Ujian Komprehensif Tertulis (UKT) (Pilihan)', folderName: 'Ujian Komprehensif Tertulis_FSIH4450', sks: 6 },
+        { code: 'FSIH4460', name: 'Artikel Ilmiah (Pilihan)', folderName: 'Artikel Ilmiah_FSIH4460', sks: 6 }
+      ],
+      8: [
+        { code: 'FSIH4405', name: 'Filsafat Hukum dan Etika Profesi', folderName: 'Filsafat Hukum dan Etika Profesi_FSIH4405', sks: 3 },
+        { code: 'FSIH4406', name: 'Hukum Telematika', folderName: 'Hukum Telematika_FSIH4406', sks: 3 },
+        { code: 'FSIH4407', name: 'Hak Kekayaan Intelektual', folderName: 'Hak Kekayaan Intelektual_FSIH4407', sks: 3 },
+        { code: 'FSIH4408', name: 'Hukum Ketenagakerjaan', folderName: 'Hukum Ketenagakerjaan_FSIH4408', sks: 2 },
+        { code: 'FSIH4409', name: 'Hukum Perlindungan Konsumen', folderName: 'Hukum Perlindungan Konsumen_FSIH4409', sks: 3 }
+      ]
+    };
+
+    // =========================================================================
+    // 2. DATA STRUKTUR FOLDER AWAL (SESUAI FORMAT_UT-S1.ZIP)
+    // =========================================================================
+    function createInitialDatabase() {
+      return {
+        id: 'root',
+        name: 'Database Utama',
+        type: 'folder',
+        children: [
+          {
+            id: 'tuton-sem-1',
+            name: 'Tuton_Semester-1',
+            type: 'folder',
+            children: [
+              {
+                id: 'tugas-tuton',
+                name: 'Tugas_Tuton',
+                type: 'folder',
+                children: [
+                  {
+                    id: 'mk-bindo',
+                    name: 'BAHASA INDONESIA_MKWN4108',
+                    type: 'folder',
+                    children: [
+                      { id: 'f-bindo-1', name: 'MILWAN-Tugas_1.pdf', type: 'file', ext: 'pdf', size: 500806, course: 'Bahasa Indonesia (MKWN4108)' },
+                      { id: 'f-bindo-2', name: 'MILWAN-Tugas_2.pdf', type: 'file', ext: 'pdf', size: 384118, course: 'Bahasa Indonesia (MKWN4108)' },
+                      { id: 'f-bindo-3', name: 'MILWAN-Tugas_3.pdf', type: 'file', ext: 'pdf', size: 342871, course: 'Bahasa Indonesia (MKWN4108)' }
+                    ]
+                  },
+                  {
+                    id: 'mk-ilmunegara',
+                    name: 'Ilmu Negara_FSIH4103',
+                    type: 'folder',
+                    children: [
+                      { id: 'f-in-1', name: 'MILWAN-Tugas_1.pdf', type: 'file', ext: 'pdf', size: 412254, course: 'Ilmu Negara (FSIH4103)' },
+                      { id: 'f-in-2', name: 'MILWAN-Tugas_2.pdf', type: 'file', ext: 'pdf', size: 329442, course: 'Ilmu Negara (FSIH4103)' },
+                      { id: 'f-in-3', name: 'MILWAN-Tugas_3.pdf', type: 'file', ext: 'pdf', size: 243001, course: 'Ilmu Negara (FSIH4103)' }
+                    ]
+                  },
+                  {
+                    id: 'mk-pai',
+                    name: 'PAI_MKWN4101',
+                    type: 'folder',
+                    children: [
+                      { id: 'f-pai-1', name: 'MILWAN-Tugas_1.pdf', type: 'file', ext: 'pdf', size: 438971, course: 'Pendidikan Agama Islam (MKWN4101)' },
+                      { id: 'f-pai-2', name: 'MILWAN-Tugas_2.pdf', type: 'file', ext: 'pdf', size: 305404, course: 'Pendidikan Agama Islam (MKWN4101)' },
+                      { id: 'f-pai-3', name: 'MILWAN-Tugas_3.png', type: 'file', ext: 'png', size: 4572835, course: 'Pendidikan Agama Islam (MKWN4101)' }
+                    ]
+                  },
+                  {
+                    id: 'mk-pancasila',
+                    name: 'Pancasila_MKWN4110',
+                    type: 'folder',
+                    children: [
+                      { id: 'f-pnc-1', name: 'MILWAN-Tugas_1.docx', type: 'file', ext: 'docx', size: 24521, course: 'Pancasila (MKWN4110)' },
+                      { id: 'f-pnc-2', name: 'MILWAN-Tugas_2.pdf', type: 'file', ext: 'pdf', size: 333524, course: 'Pancasila (MKWN4110)' },
+                      { id: 'f-pnc-3', name: 'MILWAN-Tugas_3.pdf', type: 'file', ext: 'pdf', size: 306491, course: 'Pancasila (MKWN4110)' }
+                    ]
+                  },
+                  {
+                    id: 'mk-pkn',
+                    name: 'Pendidikan Kewarganegaraan_MKWN4109',
+                    type: 'folder',
+                    children: [
+                      { id: 'f-pkn-1', name: 'MILWAN-Tugas_1.pdf', type: 'file', ext: 'pdf', size: 233480, course: 'Pendidikan Kewarganegaraan (MKWN4109)' },
+                      { id: 'f-pkn-2', name: 'MILWAN-Tugas_2.pdf', type: 'file', ext: 'pdf', size: 315035, course: 'Pendidikan Kewarganegaraan (MKWN4109)' },
+                      { id: 'f-pkn-3', name: 'MILWAN-Tugas_3.pdf', type: 'file', ext: 'pdf', size: 233298, course: 'Pendidikan Kewarganegaraan (MKWN4109)' }
+                    ]
+                  },
+                  {
+                    id: 'mk-pih',
+                    name: 'Pengantar Ilmu Hukum_FSIH4101',
+                    type: 'folder',
+                    children: [
+                      { id: 'f-pih-1', name: 'MILWAN-Tugas_1.pdf', type: 'file', ext: 'pdf', size: 237934, course: 'Pengantar Ilmu Hukum (FSIH4101)' },
+                      { id: 'f-pih-2', name: 'MILWAN-Tugas_2.pdf', type: 'file', ext: 'pdf', size: 300118, course: 'Pengantar Ilmu Hukum (FSIH4101)' },
+                      { id: 'f-pih-3', name: 'MILWAN-Tugas_3.pdf', type: 'file', ext: 'pdf', size: 414417, course: 'Pengantar Ilmu Hukum (FSIH4101)' }
+                    ]
+                  },
+                  {
+                    id: 'mk-shi',
+                    name: 'Sistem Hukum Indonesia_FSIH4102',
+                    type: 'folder',
+                    children: [
+                      { id: 'f-shi-1', name: 'MILWAN-Tugas_1.pdf', type: 'file', ext: 'pdf', size: 287582, course: 'Sistem Hukum Indonesia (FSIH4102)' },
+                      { id: 'f-shi-2', name: 'MILWAN-Tugas_2.pdf', type: 'file', ext: 'pdf', size: 277515, course: 'Sistem Hukum Indonesia (FSIH4102)' },
+                      { id: 'f-shi-3', name: 'MILWAN-Tugas_3.pdf', type: 'file', ext: 'pdf', size: 239063, course: 'Sistem Hukum Indonesia (FSIH4102)' }
+                    ]
+                  },
+                  { id: 'mk-slot-8', name: 'Mata Kuliah Pilihan_08', type: 'folder', children: [] },
+                  { id: 'mk-slot-9', name: 'Mata Kuliah Pilihan_09', type: 'folder', children: [] },
+                  { id: 'mk-slot-10', name: 'Mata Kuliah Pilihan_10', type: 'folder', children: [] }
+                ]
+              }
+            ]
+          }
+        ]
+      };
+    }
+
+    // =========================================================================
+    // 3. STATE APLIKASI & KONFIGURASI GITHUB REPOSITORY REAL-TIME
+    // =========================================================================
+    function parseIncomingGitHubHash() {
       try {
         const hash = window.location.hash || '';
         if (hash.startsWith('#gh=')) {
-          const encoded = decodeURIComponent(hash.slice(4));
-          const parsed = JSON.parse(base64ToUtf8(encoded));
+          const encoded = hash.slice(4);
+          const decoded = decodeURIComponent(escape(atob(encoded)));
+          const parsed = JSON.parse(decoded);
           if (parsed && parsed.owner && parsed.repo && parsed.token) {
-            localStorage.removeItem(STORAGE_KEY_GITHUB_DISCONNECTED);
-            localStorage.setItem(STORAGE_KEY_GITHUB_CFG, JSON.stringify(parsed));
+            const cfg = {
+              owner: parsed.owner.trim(),
+              repo: parsed.repo.trim(),
+              branch: (parsed.branch || 'main').trim(),
+              token: parsed.token.trim()
+            };
+            localStorage.setItem(STORAGE_KEY_GITHUB_CFG, JSON.stringify(cfg));
             history.replaceState(null, '', window.location.pathname + window.location.search);
-            return parsed;
+            return cfg;
           }
         }
-        const raw = localStorage.getItem(STORAGE_KEY_GITHUB_CFG);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && parsed.owner && parsed.repo && parsed.token) return parsed;
+      } catch (e) {
+        console.warn('Gagal membaca konfigurasi GitHub dari URL:', e);
+      }
+      return null;
+    }
+
+    function loadGitHubConfig() {
+      const fromHash = parseIncomingGitHubHash();
+      if (fromHash) return fromHash;
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_GITHUB_CFG);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && parsed.owner && parsed.repo && parsed.token) {
+            return {
+              owner: parsed.owner.trim(),
+              repo: parsed.repo.trim(),
+              branch: (parsed.branch || 'main').trim(),
+              token: parsed.token.trim()
+            };
+          }
         }
-        return null;
+      } catch (e) {}
+      return null;
+    }
+
+    let githubConfig = loadGitHubConfig();
+    let githubConnected = false;
+    let lastKnownRemoteUpdatedAt = 0;
+    let githubPollTimer = null;
+    let isSyncingGitHub = false;
+
+    const memoryBlobCache = new Map();
+    const broadcastChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('milwan_ut_github_sync') : null;
+
+    let dbTree = createInitialDatabase();
+    let trashItems = [];
+    let currentPathIds = ['root'];
+    let viewMode = 'grid';
+    let searchQuery = '';
+    let activeTab = 'database';
+    let selectedCertSemester = 1;
+    let activeFileNode = null;
+    let folderModalMode = 'create';
+    let targetRenameFolderId = null;
+    let deleteModalContext = null;
+    let activeCurriculum = loadCurriculumState();
+    let lastActivityState = {
+      action: 'Repositori akademik siap digunakan',
+      device: DEVICE_FINGERPRINT,
+      updatedAt: Date.now()
+    };
+
+    function loadCurriculumState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_CURRICULUM);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return {
+        label: 'Tuton_Semester-1',
+        semesterNumber: 1,
+        patternPrefix: 'Tuton_Semester-'
+      };
+    }
+
+    function renderCurriculumUI() {
+      const navText = document.getElementById('navbar-curriculum-text');
+      const statCurr = document.getElementById('stat-curriculum');
+      const statCurrSub = document.getElementById('stat-curriculum-sub');
+      const trashBadge = document.getElementById('trash-count-badge');
+
+      if (navText) navText.textContent = activeCurriculum.label;
+      if (statCurr) statCurr.textContent = activeCurriculum.label;
+      if (statCurrSub) statCurrSub.textContent = `Semester ${activeCurriculum.semesterNumber} • Kurikulum 20252`;
+      if (trashBadge) trashBadge.textContent = String(trashItems.length);
+    }
+
+    function parseSemesterPattern(folderName) {
+      const match = folderName.trim().match(/^([a-zA-Z0-9_\-\s]*?Semester[\s\-_]*)(\d+)$/i);
+      if (match) {
+        return {
+          prefix: match[1],
+          semesterNum: parseInt(match[2], 10),
+          fullName: folderName.trim()
+        };
+      }
+      return null;
+    }
+
+    function updateCurriculumFromFolderName(folderName, notify = true) {
+      const parsed = parseSemesterPattern(folderName);
+      if (!parsed) return false;
+
+      const changed = activeCurriculum.label !== parsed.fullName || activeCurriculum.semesterNumber !== parsed.semesterNum;
+      activeCurriculum = {
+        label: parsed.fullName,
+        semesterNumber: parsed.semesterNum,
+        patternPrefix: parsed.prefix
+      };
+      if (parsed.semesterNum >= 1 && parsed.semesterNum <= 8) {
+        selectedCertSemester = parsed.semesterNum;
+      }
+      try {
+        localStorage.setItem(STORAGE_KEY_CURRICULUM, JSON.stringify(activeCurriculum));
+      } catch (e) {}
+      renderCurriculumUI();
+
+      if (changed && notify) {
+        showToast(`Kurikulum otomatis diperbarui ke "${activeCurriculum.label}" (Semester ${activeCurriculum.semesterNumber}).`, 'success');
+      }
+      return changed;
+    }
+
+    function updateGitHubSyncUI(status, customText = null) {
+      const badge = document.getElementById('github-sync-badge');
+      const dot = document.getElementById('github-sync-dot');
+      const text = document.getElementById('github-sync-text');
+      const banner = document.getElementById('github-setup-banner');
+      if (!badge || !dot || !text) return;
+
+      if (status === 'syncing') {
+        badge.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-blue-500/20 border border-blue-400/40 text-xs hover:brightness-110 transition-all cursor-pointer';
+        dot.className = 'w-2 h-2 rounded-full bg-blue-400 animate-ping';
+        text.className = 'text-blue-200 font-semibold';
+        text.textContent = customText || 'Menyimpan ke GitHub...';
+        if (banner) banner.classList.add('hidden');
+      } else if (status === 'connected') {
+        badge.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-xs hover:brightness-110 transition-all cursor-pointer';
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+        text.className = 'text-emerald-200 font-semibold';
+        text.textContent = customText || 'GitHub Tersinkron';
+        if (banner) banner.classList.add('hidden');
+      } else if (status === 'error') {
+        badge.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-rose-500/20 border border-rose-400/40 text-xs hover:brightness-110 transition-all cursor-pointer';
+        dot.className = 'w-2 h-2 rounded-full bg-rose-400';
+        text.className = 'text-rose-200 font-semibold';
+        text.textContent = customText || 'GitHub Error';
+        if (banner) banner.classList.remove('hidden');
+      } else {
+        badge.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/40 text-xs hover:brightness-110 transition-all cursor-pointer';
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        text.className = 'text-amber-200 font-semibold';
+        text.textContent = customText || 'Hubungkan GitHub';
+        if (banner) banner.classList.remove('hidden');
+      }
+    }
+
+    function renderLastActivityBar() {
+      const textEl = document.getElementById('live-activity-text');
+      const metaEl = document.getElementById('live-activity-meta');
+      if (!textEl || !metaEl) return;
+
+      const timeStr = new Date(lastActivityState.updatedAt || Date.now()).toLocaleTimeString('id-ID', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      });
+      textEl.textContent = lastActivityState.action || 'Database akademik siap digunakan';
+      metaEl.textContent = `${lastActivityState.device || DEVICE_FINGERPRINT} • ${timeStr}`;
+    }
+
+    // =========================================================================
+    // 4. PENYIMPANAN LOKAL (INDEXEDDB) & SINKRONISASI API GITHUB REPOSITORY
+    // =========================================================================
+    const IDB_NAME = 'MilwanUT_Database_GitHub_v1';
+    const IDB_STORE_META = 'meta';
+    const IDB_STORE_FILES = 'files';
+
+    function openLocalDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const idb = e.target.result;
+          if (!idb.objectStoreNames.contains(IDB_STORE_META)) idb.createObjectStore(IDB_STORE_META);
+          if (!idb.objectStoreNames.contains(IDB_STORE_FILES)) idb.createObjectStore(IDB_STORE_FILES);
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveLocalMeta(key, value) {
+      try {
+        const idb = await openLocalDB();
+        const tx = idb.transaction(IDB_STORE_META, 'readwrite');
+        tx.objectStore(IDB_STORE_META).put(value, key);
+      } catch (e) {}
+    }
+
+    async function loadLocalMeta(key) {
+      try {
+        const idb = await openLocalDB();
+        return await new Promise((resolve) => {
+          const tx = idb.transaction(IDB_STORE_META, 'readonly');
+          const req = tx.objectStore(IDB_STORE_META).get(key);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        });
       } catch (e) {
         return null;
       }
     }
-<!-- ... existing code ... -->
+
+    async function saveLocalFileBlob(fileId, fileObj) {
+      memoryBlobCache.set(fileId, fileObj);
+      try {
+        const idb = await openLocalDB();
+        const tx = idb.transaction(IDB_STORE_FILES, 'readwrite');
+        tx.objectStore(IDB_STORE_FILES).put(fileObj, fileId);
+      } catch (e) {}
+    }
+
+    async function getLocalFileBlob(fileId) {
+      if (memoryBlobCache.has(fileId)) return memoryBlobCache.get(fileId);
+      try {
+        const idb = await openLocalDB();
+        const blob = await new Promise((resolve) => {
+          const tx = idb.transaction(IDB_STORE_FILES, 'readonly');
+          const req = tx.objectStore(IDB_STORE_FILES).get(fileId);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        });
+        if (blob) memoryBlobCache.set(fileId, blob);
+        return blob;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function deleteLocalFileBlob(fileId) {
+      memoryBlobCache.delete(fileId);
+      try {
+        const idb = await openLocalDB();
+        const tx = idb.transaction(IDB_STORE_FILES, 'readwrite');
+        tx.objectStore(IDB_STORE_FILES).delete(fileId);
+      } catch (e) {}
+    }
+
+    // Helper Konversi Base64 Aman untuk UTF-8 & Binary File
+    function utf8ToBase64(str) {
+      return btoa(unescape(encodeURIComponent(str)));
+    }
+
+    function base64ToUtf8(b64) {
+      return decodeURIComponent(escape(atob(b64.replace(/\s/g, ''))));
+    }
+
+    function arrayBufferToBase64(buffer) {
+      const bytes = new Uint8Array(buffer);
+      let binary = '';
+      const chunkSize = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunkSize) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+      }
+      return btoa(binary);
+    }
+
+    function base64ToUint8Array(b64) {
+      const clean = b64.replace(/\s/g, '');
+      const binary = atob(clean);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      return bytes;
+    }
+
+    function sanitizeFileNameForRepo(name) {
+      return (name || 'berkas').replace(/[^a-zA-Z0-9._\-]/g, '_');
+    }
+
+    function encodeGitHubRepoPath(path) {
+      return path.split('/').map(seg => encodeURIComponent(seg)).join('/');
+    }
+
+    // GitHub REST API Request Helper
+    async function githubApiRequest(endpoint, options = {}) {
+      if (!githubConfig || !githubConfig.owner || !githubConfig.repo || !githubConfig.token) {
+        throw new Error('Konfigurasi GitHub belum lengkap.');
+      }
+      const url = `https://api.github.com/repos/${encodeURIComponent(githubConfig.owner)}/${encodeURIComponent(githubConfig.repo)}${endpoint}`;
+      const res = await fetch(url, {
+        ...options,
+        headers: {
+          'Authorization': `Bearer ${githubConfig.token}`,
+          'Accept': 'application/vnd.github+json',
+          'X-GitHub-Api-Version': '2022-11-28',
+          ...(options.headers || {})
+        }
+      });
+      return res;
+    }
+
+    async function getGitHubFileMeta(repoPath) {
+      const encodedPath = encodeGitHubRepoPath(repoPath);
+      const branch = encodeURIComponent(githubConfig.branch || 'main');
+      const res = await githubApiRequest(`/contents/${encodedPath}?ref=${branch}&t=${Date.now()}`, {
+        cache: 'no-store'
+      });
+      if (res.status === 404) return null;
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData.message || `HTTP ${res.status}`);
+      }
+      return await res.json();
+    }
+
+    async function putGitHubFileBase64(repoPath, base64Content, commitMessage) {
+      const existing = await getGitHubFileMeta(repoPath);
+      const encodedPath = encodeGitHubRepoPath(repoPath);
+      const bodyPayload = {
+        message: commitMessage,
+        content: base64Content,
+        branch: githubConfig.branch || 'main'
+      };
+      if (existing && existing.sha) {
+        bodyPayload.sha = existing.sha;
+      }
+      const res = await githubApiRequest(`/contents/${encodedPath}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(bodyPayload)
+      });
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData.message || `Gagal menulis ke GitHub (${res.status})`);
+      }
+      return await res.json();
+    }
+
+    async function deleteGitHubFile(repoPath, commitMessage) {
+      if (!githubConnected || !repoPath) return;
+      try {
+        const existing = await getGitHubFileMeta(repoPath);
+        if (!existing || !existing.sha) return;
+        const encodedPath = encodeGitHubRepoPath(repoPath);
+        await githubApiRequest(`/contents/${encodedPath}`, {
+          method: 'DELETE',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            message: commitMessage,
+            sha: existing.sha,
+            branch: githubConfig.branch || 'main'
+          })
+        });
+      } catch (e) {
+        console.warn('Gagal menghapus file dari GitHub:', e);
+      }
+    }
+
+    // Upload File Biner ke Folder database/files/ di GitHub Repository
+    async function saveFileBlob(fileId, fileObj, targetNode = null) {
+      await saveLocalFileBlob(fileId, fileObj);
+
+      if (githubConnected && githubConfig) {
+        if (fileObj.size > MAX_GITHUB_FILE_BYTES) {
+          showToast(`Berkas "${fileObj.name}" (${formatBytes(fileObj.size)}) melebihi batas 20MB API GitHub sehingga hanya tersimpan lokal.`, 'info');
+          return;
+        }
+        try {
+          updateGitHubSyncUI('syncing', 'Mengunggah File ke GitHub...');
+          const buffer = await fileObj.arrayBuffer();
+          const b64 = arrayBufferToBase64(buffer);
+          const safeName = sanitizeFileNameForRepo(fileObj.name);
+          const repoPath = `database/files/${fileId}_${safeName}`;
+          await putGitHubFileBase64(repoPath, b64, `Upload tugas: ${fileObj.name} (${DEVICE_FINGERPRINT})`);
+          if (targetNode) {
+            targetNode.githubPath = repoPath;
+          }
+          updateGitHubSyncUI('connected', 'GitHub Tersinkron');
+        } catch (err) {
+          console.error('Gagal mengunggah berkas ke GitHub:', err);
+          updateGitHubSyncUI('error', 'Gagal Upload GitHub');
+          showToast(`Gagal mengunggah "${fileObj.name}" ke GitHub: ${err.message}`, 'error');
+        }
+      }
+    }
+
+    // Ambil File Biner dari Lokal atau Download Otomatis dari GitHub Repository
+    async function getFileBlob(fileNode) {
+      if (!fileNode) return null;
+      const localBlob = await getLocalFileBlob(fileNode.id);
+      if (localBlob) return localBlob;
+
+      if (githubConnected && githubConfig && fileNode.githubPath) {
+        try {
+          updateGitHubSyncUI('syncing', 'Mengunduh dari GitHub...');
+          const meta = await getGitHubFileMeta(fileNode.githubPath);
+          let bytes = null;
+
+          if (meta && meta.content) {
+            bytes = base64ToUint8Array(meta.content);
+          } else if (meta && meta.sha) {
+            // Untuk file > 1MB, GitHub API mengembalikan blob via Git Blobs endpoint
+            const blobRes = await githubApiRequest(`/git/blobs/${meta.sha}`);
+            if (blobRes.ok) {
+              const blobJson = await blobRes.json();
+              if (blobJson && blobJson.content) {
+                bytes = base64ToUint8Array(blobJson.content);
+              }
+            }
+          }
+
+          updateGitHubSyncUI('connected', 'GitHub Tersinkron');
+          if (bytes) {
+            const mimeMap = {
+              pdf: 'application/pdf',
+              png: 'image/png',
+              jpg: 'image/jpeg',
+              jpeg: 'image/jpeg',
+              docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+              doc: 'application/msword'
+            };
+            const mimeType = mimeMap[(fileNode.ext || '').toLowerCase()] || 'application/octet-stream';
+            const reconstructed = new File([bytes], fileNode.name, { type: mimeType });
+            await saveLocalFileBlob(fileNode.id, reconstructed);
+            return reconstructed;
+          }
+        } catch (err) {
+          console.error('Gagal mengunduh file dari GitHub:', err);
+          updateGitHubSyncUI('connected', 'GitHub Tersinkron');
+        }
+      }
+      return null;
+    }
+
+    async function deleteFileBlob(fileNode) {
+      if (!fileNode) return;
+      await deleteLocalFileBlob(fileNode.id);
+      if (githubConnected && fileNode.githubPath) {
+        await deleteGitHubFile(fileNode.githubPath, `Hapus permanen: ${fileNode.name}`);
+      }
+    }
+
+    // Simpan & Sinkronisasi Seluruh State & Aktivitas ke GitHub (database/repo_state.json)
+    async function syncFullStateToGitHub(activityDescription = null, followNav = true) {
+      const now = Date.now();
+      if (activityDescription) {
+        lastActivityState = {
+          action: activityDescription,
+          device: DEVICE_FINGERPRINT,
+          updatedAt: now
+        };
+      } else {
+        lastActivityState.updatedAt = now;
+        lastActivityState.device = DEVICE_FINGERPRINT;
+      }
+      renderLastActivityBar();
+
+      await saveLocalMeta('dbTree', dbTree);
+      await saveLocalMeta('trashItems', trashItems);
+      try {
+        localStorage.setItem(STORAGE_KEY_CURRICULUM, JSON.stringify(activeCurriculum));
+      } catch (e) {}
+
+      if (broadcastChannel) {
+        broadcastChannel.postMessage({
+          type: 'STATE_UPDATED',
+          dbTree,
+          trashItems,
+          activeCurriculum,
+          lastActivityState,
+          latestNavigation: followNav ? { currentPathIds, activeTab, selectedCertSemester } : null
+        });
+      }
+
+      if (!githubConnected || !githubConfig || isSyncingGitHub) return;
+
+      isSyncingGitHub = true;
+      try {
+        updateGitHubSyncUI('syncing', 'Menyimpan ke GitHub...');
+        const payload = {
+          student: {
+            nim: STUDENT_PROFILE.nim,
+            nama: STUDENT_PROFILE.nama,
+            prodi: STUDENT_PROFILE.prodiNama
+          },
+          dbTree,
+          trashItems,
+          activeCurriculum,
+          lastActivity: lastActivityState,
+          latestNavigation: followNav
+            ? {
+                currentPathIds: [...currentPathIds],
+                activeTab,
+                selectedCertSemester
+              }
+            : null,
+          updatedAt: now
+        };
+        const jsonStr = JSON.stringify(payload, null, 2);
+        const b64 = utf8ToBase64(jsonStr);
+        await putGitHubFileBase64(
+          'database/repo_state.json',
+          b64,
+          `Sync DB [${DEVICE_FINGERPRINT}]: ${lastActivityState.action}`
+        );
+        lastKnownRemoteUpdatedAt = now;
+        updateGitHubSyncUI('connected', 'GitHub Tersinkron');
       } catch (err) {
         console.error('Gagal menyimpan state ke GitHub:', err);
         updateGitHubSyncUI('error', 'Gagal Sync GitHub');
+        showToast(`Gagal menyimpan ke GitHub: ${err.message}`, 'error');
       } finally {
-<!-- ... existing code ... -->
-    async function initGitHubConnection(showSuccessToast = false) {
-      if (!githubConfig || !githubConfig.owner || !githubConfig.repo || !githubConfig.token) {
+        isSyncingGitHub = false;
+      }
+    }
+
+    function applyRemotePayload(data) {
+      if (!data) return;
+      if (data.dbTree) dbTree = data.dbTree;
+      if (Array.isArray(data.trashItems)) trashItems = data.trashItems;
+      if (data.activeCurriculum) activeCurriculum = data.activeCurriculum;
+      if (data.lastActivity) {
+        lastActivityState = data.lastActivity;
+        renderLastActivityBar();
+      }
+      if (data.latestNavigation) {
+        if (Array.isArray(data.latestNavigation.currentPathIds) && data.latestNavigation.currentPathIds.length > 0) {
+          currentPathIds = [...data.latestNavigation.currentPathIds];
+        }
+        if (typeof data.latestNavigation.selectedCertSemester === 'number') {
+          selectedCertSemester = data.latestNavigation.selectedCertSemester;
+        }
+        if (data.latestNavigation.activeTab) {
+          activeTab = data.latestNavigation.activeTab;
+        }
+      }
+
+      saveLocalMeta('dbTree', dbTree);
+      saveLocalMeta('trashItems', trashItems);
+      renderCurriculumUI();
+
+      if (!pageDatabase.classList.contains('hidden')) {
+        switchMainTab(activeTab, false);
+      }
+    }
+
+    async function pullLatestFromGitHub(silent = true) {
+      if (!githubConnected || !githubConfig || isSyncingGitHub) return false;
+      try {
+        if (!silent) updateGitHubSyncUI('syncing', 'Memeriksa Pembaruan...');
+        const meta = await getGitHubFileMeta('database/repo_state.json');
+        if (!meta) {
+          // Repository baru kosong -> unggah state awal ke GitHub
+          await syncFullStateToGitHub('Inisialisasi Database Utama di GitHub Repository', true);
+          return true;
+        }
+
+        let jsonStr = '';
+        if (meta.content) {
+          jsonStr = base64ToUtf8(meta.content);
+        } else if (meta.sha) {
+          const blobRes = await githubApiRequest(`/git/blobs/${meta.sha}`);
+          if (blobRes.ok) {
+            const blobJson = await blobRes.json();
+            if (blobJson && blobJson.content) jsonStr = base64ToUtf8(blobJson.content);
+          }
+        }
+
+        if (jsonStr) {
+          const remoteData = JSON.parse(jsonStr);
+          const remoteTime = remoteData.updatedAt || 0;
+          if (remoteTime > lastKnownRemoteUpdatedAt) {
+            lastKnownRemoteUpdatedAt = remoteTime;
+            applyRemotePayload(remoteData);
+            if (!silent) {
+              showToast('Data terbaru berhasil ditarik dari GitHub Repository.', 'success');
+            }
+          }
+        }
+        updateGitHubSyncUI('connected', 'GitHub Tersinkron');
+        return true;
+      } catch (err) {
+        console.warn('Gagal memeriksa pembaruan GitHub:', err);
+        updateGitHubSyncUI('error', 'Koneksi Terputus');
+        return false;
+      }
+    }
+
+    function startGitHubAutoPolling() {
+      if (githubPollTimer) clearInterval(githubPollTimer);
+      githubPollTimer = setInterval(() => {
+        if (githubConnected && !document.hidden) {
+          pullLatestFromGitHub(true);
+        }
+      }, 8000);
+    }
+
+    async function initGitHubConnection(showFeedback = false) {
+      const localTree = await loadLocalMeta('dbTree');
+      const localTrash = await loadLocalMeta('trashItems');
+      if (localTree) dbTree = localTree;
+      if (Array.isArray(localTrash)) trashItems = localTrash;
+
+      githubConfig = loadGitHubConfig();
+      if (!githubConfig) {
         githubConnected = false;
         updateGitHubSyncUI('disconnected', 'Hubungkan GitHub');
-        renderGitHubModalStatus();
+        renderLastActivityBar();
         return false;
       }
 
       try {
         updateGitHubSyncUI('syncing', 'Menghubungkan GitHub...');
-        const repoInfo = await githubApiRequest('');
-        if (!githubConfig.branch && repoInfo && repoInfo.default_branch) {
-          githubConfig.branch = repoInfo.default_branch;
-          localStorage.setItem(STORAGE_KEY_GITHUB_CFG, JSON.stringify(githubConfig));
+        // Uji akses repository via GitHub API
+        const repoRes = await githubApiRequest('');
+        if (!repoRes.ok) {
+          const errJson = await repoRes.json().catch(() => ({}));
+          throw new Error(errJson.message || `Repository tidak ditemukan atau token ditolak (${repoRes.status})`);
         }
-
         githubConnected = true;
         updateGitHubSyncUI('connected', 'GitHub Tersinkron');
-        renderGitHubModalStatus();
-
         await pullLatestFromGitHub(true);
-
-        if (githubPollTimer) clearInterval(githubPollTimer);
-        githubPollTimer = setInterval(() => {
-          if (githubConnected && !document.hidden) {
-            pullLatestFromGitHub(false);
-          }
-        }, 12000);
-
-        if (showSuccessToast) {
-          showToast(`Berhasil terhubung ke GitHub (${githubConfig.owner}/${githubConfig.repo})!`, 'success');
+        startGitHubAutoPolling();
+        if (showFeedback) {
+          showToast(`Terhubung ke GitHub: ${githubConfig.owner}/${githubConfig.repo}`, 'success');
         }
         return true;
       } catch (err) {
         githubConnected = false;
-        updateGitHubSyncUI('disconnected', 'Hubungkan GitHub');
-        renderGitHubModalStatus(err.message);
-        if (showSuccessToast) {
+        updateGitHubSyncUI('error', 'Gagal Terhubung');
+        if (showFeedback) {
           showToast(`Gagal terhubung ke GitHub: ${err.message}`, 'error');
         }
         return false;
       }
     }
-<!-- ... existing code ... -->
-    const savedGhTokenDisplay = document.getElementById('saved-gh-token-display');
-    if (savedGhTokenDisplay) {
-      savedGhTokenDisplay.textContent = (githubConfig && githubConfig.token) ? githubConfig.token : 'Buat Token Baru di GitHub';
+
+    if (broadcastChannel) {
+      broadcastChannel.onmessage = (event) => {
+        if (event.data && event.data.type === 'STATE_UPDATED') {
+          applyRemotePayload(event.data);
+        }
+      };
     }
+
+    // =========================================================================
+    // 5. LOGIKA LOGIN, AUTO-LOGIN PERSISTEN & KUNCI 3X KLIK NAVBAR
+    // =========================================================================
+    const pageHome = document.getElementById('page-home');
+    const loginTransitionOverlay = document.getElementById('login-transition-overlay');
+    const transitionProgressBar = document.getElementById('transition-progress-bar');
+    const pageDatabase = document.getElementById('page-database');
+    const loginForm = document.getElementById('login-form');
+    const passwordInput = document.getElementById('password-input');
+    const togglePasswordBtn = document.getElementById('toggle-password-btn');
+    const eyeIcon = document.getElementById('eye-icon');
+    const loginError = document.getElementById('login-error');
+
+    togglePasswordBtn.addEventListener('click', () => {
+      const isPassword = passwordInput.type === 'password';
+      passwordInput.type = isPassword ? 'text' : 'password';
+      eyeIcon.setAttribute('data-lucide', isPassword ? 'eye-off' : 'eye');
+      lucide.createIcons();
+    });
+
+    function enterDashboardDirectly() {
+      localStorage.setItem(PERSISTENT_AUTH_KEY, VALID_NIM);
+      pageHome.classList.add('hidden');
+      loginTransitionOverlay.classList.add('hidden');
+      pageDatabase.classList.remove('hidden');
+      switchMainTab(activeTab || 'database', false);
+      renderLastActivityBar();
+    }
+
+    function unlockWithTransitionNotification() {
+      localStorage.setItem(PERSISTENT_AUTH_KEY, VALID_NIM);
+      pageHome.classList.add('hidden');
+      loginTransitionOverlay.classList.remove('hidden');
+
+      transitionProgressBar.classList.remove('animate-progress-sweep');
+      void transitionProgressBar.offsetWidth;
+      transitionProgressBar.classList.add('animate-progress-sweep');
+      lucide.createIcons();
+
+      setTimeout(() => {
+        loginTransitionOverlay.classList.add('hidden');
+        pageDatabase.classList.remove('hidden');
+        switchMainTab(activeTab || 'database', false);
+        renderLastActivityBar();
+        if (githubConnected) {
+          showToast(`Selamat datang! Terhubung dengan GitHub (${githubConfig.owner}/${githubConfig.repo}).`, 'success');
+        } else {
+          showToast('Berhasil masuk. Klik "Hubungkan GitHub" untuk menyimpan otomatis ke GitHub Repository Anda.', 'info');
+        }
+      }, 2000);
+    }
+
+    function lockDatabaseAndLogout() {
+      localStorage.removeItem(PERSISTENT_AUTH_KEY);
+      passwordInput.value = '';
+      loginError.classList.add('hidden');
+      pageDatabase.classList.add('hidden');
+      loginTransitionOverlay.classList.add('hidden');
+      pageHome.classList.remove('hidden');
+      showToast('Database dikunci. Silakan masukkan sandi akses untuk masuk kembali.', 'info');
+    }
+
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (passwordInput.value.trim() === VALID_NIM) {
+        loginError.classList.add('hidden');
+        unlockWithTransitionNotification();
+      } else {
+        loginError.classList.remove('hidden');
+        passwordInput.classList.add('border-rose-500', 'animate-shake');
+        setTimeout(() => passwordInput.classList.remove('animate-shake'), 400);
+        passwordInput.focus();
+      }
+    });
+
+    // Klik 3x berturut-turut pada nama di navbar -> Kunci & kembali ke tampilan awal
+    const navbarSecretTrigger = document.getElementById('navbar-secret-logout-trigger');
+    let navbarClickCount = 0;
+    let navbarClickTimer = null;
+
+    navbarSecretTrigger.addEventListener('click', () => {
+      navbarClickCount += 1;
+      clearTimeout(navbarClickTimer);
+
+      if (navbarClickCount >= 3) {
+        navbarClickCount = 0;
+        lockDatabaseAndLogout();
+        return;
+      }
+
+      navbarClickTimer = setTimeout(() => {
+        navbarClickCount = 0;
+      }, 900);
+    });
+
+    // =========================================================================
+    // 6. HELPER PENCARIAN & PERHITUNGAN DIREKTORI + STATUS 3 TUGAS TUTON
+    // =========================================================================
+    function findNodeById(node, id) {
+      if (node.id === id) return node;
+      if (node.children) {
+        for (const child of node.children) {
+          const found = findNodeById(child, id);
+          if (found) return found;
+        }
+      }
+      return null;
+    }
+
+    function getCurrentFolder() {
+      for (let i = currentPathIds.length - 1; i >= 0; i--) {
+        const node = findNodeById(dbTree, currentPathIds[i]);
+        if (node) {
+          currentPathIds = currentPathIds.slice(0, i + 1);
+          return node;
+        }
+      }
+      currentPathIds = ['root'];
+      return dbTree;
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes || bytes === 0) return '0 B';
+      const k = 1024;
+      const sizes = ['B', 'KB', 'MB', 'GB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+
+    function computeStats(node) {
+      let folders = 0;
+      let files = 0;
+      let totalSize = 0;
+
+      function traverse(n) {
+        if (n.type === 'folder') {
+          if (n.id !== 'root') folders++;
+          (n.children || []).forEach(traverse);
+        } else if (n.type === 'file') {
+          files++;
+          totalSize += n.size || 0;
+        }
+      }
+      traverse(node);
+      return { folders, files, totalSize };
+    }
+
+    function countFilesRecursive(node) {
+      if (!node) return 0;
+      if (node.type === 'file') return 1;
+      let total = 0;
+      (node.children || []).forEach(child => {
+        total += countFilesRecursive(child);
+      });
+      return total;
+    }
+
+    function collectAllDescendantFileNodes(node) {
+      let nodes = [];
+      if (!node) return nodes;
+      if (node.type === 'file') return [node];
+      (node.children || []).forEach(child => {
+        nodes = nodes.concat(collectAllDescendantFileNodes(child));
+      });
+      return nodes;
+    }
+
+    function evaluateSemesterTutonStatus(semNum) {
+      const courses = LKAM_CURRICULUM[semNum] || [];
+      const results = courses.map(course => {
+        let matchedFolder = null;
+
+        function searchCourseFolder(n) {
+          if (matchedFolder) return;
+          if (n.type === 'folder' && n.id !== 'root') {
+            const upperName = n.name.toUpperCase();
+            if (upperName.includes(course.code.toUpperCase()) || upperName === course.folderName.toUpperCase()) {
+              matchedFolder = n;
+              return;
+            }
+          }
+          (n.children || []).forEach(searchCourseFolder);
+        }
+
+        const semFolder = (dbTree.children || []).find(
+          c => c.type === 'folder' && new RegExp(`Semester[\\s\\-_]*${semNum}\\b`, 'i').test(c.name)
+        );
+        if (semFolder) {
+          searchCourseFolder(semFolder);
+        }
+        if (!matchedFolder) {
+          searchCourseFolder(dbTree);
+        }
+
+        const fileCount = matchedFolder ? countFilesRecursive(matchedFolder) : 0;
+        const isCompleted = fileCount >= 3;
+
+        return {
+          ...course,
+          folderId: matchedFolder ? matchedFolder.id : null,
+          folderNameActual: matchedFolder ? matchedFolder.name : course.folderName,
+          fileCount,
+          isCompleted
+        };
+      });
+
+      const completedCoursesCount = results.filter(r => r.isCompleted).length;
+      const isAllCompleted = results.length > 0 && completedCoursesCount === results.length;
+
+      return {
+        semester: semNum,
+        courses: results,
+        totalCourses: results.length,
+        completedCoursesCount,
+        isAllCompleted
+      };
+    }
+
+    function getFileVisualMeta(ext) {
+      const e = (ext || '').toLowerCase();
+      if (e === 'pdf') return { icon: 'file-text', bg: 'bg-rose-50', text: 'text-rose-600', badge: 'bg-rose-100 text-rose-700', label: 'Dokumen PDF' };
+      if (e === 'docx' || e === 'doc') return { icon: 'file-type-2', bg: 'bg-blue-50', text: 'text-blue-600', badge: 'bg-blue-100 text-blue-700', label: 'Microsoft Word' };
+      if (['png', 'jpg', 'jpeg', 'webp'].includes(e)) return { icon: 'image', bg: 'bg-emerald-50', text: 'text-emerald-600', badge: 'bg-emerald-100 text-emerald-700', label: 'Gambar / Lampiran' };
+      return { icon: 'file', bg: 'bg-slate-100', text: 'text-slate-600', badge: 'bg-slate-200 text-slate-700', label: 'Berkas Tugas' };
+    }
+
+    function searchAllNodes(node, query, trail = []) {
+      let results = [];
+      const q = query.toLowerCase();
+      if (node.children) {
+        for (const child of node.children) {
+          const currentTrail = [...trail, child];
+          if (child.name.toLowerCase().includes(q)) {
+            results.push({ node: child, trail: currentTrail });
+          }
+          if (child.type === 'folder') {
+            results = results.concat(searchAllNodes(child, query, currentTrail));
+          }
+        }
+      }
+      return results;
+    }
+
+    // =========================================================================
+    // 7. NAVIGASI TAB UTAMA (DATABASE | SURAT KETERANGAN | SAMPAH)
+    // =========================================================================
+    function switchMainTab(tabName, shouldSync = true) {
+      activeTab = tabName;
+
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+        const isCurrent = btn.getAttribute('data-tab') === tabName;
+        if (isCurrent) {
+          btn.className = 'nav-tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-navy-900 shadow-xs transition-all shrink-0 cursor-pointer';
+        } else {
+          btn.className = 'nav-tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition-all shrink-0 cursor-pointer';
+        }
+      });
+
+      document.getElementById('view-tab-database').classList.toggle('hidden', tabName !== 'database');
+      document.getElementById('view-tab-certificate').classList.toggle('hidden', tabName !== 'certificate');
+      document.getElementById('view-tab-trash').classList.toggle('hidden', tabName !== 'trash');
+
+      renderCurriculumUI();
+
+      if (tabName === 'database') {
+        renderDatabaseView();
+      } else if (tabName === 'certificate') {
+        renderCertificateTab();
+      } else if (tabName === 'trash') {
+        renderTrashTab();
+      }
+      lucide.createIcons();
+
+      if (shouldSync && githubConnected) {
+        const tabLabels = {
+          database: 'Membuka Penjelajah Database Tugas',
+          certificate: `Membuka Status Tuton & Surat Semester ${selectedCertSemester}`,
+          trash: 'Membuka Folder Sampah'
+        };
+        syncFullStateToGitHub(tabLabels[tabName] || 'Berpindah tab', true);
+      }
+    }
+
+    document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchMainTab(btn.getAttribute('data-tab'), true));
+    });
+
+    // =========================================================================
+    // 8. RENDERING TAMPILAN PENJELAJAH DATABASE
+    // =========================================================================
+    function renderBreadcrumbs() {
+      const nav = document.getElementById('breadcrumb-nav');
+      nav.innerHTML = '';
+
+      currentPathIds.forEach((id, idx) => {
+        const node = findNodeById(dbTree, id);
+        if (!node) return;
+        const isLast = idx === currentPathIds.length - 1;
+
+        if (idx > 0) {
+          const sep = document.createElement('span');
+          sep.className = 'text-slate-400 mx-0.5 select-none';
+          sep.textContent = '/';
+          nav.appendChild(sep);
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = node.name;
+        btn.className = isLast
+          ? 'font-bold text-navy-900 px-2 py-0.5 rounded-lg bg-white shadow-2xs border border-slate-200/80 cursor-default'
+          : 'text-slate-600 hover:text-navy-900 hover:bg-slate-200/60 px-2 py-0.5 rounded-lg transition-colors cursor-pointer';
+
+        if (!isLast) {
+          btn.setAttribute('data-crumb-index', String(idx));
+        }
+        nav.appendChild(btn);
+      });
+
+      nav.querySelectorAll('button[data-crumb-index]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetIdx = parseInt(btn.getAttribute('data-crumb-index'), 10);
+          currentPathIds = currentPathIds.slice(0, targetIdx + 1);
+          const targetNode = getCurrentFolder();
+          if (targetNode && targetNode.id !== 'root') {
+            updateCurriculumFromFolderName(targetNode.name, false);
+          }
+          renderDatabaseView();
+          syncFullStateToGitHub(`Membuka folder "${targetNode ? targetNode.name : 'Database Utama'}"`, true);
+        });
+      });
+    }
+
+    function updateStatsUI() {
+      const stats = computeStats(dbTree);
+      document.getElementById('stat-folders').textContent = `${stats.folders} Folder`;
+      document.getElementById('stat-files').textContent = `${stats.files} Berkas`;
+      document.getElementById('stat-size').textContent = formatBytes(stats.totalSize);
+      renderCurriculumUI();
+    }
+
+    function isLikelyCourseFolder(folderNode) {
+      if (!folderNode || folderNode.type !== 'folder') return false;
+      return /_[A-Z]{4}\d{4}/i.test(folderNode.name) || folderNode.id.startsWith('mk-');
+    }
+
+    function renderDatabaseView() {
+      updateStatsUI();
+      renderBreadcrumbs();
+
+      const container = document.getElementById('explorer-container');
+      const backBtn = document.getElementById('btn-back-folder');
+      const folderInfo = document.getElementById('folder-info-text');
+      const searchBadge = document.getElementById('search-status-badge');
+
+      let itemsToDisplay = [];
+      const isSearching = searchQuery.trim().length > 0;
+
+      if (isSearching) {
+        backBtn.classList.add('hidden');
+        const matches = searchAllNodes(dbTree, searchQuery.trim());
+        itemsToDisplay = matches.map(m => ({ ...m.node, _trail: m.trail }));
+        folderInfo.textContent = `Hasil pencarian untuk "${searchQuery.trim()}"`;
+        searchBadge.textContent = `${itemsToDisplay.length} item ditemukan`;
+        searchBadge.classList.remove('hidden');
+      } else {
+        searchBadge.classList.add('hidden');
+        const currentFolder = getCurrentFolder();
+        itemsToDisplay = [...(currentFolder.children || [])];
+
+        itemsToDisplay.sort((a, b) => {
+          if (a.type !== b.type) return a.type === 'folder' ? -1 : 1;
+          return a.name.localeCompare(b.name, 'id', { numeric: true });
+        });
+
+        if (currentPathIds.length > 1) {
+          backBtn.classList.remove('hidden');
+        } else {
+          backBtn.classList.add('hidden');
+        }
+
+        const fCount = itemsToDisplay.filter(i => i.type === 'folder').length;
+        const fileCount = itemsToDisplay.filter(i => i.type === 'file').length;
+        folderInfo.textContent = `Lokasi: ${currentFolder.name} (${fCount} folder, ${fileCount} berkas)`;
+      }
+
+      if (itemsToDisplay.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-dashed border-slate-300 p-12 text-center animate-fade-up">
+            <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+              <i data-lucide="folder-open" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-sm font-bold text-slate-800">Folder Kosong atau Tidak Ditemukan</h3>
+            <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
+              Belum ada folder atau berkas tugas di direktori ini. Unggah berkas atau folder baru menggunakan tombol di atas.
+            </p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      if (viewMode === 'grid') {
+        container.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 animate-fade-up">
+            ${itemsToDisplay.map(item => renderGridCard(item, isSearching)).join('')}
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden animate-fade-up">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                    <th class="py-3 px-4">Nama Folder / Berkas</th>
+                    <th class="py-3 px-4 hidden sm:table-cell">Status / Tipe</th>
+                    <th class="py-3 px-4 hidden md:table-cell">Ukuran / Isi</th>
+                    <th class="py-3 px-4 text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-sm">
+                  ${itemsToDisplay.map(item => renderListRow(item, isSearching)).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      bindExplorerItemEvents();
+      lucide.createIcons();
+    }
+
+    function renderGridCard(item, isSearching) {
+      const trailHtml = isSearching && item._trail
+        ? `<p class="text-[11px] text-slate-400 truncate mt-0.5">${item._trail.slice(0, -1).map(t => t.name).join(' / ') || 'Database Utama'}</p>`
+        : '';
+
+      if (item.type === 'folder') {
+        const childCount = (item.children || []).length;
+        const fileCount = countFilesRecursive(item);
+        const semParsed = parseSemesterPattern(item.name);
+        const showTutonBadge = isLikelyCourseFolder(item);
+
+        const tutonBadgeHtml = showTutonBadge
+          ? (fileCount >= 3
+              ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">✓ ${fileCount}/3 Tuton</span>`
+              : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200">⏳ ${fileCount}/3 Tuton</span>`)
+          : '';
+
+        const semBadgeHtml = semParsed
+          ? `<span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-navy-900 text-gold-400">Semester ${semParsed.semesterNum}</span>`
+          : '';
+
+        return `
+          <div
+            data-item-id="${item.id}"
+            data-item-type="folder"
+            class="explorer-item group bg-white hover:bg-amber-50/40 p-4 rounded-2xl border border-slate-200/90 hover:border-amber-300 shadow-2xs hover:shadow-md transition-all cursor-pointer flex flex-col justify-between gap-3"
+          >
+            <div class="flex items-start justify-between gap-2">
+              <div class="w-11 h-11 rounded-xl bg-amber-100/80 text-amber-600 group-hover:bg-amber-500 group-hover:text-white flex items-center justify-center transition-colors shrink-0">
+                <i data-lucide="folder" class="w-5 h-5"></i>
+              </div>
+              <div class="flex items-center gap-1 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+                <button
+                  type="button"
+                  data-rename-folder="${item.id}"
+                  title="Ubah nama folder"
+                  class="p-1.5 rounded-lg text-slate-400 hover:text-navy-900 hover:bg-slate-200/70 transition-colors cursor-pointer"
+                >
+                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                </button>
+                <button
+                  type="button"
+                  data-delete-item="${item.id}"
+                  data-delete-type="folder"
+                  title="Pindahkan folder ke Sampah"
+                  class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+                >
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-1 mb-1">
+                ${semBadgeHtml}
+                ${tutonBadgeHtml}
+              </div>
+              <h4 class="text-sm font-bold text-slate-800 group-hover:text-navy-900 line-clamp-2 leading-snug" title="${escapeHtml(item.name)}">
+                ${escapeHtml(item.name)}
+              </h4>
+              ${trailHtml}
+            </div>
+
+            <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+              <span>${childCount} item</span>
+              <span class="text-navy-800 font-semibold group-hover:translate-x-0.5 transition-transform inline-flex items-center gap-1">
+                Buka <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+              </span>
+            </div>
+          </div>
+        `;
+      } else {
+        const meta = getFileVisualMeta(item.ext);
+        const cloudBadge = item.githubPath
+          ? `<span title="Tersimpan di GitHub Repository" class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-100 text-emerald-700"><i data-lucide="github" class="w-2.5 h-2.5"></i> GitHub</span>`
+          : '';
+        return `
+          <div
+            data-item-id="${item.id}"
+            data-item-type="file"
+            class="explorer-item group bg-white hover:bg-blue-50/30 p-4 rounded-2xl border border-slate-200/90 hover:border-blue-300 shadow-2xs hover:shadow-md transition-all cursor-pointer flex flex-col justify-between gap-3"
+          >
+            <div class="flex items-start justify-between gap-2">
+              <div class="w-11 h-11 rounded-xl ${meta.bg} ${meta.text} flex items-center justify-center shrink-0">
+                <i data-lucide="${meta.icon}" class="w-5 h-5"></i>
+              </div>
+              <div class="flex items-center gap-1.5">
+                ${cloudBadge}
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase ${meta.badge}">
+                  ${escapeHtml(item.ext || 'FILE')}
+                </span>
+                <button
+                  type="button"
+                  data-delete-item="${item.id}"
+                  data-delete-type="file"
+                  title="Pindahkan berkas ke Sampah"
+                  class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-all cursor-pointer"
+                >
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="min-w-0">
+              <h4 class="text-sm font-bold text-slate-800 group-hover:text-navy-900 truncate" title="${escapeHtml(item.name)}">
+                ${escapeHtml(item.name)}
+              </h4>
+              ${trailHtml}
+            </div>
+
+            <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+              <span class="font-mono">${formatBytes(item.size)}</span>
+              <span class="text-blue-600 font-semibold inline-flex items-center gap-1">
+                Pratinjau <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+              </span>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function renderListRow(item, isSearching) {
+      const trailText = isSearching && item._trail
+        ? `<span class="block text-[11px] text-slate-400">${item._trail.slice(0, -1).map(t => t.name).join(' / ') || 'Database Utama'}</span>`
+        : '';
+
+      if (item.type === 'folder') {
+        const childCount = (item.children || []).length;
+        const fileCount = countFilesRecursive(item);
+        const showTutonBadge = isLikelyCourseFolder(item);
+        const statusCell = showTutonBadge
+          ? (fileCount >= 3
+              ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-100 text-emerald-800">✓ Lengkap (${fileCount}/3)</span>`
+              : `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-100 text-amber-800">⏳ Belum (${fileCount}/3)</span>`)
+          : 'Folder Direktori';
+
+        return `
+          <tr data-item-id="${item.id}" data-item-type="folder" class="explorer-item hover:bg-amber-50/50 transition-colors cursor-pointer group">
+            <td class="py-3 px-4">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                  <i data-lucide="folder" class="w-4 h-4"></i>
+                </div>
+                <div class="min-w-0">
+                  <span class="font-semibold text-slate-800 group-hover:text-navy-900 block truncate">${escapeHtml(item.name)}</span>
+                  ${trailText}
+                </div>
+              </div>
+            </td>
+            <td class="py-3 px-4 text-xs text-slate-500 hidden sm:table-cell">${statusCell}</td>
+            <td class="py-3 px-4 text-xs font-mono text-slate-500 hidden md:table-cell">${childCount} item</td>
+            <td class="py-3 px-4 text-right">
+              <div class="inline-flex items-center gap-1">
+                <button type="button" data-rename-folder="${item.id}" title="Ubah nama" class="p-1.5 rounded-lg text-slate-400 hover:text-navy-900 hover:bg-slate-200/70 cursor-pointer">
+                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                </button>
+                <button type="button" data-delete-item="${item.id}" data-delete-type="folder" title="Pindahkan ke Sampah" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 cursor-pointer">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+                <span class="inline-flex items-center gap-1 text-xs font-semibold text-navy-800 ml-1">
+                  Buka <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                </span>
+              </div>
+            </td>
+          </tr>
+        `;
+      } else {
+        const meta = getFileVisualMeta(item.ext);
+        return `
+          <tr data-item-id="${item.id}" data-item-type="file" class="explorer-item hover:bg-blue-50/40 transition-colors cursor-pointer group">
+            <td class="py-3 px-4">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg ${meta.bg} ${meta.text} flex items-center justify-center shrink-0">
+                  <i data-lucide="${meta.icon}" class="w-4 h-4"></i>
+                </div>
+                <div class="min-w-0">
+                  <span class="font-semibold text-slate-800 group-hover:text-navy-900 block truncate">${escapeHtml(item.name)}</span>
+                  ${trailText}
+                </div>
+              </div>
+            </td>
+            <td class="py-3 px-4 text-xs text-slate-500 hidden sm:table-cell">${meta.label}</td>
+            <td class="py-3 px-4 text-xs font-mono text-slate-500 hidden md:table-cell">${formatBytes(item.size)}</td>
+            <td class="py-3 px-4 text-right">
+              <div class="inline-flex items-center gap-1.5">
+                <span class="inline-flex items-center gap-1 text-xs font-semibold text-blue-600">
+                  Lihat <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                </span>
+                <button type="button" data-delete-item="${item.id}" data-delete-type="file" title="Pindahkan ke Sampah" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 cursor-pointer">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }
+    }
+
+    function bindExplorerItemEvents() {
+      document.querySelectorAll('.explorer-item').forEach(el => {
+        el.addEventListener('click', (e) => {
+          if (e.target.closest('[data-rename-folder]') || e.target.closest('[data-delete-item]')) return;
+          const id = el.getAttribute('data-item-id');
+          const type = el.getAttribute('data-item-type');
+
+          if (type === 'folder') {
+            const targetFolder = findNodeById(dbTree, id);
+            if (targetFolder) {
+              updateCurriculumFromFolderName(targetFolder.name, false);
+            }
+
+            if (searchQuery) {
+              const matches = searchAllNodes(dbTree, searchQuery.trim());
+              const found = matches.find(m => m.node.id === id);
+              if (found) {
+                currentPathIds = ['root', ...found.trail.map(t => t.id)];
+              }
+              searchQuery = '';
+              document.getElementById('search-input').value = '';
+              document.getElementById('clear-search-btn').classList.add('hidden');
+            } else {
+              currentPathIds.push(id);
+            }
+            renderDatabaseView();
+            if (targetFolder) {
+              syncFullStateToGitHub(`Membuka direktori "${targetFolder.name}"`, true);
+            }
+          } else if (type === 'file') {
+            const fileNode = findNodeById(dbTree, id);
+            if (fileNode) openFilePreviewModal(fileNode);
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-rename-folder]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const folderId = btn.getAttribute('data-rename-folder');
+          const folderNode = findNodeById(dbTree, folderId);
+          if (folderNode) openFolderModal('rename', folderNode);
+        });
+      });
+
+      document.querySelectorAll('[data-delete-item]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const itemId = btn.getAttribute('data-delete-item');
+          const itemType = btn.getAttribute('data-delete-type');
+          const itemNode = findNodeById(dbTree, itemId);
+          if (itemNode) openDeleteConfirmModal('move-to-trash', itemNode.id, itemNode.name, itemType);
+        });
+      });
+    }
+
+    // =========================================================================
+    // 9. FITUR SAMPAH (PINDAH KE SAMPAH, PULIHKAN & HAPUS PERMANEN)
+    // =========================================================================
+    function findParentAndRemoveNode(rootNode, targetId, trailIds = ['root'], trailNames = ['Database Utama']) {
+      if (!rootNode.children) return null;
+      const idx = rootNode.children.findIndex(c => c.id === targetId);
+      if (idx !== -1) {
+        const [removedNode] = rootNode.children.splice(idx, 1);
+        return {
+          removedNode,
+          parentId: rootNode.id,
+          parentPathIds: [...trailIds],
+          parentPathNames: [...trailNames]
+        };
+      }
+      for (const child of rootNode.children) {
+        if (child.type === 'folder') {
+          const res = findParentAndRemoveNode(
+            child,
+            targetId,
+            [...trailIds, child.id],
+            [...trailNames, child.name]
+          );
+          if (res) return res;
+        }
+      }
+      return null;
+    }
+
+    const deleteConfirmModal = document.getElementById('delete-confirm-modal');
+    const deleteModalTitle = document.getElementById('delete-modal-title');
+    const deleteConfirmMessage = document.getElementById('delete-confirm-message');
+    const confirmDeleteBtn = document.getElementById('confirm-delete-btn');
+
+    function openDeleteConfirmModal(mode, targetId, targetName, targetType = 'item') {
+      deleteModalContext = { mode, targetId, targetName, targetType };
+      const labelType = targetType === 'folder' ? 'folder' : 'berkas';
+
+      if (mode === 'move-to-trash') {
+        deleteModalTitle.innerHTML = `<i data-lucide="trash-2" class="w-4 h-4"></i><span>Pindahkan ke Sampah</span>`;
+        deleteConfirmMessage.innerHTML = `Apakah Anda yakin ingin memindahkan ${labelType} <strong class="text-slate-900">"${escapeHtml(targetName)}"</strong> ke folder <strong>Sampah</strong>? Anda dapat memulihkannya kapan saja.`;
+        confirmDeleteBtn.textContent = 'Ya, Pindahkan ke Sampah';
+      } else if (mode === 'permanent-single') {
+        deleteModalTitle.innerHTML = `<i data-lucide="alert-triangle" class="w-4 h-4"></i><span>Hapus Permanen</span>`;
+        deleteConfirmMessage.innerHTML = `Hapus permanen ${labelType} <strong class="text-rose-700">"${escapeHtml(targetName)}"</strong>? Tindakan ini tidak dapat dibatalkan.`;
+        confirmDeleteBtn.textContent = 'Hapus Permanen';
+      } else if (mode === 'empty-trash') {
+        deleteModalTitle.innerHTML = `<i data-lucide="flame" class="w-4 h-4"></i><span>Kosongkan Sampah</span>`;
+        deleteConfirmMessage.innerHTML = `Apakah Anda yakin ingin menghapus permanen <strong>semua (${trashItems.length} item)</strong> di dalam Sampah?`;
+        confirmDeleteBtn.textContent = 'Ya, Kosongkan Semua';
+      }
+
+      deleteConfirmModal.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeDeleteConfirmModal() {
+      deleteConfirmModal.classList.add('hidden');
+      deleteModalContext = null;
+    }
+
+    document.getElementById('close-delete-modal-btn').addEventListener('click', closeDeleteConfirmModal);
+    document.getElementById('cancel-delete-btn').addEventListener('click', closeDeleteConfirmModal);
+
+    confirmDeleteBtn.addEventListener('click', async () => {
+      if (!deleteModalContext) return;
+
+      if (deleteModalContext.mode === 'move-to-trash') {
+        const result = findParentAndRemoveNode(dbTree, deleteModalContext.targetId);
+        if (result) {
+          trashItems.unshift({
+            trashId: 'trash-' + Date.now() + '-' + Math.random().toString(36).substring(2, 6),
+            deletedAt: new Date().toISOString(),
+            originalParentId: result.parentId,
+            originalPathIds: result.parentPathIds,
+            originalPathNames: result.parentPathNames,
+            node: result.removedNode
+          });
+          await saveTreeToDB(dbTree, `Memindahkan "${deleteModalContext.targetName}" ke Sampah`);
+          renderDatabaseView();
+          showToast(`"${deleteModalContext.targetName}" dipindahkan ke Sampah.`, 'info');
+        }
+      } else if (deleteModalContext.mode === 'permanent-single') {
+        const idx = trashItems.findIndex(t => t.trashId === deleteModalContext.targetId);
+        if (idx !== -1) {
+          const removedEntry = trashItems[idx];
+          const fileNodes = collectAllDescendantFileNodes(removedEntry.node);
+          for (const fNode of fileNodes) {
+            await deleteFileBlob(fNode);
+          }
+          trashItems.splice(idx, 1);
+          await syncFullStateToGitHub(`Menghapus permanen "${removedEntry.node.name}"`, true);
+          renderTrashTab();
+          renderCurriculumUI();
+          showToast(`"${removedEntry.node.name}" dihapus permanen.`, 'info');
+        }
+      } else if (deleteModalContext.mode === 'empty-trash') {
+        for (const entry of trashItems) {
+          const fileNodes = collectAllDescendantFileNodes(entry.node);
+          for (const fNode of fileNodes) {
+            await deleteFileBlob(fNode);
+          }
+        }
+        trashItems = [];
+        await syncFullStateToGitHub('Mengosongkan seluruh folder Sampah', true);
+        renderTrashTab();
+        renderCurriculumUI();
+        showToast('Seluruh isi Sampah berhasil dikosongkan.', 'info');
+      }
+
+      closeDeleteConfirmModal();
+    });
+
+    async function restoreTrashItem(trashId) {
+      const idx = trashItems.findIndex(t => t.trashId === trashId);
+      if (idx === -1) return;
+
+      const entry = trashItems[idx];
+      let targetParent = findNodeById(dbTree, entry.originalParentId);
+
+      if (!targetParent && Array.isArray(entry.originalPathIds) && Array.isArray(entry.originalPathNames)) {
+        let walker = dbTree;
+        for (let i = 1; i < entry.originalPathIds.length; i++) {
+          const segId = entry.originalPathIds[i];
+          const segName = entry.originalPathNames[i] || 'Folder Dipulihkan';
+          let found = (walker.children || []).find(c => c.id === segId || c.name === segName);
+          if (!found) {
+            found = { id: segId, name: segName, type: 'folder', children: [] };
+            if (!walker.children) walker.children = [];
+            walker.children.push(found);
+          }
+          walker = found;
+        }
+        targetParent = walker;
+      }
+
+      if (!targetParent) targetParent = dbTree;
+      if (!targetParent.children) targetParent.children = [];
+
+      targetParent.children.push(entry.node);
+      trashItems.splice(idx, 1);
+
+      await syncFullStateToGitHub(`Memulihkan "${entry.node.name}" ke "${targetParent.name}"`, true);
+
+      renderTrashTab();
+      renderCurriculumUI();
+      showToast(`"${entry.node.name}" berhasil dipulihkan ke "${targetParent.name}".`, 'success');
+    }
+
+    function renderTrashTab() {
+      const container = document.getElementById('trash-container');
+      const emptyBtn = document.getElementById('btn-empty-trash');
+      renderCurriculumUI();
+
+      if (trashItems.length === 0) {
+        emptyBtn.classList.add('hidden');
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-dashed border-slate-300 p-12 text-center animate-fade-up">
+            <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+              <i data-lucide="sparkles" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-sm font-bold text-slate-800">Folder Sampah Bersih</h3>
+            <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
+              Tidak ada file atau folder yang dihapus saat ini.
+            </p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      emptyBtn.classList.remove('hidden');
+      container.innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden animate-fade-up">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  <th class="py-3 px-4">Nama Item Dihapus</th>
+                  <th class="py-3 px-4 hidden md:table-cell">Lokasi Asal</th>
+                  <th class="py-3 px-4 hidden sm:table-cell">Waktu Hapus</th>
+                  <th class="py-3 px-4 text-right">Aksi Pemulihan</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-sm">
+                ${trashItems.map(entry => {
+                  const isFolder = entry.node.type === 'folder';
+                  const originPath = (entry.originalPathNames || ['Database Utama']).join(' / ');
+                  const deletedDate = new Date(entry.deletedAt).toLocaleString('id-ID', {
+                    day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+                  });
+                  const detailSub = isFolder
+                    ? `${countFilesRecursive(entry.node)} berkas di dalam folder`
+                    : formatBytes(entry.node.size);
+
+                  return `
+                    <tr class="hover:bg-slate-50/80 transition-colors">
+                      <td class="py-3.5 px-4">
+                        <div class="flex items-center gap-3">
+                          <div class="w-9 h-9 rounded-lg ${isFolder ? 'bg-amber-100 text-amber-600' : 'bg-blue-50 text-blue-600'} flex items-center justify-center shrink-0">
+                            <i data-lucide="${isFolder ? 'folder' : 'file-text'}" class="w-4 h-4"></i>
+                          </div>
+                          <div class="min-w-0">
+                            <span class="font-bold text-slate-800 block truncate">${escapeHtml(entry.node.name)}</span>
+                            <span class="text-[11px] text-slate-400 font-mono">${detailSub}</span>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="py-3.5 px-4 text-xs text-slate-600 hidden md:table-cell font-mono">
+                        ${escapeHtml(originPath)}
+                      </td>
+                      <td class="py-3.5 px-4 text-xs text-slate-500 hidden sm:table-cell">
+                        ${deletedDate}
+                      </td>
+                      <td class="py-3.5 px-4 text-right">
+                        <div class="inline-flex items-center gap-2">
+                          <button
+                            type="button"
+                            data-restore-trash="${entry.trashId}"
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-2xs transition-colors cursor-pointer"
+                          >
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                            <span>Pulihkan</span>
+                          </button>
+                          <button
+                            type="button"
+                            data-perm-delete-trash="${entry.trashId}"
+                            title="Hapus Permanen"
+                            class="p-1.5 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 border border-transparent hover:border-rose-200 transition-colors cursor-pointer"
+                          >
+                            <i data-lucide="x-circle" class="w-4 h-4"></i>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      container.querySelectorAll('[data-restore-trash]').forEach(btn => {
+        btn.addEventListener('click', () => restoreTrashItem(btn.getAttribute('data-restore-trash')));
+      });
+
+      container.querySelectorAll('[data-perm-delete-trash]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-perm-delete-trash');
+          const entry = trashItems.find(t => t.trashId === id);
+          if (entry) openDeleteConfirmModal('permanent-single', id, entry.node.name, entry.node.type);
+        });
+      });
+
+      lucide.createIcons();
+    }
+
+    document.getElementById('btn-empty-trash').addEventListener('click', () => {
+      if (trashItems.length > 0) {
+        openDeleteConfirmModal('empty-trash', 'all', 'Semua Item Sampah', 'folder');
+      }
+    });
+
+    // =========================================================================
+    // 10. VALIDASI 3 TUGAS TUTON & SURAT KETERANGAN RESMI UPBJJ-UT PURWOKERTO
+    // =========================================================================
+    function getOfficialUTLogoSVG() {
+      return `
+        <svg viewBox="0 0 240 245" class="w-20 h-20 sm:w-24 sm:h-24 shrink-0" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Resmi Universitas Terbuka">
+          <defs>
+            <clipPath id="ut-globe-clip">
+              <circle cx="120" cy="84" r="64" />
+            </clipPath>
+          </defs>
+          <g clip-path="url(#ut-globe-clip)">
+            <circle cx="120" cy="84" r="64" fill="#163F93" />
+            <rect x="46" y="42" width="148" height="6.5" fill="#FFFFFF" />
+            <rect x="46" y="65" width="148" height="6.5" fill="#FFFFFF" />
+            <rect x="46" y="88" width="148" height="6.5" fill="#FFFFFF" />
+            <rect x="46" y="111" width="148" height="6.5" fill="#FFFFFF" />
+            <polygon points="120,34 110,152 130,152" fill="#FFFFFF" />
+          </g>
+          <path d="M 111,152 L 111,144 C 111,134 90,131 66,133 L 64,139 C 87,137 107,140 107,148 L 107,154 Z" fill="#163F93" />
+          <path d="M 129,152 L 129,144 C 129,134 150,131 174,133 L 176,139 C 153,137 133,140 133,148 L 133,154 Z" fill="#163F93" />
+          <path d="M 112,163 L 112,155 C 112,145 87,141 61,143 L 59,149 C 84,147 108,151 108,159 L 108,166 Z" fill="#163F93" />
+          <path d="M 128,163 L 128,155 C 128,145 153,141 179,143 L 181,149 C 156,147 132,151 132,159 L 132,166 Z" fill="#163F93" />
+          <path d="M 120,185 C 102,171 78,167 51,170 L 58,153 C 85,150 109,156 116,173 L 120,180 L 124,173 C 131,156 155,150 182,153 L 189,170 C 162,167 138,171 120,185 Z" fill="#163F93" />
+          <path d="M 117,178 C 103,164 82,160 58,163 L 62,157 C 85,154 106,159 117,173 Z" fill="#FDE100" />
+          <path d="M 123,178 C 137,164 158,160 182,163 L 178,157 C 155,154 134,159 123,173 Z" fill="#FDE100" />
+          <circle cx="120" cy="161" r="3" fill="#163F93" />
+          <line x1="120" y1="163" x2="120" y2="181" stroke="#163F93" stroke-width="2" />
+          <text x="120" y="218" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="18.2" letter-spacing="0.4" fill="#163F93">
+            UNIVERSITAS TERBUKA
+          </text>
+        </svg>
+      `;
+    }
+
+    function renderCertificateTab() {
+      const pillsContainer = document.getElementById('cert-semester-pills');
+      const summaryContainer = document.getElementById('cert-progress-summary');
+      const docWrapper = document.getElementById('cert-document-wrapper');
+
+      pillsContainer.innerHTML = [1, 2, 3, 4, 5, 6, 7, 8].map(sem => {
+        const evalData = evaluateSemesterTutonStatus(sem);
+        const isSelected = sem === selectedCertSemester;
+        const statusDot = evalData.isAllCompleted
+          ? '<span class="w-2 h-2 rounded-full bg-emerald-500"></span>'
+          : '<span class="w-2 h-2 rounded-full bg-amber-400"></span>';
+
+        return `
+          <button
+            type="button"
+            data-select-cert-sem="${sem}"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+              isSelected
+                ? 'bg-navy-900 text-white border-navy-900 shadow-xs'
+                : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'
+            }"
+          >
+            ${statusDot}
+            <span>Semester ${sem}</span>
+          </button>
+        `;
+      }).join('');
+
+      pillsContainer.querySelectorAll('[data-select-cert-sem]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedCertSemester = parseInt(btn.getAttribute('data-select-cert-sem'), 10);
+          renderCertificateTab();
+          syncFullStateToGitHub(`Memeriksa kelengkapan Tuton Semester ${selectedCertSemester}`, true);
+        });
+      });
+
+      const status = evaluateSemesterTutonStatus(selectedCertSemester);
+      const pct = status.totalCourses > 0 ? Math.round((status.completedCoursesCount / status.totalCourses) * 100) : 0;
+
+      summaryContainer.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-navy-800">
+              Progres Upload Tuton — Semester ${status.semester} (Kurikulum 20252)
+            </span>
+            <p class="text-xs text-slate-600 mt-0.5">
+              ${status.completedCoursesCount} dari ${status.totalCourses} mata kuliah telah memenuhi syarat minimal 3 Tugas Tuton.
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ${
+            status.isAllCompleted
+              ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+              : 'bg-amber-100 text-amber-800 border border-amber-300'
+          }">
+            ${status.isAllCompleted ? '✓ Syarat Terpenuhi (100%)' : `⏳ Progres ${pct}% (Belum Lengkap)`}
+          </span>
+        </div>
+
+        <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden mb-4">
+          <div class="h-full ${status.isAllCompleted ? 'bg-emerald-500' : 'bg-amber-500'} transition-all duration-300" style="width: ${pct}%"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+          ${status.courses.map(c => `
+            <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white border ${
+              c.isCompleted ? 'border-emerald-200' : 'border-amber-200'
+            } text-xs">
+              <div class="min-w-0">
+                <span class="font-mono font-bold text-[11px] text-navy-800">${escapeHtml(c.code)}</span>
+                <p class="font-medium text-slate-700 truncate" title="${escapeHtml(c.name)}">${escapeHtml(c.name)}</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-md font-mono font-bold text-[11px] shrink-0 ${
+                c.isCompleted ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-50 text-rose-700'
+              }">
+                ${c.fileCount}/3
+              </span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      if (!status.isAllCompleted) {
+        const incompleteList = status.courses.filter(c => !c.isCompleted);
+        docWrapper.innerHTML = `
+          <div class="bg-white rounded-2xl border-2 border-dashed border-amber-300 p-8 sm:p-10 text-center space-y-4 animate-fade-up">
+            <div class="w-16 h-16 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mx-auto">
+              <i data-lucide="lock" class="w-8 h-8"></i>
+            </div>
+            <div class="max-w-lg mx-auto space-y-2">
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Surat Keterangan Semester ${status.semester} Belum Dapat Diterbitkan
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Sesuai ketentuan sistem, setiap mata kuliah pada <strong>Semester ${status.semester}</strong> wajib memiliki minimal <strong>3 berkas Tugas Tuton</strong> sebelum Surat Keterangan kelengkapan upload dapat diterbitkan dan diunduh.
+              </p>
+            </div>
+            <div class="max-w-md mx-auto bg-amber-50/70 border border-amber-200 rounded-xl p-3.5 text-left">
+              <p class="text-xs font-bold text-amber-900 mb-1.5">Mata kuliah yang belum mencapai 3 Tugas Tuton:</p>
+              <ul class="text-xs text-amber-800 space-y-1 list-disc list-inside">
+                ${incompleteList.map(c => `<li><span class="font-mono font-semibold">${escapeHtml(c.code)}</span> — ${escapeHtml(c.name)} (${c.fileCount}/3 berkas)</li>`).join('')}
+              </ul>
+            </div>
+            <div class="pt-2">
+              <button
+                type="button"
+                id="btn-quick-prepare-sem"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-navy-900 hover:bg-navy-800 text-white shadow-xs transition-colors cursor-pointer"
+              >
+                <i data-lucide="folder-plus" class="w-4 h-4 text-gold-400"></i>
+                <span>Siapkan / Buka Folder Semester ${status.semester} di Database</span>
+              </button>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('btn-quick-prepare-sem').addEventListener('click', () => {
+          ensureSemesterStructureExists(status.semester);
+          switchMainTab('database', true);
+        });
+
+        lucide.createIcons();
+        return;
+      }
+
+      const todayFormatted = new Date().toLocaleDateString('id-ID', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+      const nomorSurat = `B/${String(selectedCertSemester).padStart(2, '0')}${STUDENT_PROFILE.nim.slice(-4)}/UN31.UPBJJ41/KM.00/${new Date().getFullYear()}`;
+
+      docWrapper.innerHTML = `
+        <div class="space-y-4 animate-fade-up">
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-emerald-950">Selamat! Seluruh Tugas Tuton Semester ${status.semester} Telah Lengkap</h4>
+                <p class="text-xs text-emerald-800">Surat Keterangan resmi telah terbit dan siap diunduh dalam format PDF atau dicetak.</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                id="btn-print-certificate"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 shadow-2xs transition-colors cursor-pointer"
+              >
+                <i data-lucide="printer" class="w-4 h-4"></i>
+                <span>Cetak</span>
+              </button>
+              <button
+                type="button"
+                id="btn-download-certificate-pdf"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-navy-900 hover:bg-navy-800 text-white shadow-sm transition-colors cursor-pointer"
+              >
+                <i data-lucide="download" class="w-4 h-4 text-gold-400"></i>
+                <span>Unduh Surat (PDF)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-slate-200/70 p-3 sm:p-6 rounded-2xl overflow-x-auto">
+            <div
+              id="printable-certificate-area"
+              class="bg-white max-w-[820px] mx-auto p-6 sm:p-12 shadow-xl border border-slate-300 text-slate-900"
+            >
+              <!-- KOP SURAT RESMI UNIVERSITAS TERBUKA PURWOKERTO -->
+              <div class="flex items-center gap-4 sm:gap-5 pb-4 border-b-[3px] border-double border-navy-900">
+                ${getOfficialUTLogoSVG()}
+                <div class="text-center flex-1 space-y-0.5">
+                  <p class="text-[10px] sm:text-xs font-bold tracking-wider uppercase text-slate-700">
+                    ${STUDENT_PROFILE.kantorUT.judul}
+                  </p>
+                  <p class="text-base sm:text-xl font-extrabold tracking-wide uppercase text-navy-900">
+                    ${STUDENT_PROFILE.kantorUT.universitas}
+                  </p>
+                  <p class="text-xs sm:text-sm font-bold uppercase text-navy-800">
+                    ${STUDENT_PROFILE.kantorUT.unit}
+                  </p>
+                  <p class="text-[10px] sm:text-[11px] text-slate-600 leading-snug pt-0.5">
+                    ${STUDENT_PROFILE.kantorUT.alamat}
+                  </p>
+                  <p class="text-[10px] sm:text-[11px] text-slate-600 leading-snug">
+                    ${STUDENT_PROFILE.kantorUT.kontak}
+                  </p>
+                </div>
+              </div>
+
+              <!-- JUDUL SURAT -->
+              <div class="text-center my-6 space-y-1">
+                <h2 class="text-base sm:text-lg font-extrabold uppercase tracking-wide underline decoration-2 underline-offset-4 text-slate-900">
+                  SURAT KETERANGAN KELENGKAPAN UPLOAD TUGAS TUTON
+                </h2>
+                <p class="text-xs font-mono text-slate-600">Nomor: ${nomorSurat}</p>
+              </div>
+
+              <!-- IDENTITAS MAHASISWA -->
+              <div class="text-xs sm:text-sm space-y-3 leading-relaxed">
+                <p>
+                  Berdasarkan verifikasi otomatis pada Sistem Repositori Digital Tugas Tutorial Online (Tuton) Mahasiswa Program Sarjana Universitas Terbuka, dengan ini menerangkan bahwa:
+                </p>
+
+                <table class="w-full max-w-xl my-2 text-xs sm:text-sm">
+                  <tbody>
+                    <tr>
+                      <td class="py-1 w-44 font-semibold text-slate-700">Nama Mahasiswa</td>
+                      <td class="py-1 w-4">:</td>
+                      <td class="py-1 font-bold text-slate-900">${STUDENT_PROFILE.nama}</td>
+                    </tr>
+                    <tr>
+                      <td class="py-1 font-semibold text-slate-700">Nomor Induk Mahasiswa</td>
+                      <td class="py-1">:</td>
+                      <td class="py-1 font-mono font-bold text-slate-900">${STUDENT_PROFILE.nim}</td>
+                    </tr>
+                    <tr>
+                      <td class="py-1 font-semibold text-slate-700">Program Studi</td>
+                      <td class="py-1">:</td>
+                      <td class="py-1">${STUDENT_PROFILE.prodiKode} / ${STUDENT_PROFILE.prodiNama}</td>
+                    </tr>
+                    <tr>
+                      <td class="py-1 font-semibold text-slate-700">UT Daerah</td>
+                      <td class="py-1">:</td>
+                      <td class="py-1">${STUDENT_PROFILE.utDaerahKode} / ${STUDENT_PROFILE.utDaerahNama}</td>
+                    </tr>
+                    <tr>
+                      <td class="py-1 font-semibold text-slate-700">Kurikulum / Masa</td>
+                      <td class="py-1">:</td>
+                      <td class="py-1">Kurikulum ${STUDENT_PROFILE.kurikulum} — Semester ${status.semester}</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-300 font-medium text-slate-900">
+                  "Data <strong>Semester ${status.semester}</strong> sudah lengkap, dan berikut daftar matakuliah yang sudah Anda upload:"
+                </div>
+
+                <!-- KOTAK DATA DAFTAR MATA KULIAH & KODE MATA KULIAH -->
+                <div class="pt-2">
+                  <table class="w-full border-collapse border border-slate-400 text-xs sm:text-sm">
+                    <thead>
+                      <tr class="bg-navy-900 text-white">
+                        <th class="border border-slate-400 py-2 px-3 text-center w-12">No</th>
+                        <th class="border border-slate-400 py-2 px-3 text-left w-32">Kode Mata Kuliah</th>
+                        <th class="border border-slate-400 py-2 px-3 text-left">Nama Mata Kuliah</th>
+                        <th class="border border-slate-400 py-2 px-3 text-center w-28">Jumlah Tugas</th>
+                        <th class="border border-slate-400 py-2 px-3 text-center w-24">Status</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${status.courses.map((c, index) => `
+                        <tr class="${index % 2 === 0 ? 'bg-white' : 'bg-slate-50'}">
+                          <td class="border border-slate-400 py-2 px-3 text-center">${index + 1}</td>
+                          <td class="border border-slate-400 py-2 px-3 font-mono font-bold text-navy-900">${escapeHtml(c.code)}</td>
+                          <td class="border border-slate-400 py-2 px-3 font-medium">${escapeHtml(c.name)}</td>
+                          <td class="border border-slate-400 py-2 px-3 text-center font-mono">${c.fileCount} / 3 Tugas</td>
+                          <td class="border border-slate-400 py-2 px-3 text-center font-bold text-emerald-700">SELESAI</td>
+                        </tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
+                </div>
+
+                <p class="pt-2">
+                  Demikian surat keterangan ini diterbitkan secara otomatis oleh sistem sebagai bukti sah bahwa mahasiswa bersangkutan telah menyelesaikan seluruh unggahan Tugas Tutorial Online (Tuton) pada <strong>Semester ${status.semester}</strong>.
+                </p>
+              </div>
+
+              <!-- TANDA TANGAN & PENGESAHAN DIGITAL -->
+              <div class="mt-8 pt-4 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6 text-xs sm:text-sm">
+                <div class="p-3 rounded-xl border border-slate-300 bg-slate-50 max-w-xs text-[11px] text-slate-600 space-y-1">
+                  <p class="font-bold text-navy-900 uppercase">Validasi Sistem Akademik</p>
+                  <p>Status: <span class="font-bold text-emerald-700">TERVERIFIKASI LENGKAP</span></p>
+                  <p>Total Mata Kuliah: ${status.totalCourses} MK (${status.totalCourses * 3}+ Tugas)</p>
+                  <p class="font-mono text-[10px] text-slate-400">ID: UT-PWT-${STUDENT_PROFILE.nim}-S${status.semester}</p>
+                </div>
+
+                <div class="text-left sm:text-center space-y-1 min-w-[230px]">
+                  <p>Purwokerto, ${todayFormatted}</p>
+                  <p class="font-semibold">Mahasiswa Penyusun Arsip,</p>
+                  <div class="h-16 flex items-center justify-center">
+                    <span class="px-3 py-1 rounded-lg border border-navy-800/30 bg-navy-900/5 font-mono text-[11px] text-navy-800">
+                      Ditandatangani secara digital
+                    </span>
+                  </div>
+                  <p class="font-bold underline text-slate-900">${STUDENT_PROFILE.nama}</p>
+                  <p class="font-mono text-xs text-slate-700">NIM. ${STUDENT_PROFILE.nim}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('btn-print-certificate').addEventListener('click', () => window.print());
+      document.getElementById('btn-download-certificate-pdf').addEventListener('click', () => {
+        const element = document.getElementById('printable-certificate-area');
+        const filename = `Surat_Keterangan_Tuton_Semester-${status.semester}_${STUDENT_PROFILE.nim}.pdf`;
+        showToast('Menyiapkan dokumen PDF Surat Keterangan...', 'info');
+
+        if (typeof html2pdf !== 'undefined') {
+          html2pdf()
+            .set({
+              margin: [10, 10, 10, 10],
+              filename,
+              image: { type: 'jpeg', quality: 0.98 },
+              html2canvas: { scale: 2, useCORS: true },
+              jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            })
+            .from(element)
+            .save()
+            .then(() => showToast(`Berhasil mengunduh "${filename}".`, 'success'));
+        } else {
+          window.print();
+        }
+      });
+
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 11. TEMPLATE GENERATOR FOLDER SEMESTER 1-8 (SESUAI LKAM)
+    // =========================================================================
+    const templateSemModal = document.getElementById('template-sem-modal');
+    const templateSemGrid = document.getElementById('template-semester-grid');
+
+    document.getElementById('btn-template-semester').addEventListener('click', () => {
+      templateSemGrid.innerHTML = [1, 2, 3, 4, 5, 6, 7, 8].map(sem => {
+        const mkCount = (LKAM_CURRICULUM[sem] || []).length;
+        return `
+          <button
+            type="button"
+            data-gen-sem="${sem}"
+            class="p-3.5 rounded-xl border border-slate-200 hover:border-navy-800 hover:bg-navy-900 hover:text-white text-left transition-all group cursor-pointer"
+          >
+            <span class="block text-xs font-extrabold">Semester ${sem}</span>
+            <span class="block text-[11px] text-slate-500 group-hover:text-gold-400 mt-0.5">${mkCount} Mata Kuliah</span>
+          </button>
+        `;
+      }).join('');
+
+      templateSemGrid.querySelectorAll('[data-gen-sem]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const sem = parseInt(btn.getAttribute('data-gen-sem'), 10);
+          await ensureSemesterStructureExists(sem);
+          templateSemModal.classList.add('hidden');
+          renderDatabaseView();
+        });
+      });
+
+      templateSemModal.classList.remove('hidden');
+    });
+
+    document.getElementById('close-template-modal').addEventListener('click', () => {
+      templateSemModal.classList.add('hidden');
+    });
+
+    async function ensureSemesterStructureExists(semNum) {
+      const semFolderName = `Tuton_Semester-${semNum}`;
+      if (!dbTree.children) dbTree.children = [];
+
+      let semFolder = dbTree.children.find(
+        c => c.type === 'folder' && c.name.toLowerCase() === semFolderName.toLowerCase()
+      );
+      if (!semFolder) {
+        semFolder = {
+          id: `tuton-sem-${semNum}-${Date.now()}`,
+          name: semFolderName,
+          type: 'folder',
+          children: []
+        };
+        dbTree.children.push(semFolder);
+      }
+
+      if (!semFolder.children) semFolder.children = [];
+      let tugasFolder = semFolder.children.find(
+        c => c.type === 'folder' && c.name.toLowerCase() === 'tugas_tuton'
+      );
+      if (!tugasFolder) {
+        tugasFolder = {
+          id: `tugas-tuton-sem-${semNum}-${Date.now()}`,
+          name: 'Tugas_Tuton',
+          type: 'folder',
+          children: []
+        };
+        semFolder.children.push(tugasFolder);
+      }
+
+      if (!tugasFolder.children) tugasFolder.children = [];
+      const courses = LKAM_CURRICULUM[semNum] || [];
+      let addedCount = 0;
+
+      for (const course of courses) {
+        const exists = tugasFolder.children.some(
+          c => c.type === 'folder' && c.name.toUpperCase().includes(course.code.toUpperCase())
+        );
+        if (!exists) {
+          tugasFolder.children.push({
+            id: `mk-${course.code.toLowerCase()}-${Date.now()}-${Math.random().toString(36).substring(2, 5)}`,
+            name: course.folderName,
+            type: 'folder',
+            children: []
+          });
+          addedCount++;
+        }
+      }
+
+      currentPathIds = ['root', semFolder.id, tugasFolder.id];
+      await saveTreeToDB(dbTree, `Menyiapkan struktur folder ${semFolderName} (${addedCount} MK baru)`);
+      updateCurriculumFromFolderName(semFolderName, true);
+
+      if (addedCount > 0) {
+        showToast(`Struktur ${semFolderName} (${addedCount} folder mata kuliah LKAM) berhasil dibuat.`, 'success');
+      } else {
+        showToast(`Membuka struktur ${semFolderName}.`, 'info');
+      }
+    }
+
+    // =========================================================================
+    // 12. MODAL PRATINJAU & UNDUH DOKUMEN (TERMASUK UNDUH DARI GITHUB)
+    // =========================================================================
+    const fileModal = document.getElementById('file-modal');
+    const modalFileName = document.getElementById('modal-file-name');
+    const modalFileMeta = document.getElementById('modal-file-meta');
+    const modalPreviewBody = document.getElementById('modal-preview-body');
+    const modalDownloadBtn = document.getElementById('modal-download-btn');
+    const replaceFileInput = document.getElementById('replace-file-input');
+
+    async function openFilePreviewModal(fileNode) {
+      activeFileNode = fileNode;
+      modalFileName.textContent = fileNode.name;
+      const syncSourceLabel = fileNode.githubPath ? ' • Tersimpan di GitHub' : '';
+      modalFileMeta.textContent = `${fileNode.course ? fileNode.course + ' • ' : ''}Ukuran: ${formatBytes(fileNode.size)}${syncSourceLabel}`;
+
+      modalPreviewBody.innerHTML = `
+        <div class="flex flex-col items-center gap-2 text-slate-500">
+          <i data-lucide="loader-2" class="w-7 h-7 animate-spin text-navy-800"></i>
+          <p class="text-xs font-medium">Memuat pratinjau dokumen...</p>
+        </div>
+      `;
+      fileModal.classList.remove('hidden');
+      lucide.createIcons();
+
+      const realBlob = await getFileBlob(fileNode);
+      const ext = (fileNode.ext || '').toLowerCase();
+
+      if (realBlob) {
+        const blobUrl = URL.createObjectURL(realBlob);
+        if (ext === 'pdf') {
+          modalPreviewBody.innerHTML = `<iframe src="${blobUrl}" class="w-full h-[420px] rounded-xl border border-slate-200 bg-white"></iframe>`;
+        } else if (['png', 'jpg', 'jpeg', 'webp'].includes(ext)) {
+          modalPreviewBody.innerHTML = `<img src="${blobUrl}" alt="${escapeHtml(fileNode.name)}" class="max-h-[400px] rounded-xl shadow-md object-contain" />`;
+        } else {
+          modalPreviewBody.innerHTML = `
+            <div class="text-center space-y-3 p-6">
+              <div class="w-16 h-16 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center mx-auto">
+                <i data-lucide="file-check-2" class="w-8 h-8"></i>
+              </div>
+              <h4 class="font-bold text-slate-800">${escapeHtml(fileNode.name)}</h4>
+              <p class="text-xs text-slate-500 max-w-sm">Berkas asli (${formatBytes(realBlob.size)}) siap diunduh.</p>
+            </div>
+          `;
+        }
+      } else {
+        const meta = getFileVisualMeta(ext);
+        modalPreviewBody.innerHTML = `
+          <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 max-w-lg w-full text-center space-y-4 shadow-xs">
+            <div class="w-16 h-16 rounded-2xl ${meta.bg} ${meta.text} flex items-center justify-center mx-auto">
+              <i data-lucide="${meta.icon}" class="w-8 h-8"></i>
+            </div>
+            <div class="space-y-1">
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${meta.badge}">
+                ${meta.label}
+              </span>
+              <h4 class="text-base font-bold text-slate-900 pt-1">${escapeHtml(fileNode.name)}</h4>
+              <p class="text-xs text-slate-500">
+                ${fileNode.course || 'Tugas Tutorial Online — S1 Ilmu Hukum Universitas Terbuka'}
+              </p>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-3.5 text-left text-xs text-slate-600 space-y-1.5 border border-slate-200/70">
+              <div class="flex justify-between"><span class="text-slate-400">Mahasiswa:</span><span class="font-semibold text-slate-800">${STUDENT_PROFILE.nama}</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">NIM:</span><span class="font-mono font-semibold text-slate-800">${STUDENT_PROFILE.nim}</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">Ukuran Tercatat:</span><span class="font-mono font-semibold text-slate-800">${formatBytes(fileNode.size)}</span></div>
+            </div>
+            <p class="text-[11px] text-slate-400 leading-relaxed">
+              *Ini adalah metadata arsip dari <code class="font-mono text-slate-600">Format_UT-S1.zip</code>. Gunakan tombol <strong>Lampirkan File Asli</strong> di bawah jika ingin mengunggah dokumen fisik ke GitHub Anda.
+            </p>
+          </div>
+        `;
+      }
+
+      lucide.createIcons();
+    }
+
+    document.getElementById('close-modal-btn').addEventListener('click', () => {
+      fileModal.classList.add('hidden');
+      activeFileNode = null;
+    });
+
+    replaceFileInput.addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file || !activeFileNode) return;
+      await saveFileBlob(activeFileNode.id, file, activeFileNode);
+      activeFileNode.size = file.size;
+      activeFileNode.ext = getFileExtension(file.name);
+      await saveTreeToDB(dbTree, `Melampirkan berkas asli "${file.name}" pada "${activeFileNode.name}"`);
+      renderDatabaseView();
+      openFilePreviewModal(activeFileNode);
+      showToast(`Berkas asli "${file.name}" berhasil disimpan${githubConnected ? ' ke GitHub' : ''}.`, 'success');
+      replaceFileInput.value = '';
+    });
+
+    modalDownloadBtn.addEventListener('click', async () => {
+      if (!activeFileNode) return;
+      const realBlob = await getFileBlob(activeFileNode);
+      if (realBlob) {
+        triggerDownload(realBlob, activeFileNode.name);
+        showToast(`Mengunduh "${activeFileNode.name}"...`, 'success');
+      } else {
+        const content = [
+          '====================================================================',
+          'REPOSITORI TUGAS AKADEMIK — UNIVERSITAS TERBUKA',
+          '====================================================================',
+          `Nama Mahasiswa : ${STUDENT_PROFILE.nama}`,
+          `NIM            : ${STUDENT_PROFILE.nim}`,
+          `Program Studi  : ${STUDENT_PROFILE.prodiNama}`,
+          `Nama Berkas    : ${activeFileNode.name}`,
+          `Mata Kuliah    : ${activeFileNode.course || '-'}`,
+          `Ukuran Arsip   : ${formatBytes(activeFileNode.size)}`,
+          '====================================================================',
+          'Catatan: Lampirkan file asli melalui menu pratinjau untuk menyimpan',
+          'dokumen fisik ke dalam repositori GitHub Anda.'
+        ].join('\n');
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        triggerDownload(blob, `${activeFileNode.name}.txt`);
+        showToast(`Lembar metadata "${activeFileNode.name}" diunduh.`, 'info');
+      }
+    });
+
+    function triggerDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    // =========================================================================
+    // 13. BUAT FOLDER, UBAH NAMA, UPLOAD FOLDER & UPLOAD FILE KE GITHUB
+    // =========================================================================
+    const folderModal = document.getElementById('folder-modal');
+    const folderModalTitle = document.getElementById('folder-modal-title');
+    const folderForm = document.getElementById('folder-form');
+    const folderNameInput = document.getElementById('folder-name-input');
+    const fileUploadInput = document.getElementById('file-upload-input');
+    const folderUploadInput = document.getElementById('folder-upload-input');
+
+    function openFolderModal(mode, folderNode = null) {
+      folderModalMode = mode;
+      if (mode === 'rename' && folderNode) {
+        targetRenameFolderId = folderNode.id;
+        folderModalTitle.innerHTML = `<i data-lucide="pencil" class="w-4 h-4 text-gold-400"></i><span>Ubah Nama Folder</span>`;
+        folderNameInput.value = folderNode.name;
+      } else {
+        targetRenameFolderId = null;
+        folderModalTitle.innerHTML = `<i data-lucide="folder-plus" class="w-4 h-4 text-gold-400"></i><span>Buat Folder Baru</span>`;
+        folderNameInput.value = '';
+      }
+      folderModal.classList.remove('hidden');
+      lucide.createIcons();
+      setTimeout(() => folderNameInput.focus(), 50);
+    }
+
+    document.getElementById('btn-new-folder').addEventListener('click', () => openFolderModal('create'));
+    document.getElementById('close-folder-modal-btn').addEventListener('click', () => folderModal.classList.add('hidden'));
+    document.getElementById('cancel-folder-btn').addEventListener('click', () => folderModal.classList.add('hidden'));
+
+    folderForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = folderNameInput.value.trim();
+      if (!name) return;
+
+      if (folderModalMode === 'rename' && targetRenameFolderId) {
+        const node = findNodeById(dbTree, targetRenameFolderId);
+        if (node) {
+          const oldName = node.name;
+          node.name = name;
+          await saveTreeToDB(dbTree, `Mengubah nama folder "${oldName}" menjadi "${name}"`);
+          updateCurriculumFromFolderName(name, false);
+          renderDatabaseView();
+          showToast(`Nama folder diperbarui menjadi "${name}".`, 'success');
+        }
+      } else {
+        const currentFolder = getCurrentFolder();
+        if (!currentFolder.children) currentFolder.children = [];
+        currentFolder.children.push({
+          id: 'folder-' + Date.now() + '-' + Math.random().toString(36).substring(2, 6),
+          name,
+          type: 'folder',
+          children: []
+        });
+        await saveTreeToDB(dbTree, `Membuat folder baru "${name}" di "${currentFolder.name}"`);
+        updateCurriculumFromFolderName(name, false);
+        renderDatabaseView();
+        showToast(`Folder "${name}" berhasil dibuat.`, 'success');
+      }
+
+      folderModal.classList.add('hidden');
+    });
+
+    // Upload Folder Utuh beserta seluruh sub-folder dan berkasnya
+    folderUploadInput.addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (files.length === 0) return;
+
+      const currentFolder = getCurrentFolder();
+      if (!currentFolder.children) currentFolder.children = [];
+
+      const topLevelFolderNames = new Set();
+      let uploadedFilesCount = 0;
+
+      for (const file of files) {
+        const relPath = file.webkitRelativePath || file.name;
+        const parts = relPath.split('/').filter(Boolean);
+
+        if (parts.length > 0) {
+          topLevelFolderNames.add(parts[0]);
+        }
+
+        let targetParent = currentFolder;
+        for (let i = 0; i < parts.length - 1; i++) {
+          const folderSegment = parts[i];
+          if (!targetParent.children) targetParent.children = [];
+          let existingSub = targetParent.children.find(
+            c => c.type === 'folder' && c.name === folderSegment
+          );
+          if (!existingSub) {
+            existingSub = {
+              id: 'folder-' + Date.now() + '-' + Math.random().toString(36).substring(2, 7),
+              name: folderSegment,
+              type: 'folder',
+              children: []
+            };
+            targetParent.children.push(existingSub);
+          }
+          targetParent = existingSub;
+        }
+
+        const fileName = parts[parts.length - 1] || file.name;
+        const fileId = 'file-' + Date.now() + '-' + Math.random().toString(36).substring(2, 7);
+        const newFileNode = {
+          id: fileId,
+          name: fileName,
+          type: 'file',
+          ext: getFileExtension(fileName),
+          size: file.size,
+          course: targetParent.id !== 'root' ? targetParent.name : 'Unggahan Folder'
+        };
+        await saveFileBlob(fileId, file, newFileNode);
+        if (!targetParent.children) targetParent.children = [];
+        targetParent.children.push(newFileNode);
+        uploadedFilesCount++;
+      }
+
+      const folderLabel = Array.from(topLevelFolderNames)[0] || 'Folder';
+      await saveTreeToDB(dbTree, `Mengunggah folder "${folderLabel}" (${uploadedFilesCount} berkas)`);
+
+      let curriculumUpdated = false;
+      for (const topFolderName of topLevelFolderNames) {
+        if (parseSemesterPattern(topFolderName)) {
+          updateCurriculumFromFolderName(topFolderName, false);
+          curriculumUpdated = true;
+        }
+      }
+
+      renderDatabaseView();
+      if (!curriculumUpdated) {
+        showToast(`Folder "${folderLabel}" (${uploadedFilesCount} berkas) berhasil diunggah${githubConnected ? ' ke GitHub' : ''}.`, 'success');
+      }
+      folderUploadInput.value = '';
+    });
+
+    // Upload File Satuan / Banyak File
+    fileUploadInput.addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (files.length === 0) return;
+
+      const currentFolder = getCurrentFolder();
+      if (!currentFolder.children) currentFolder.children = [];
+
+      for (const file of files) {
+        const fileId = 'file-' + Date.now() + '-' + Math.random().toString(36).substring(2, 7);
+        const newFileNode = {
+          id: fileId,
+          name: file.name,
+          type: 'file',
+          ext: getFileExtension(file.name),
+          size: file.size,
+          course: currentFolder.id !== 'root' ? currentFolder.name : 'Unggahan Umum'
+        };
+        await saveFileBlob(fileId, file, newFileNode);
+        currentFolder.children.push(newFileNode);
+      }
+
+      const uploadedNames = files.map(f => f.name).join(', ');
+      await saveTreeToDB(dbTree, `Mengunggah ${files.length} berkas (${uploadedNames}) ke "${currentFolder.name}"`);
+      renderDatabaseView();
+      showToast(`${files.length} berkas berhasil diunggah ke "${currentFolder.name}"${githubConnected ? ' & GitHub' : ''}.`, 'success');
+      fileUploadInput.value = '';
+    });
+
+    function getFileExtension(filename) {
+      const parts = filename.split('.');
+      return parts.length > 1 ? parts.pop().toLowerCase() : 'file';
+    }
+
+    // =========================================================================
+    // 14. PENCARIAN, KONTROL TAMPILAN & RESET DATABASE
+    // =========================================================================
+    const searchInput = document.getElementById('search-input');
+    const clearSearchBtn = document.getElementById('clear-search-btn');
+
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', searchQuery.trim().length === 0);
+      renderDatabaseView();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderDatabaseView();
+    });
+
+    document.getElementById('btn-back-folder').addEventListener('click', () => {
+      if (currentPathIds.length > 1) {
+        currentPathIds.pop();
+        const backFolder = getCurrentFolder();
+        renderDatabaseView();
+        syncFullStateToGitHub(`Kembali ke folder "${backFolder ? backFolder.name : 'Database Utama'}"`, true);
+      }
+    });
+
+    const viewGridBtn = document.getElementById('view-grid-btn');
+    const viewListBtn = document.getElementById('view-list-btn');
+
+    viewGridBtn.addEventListener('click', () => {
+      viewMode = 'grid';
+      viewGridBtn.className = 'p-1.5 rounded-lg bg-white text-navy-900 shadow-xs transition-all cursor-pointer';
+      viewListBtn.className = 'p-1.5 rounded-lg text-slate-500 hover:text-slate-800 transition-all cursor-pointer';
+      renderDatabaseView();
+    });
+
+    viewListBtn.addEventListener('click', () => {
+      viewMode = 'list';
+      viewListBtn.className = 'p-1.5 rounded-lg bg-white text-navy-900 shadow-xs transition-all cursor-pointer';
+      viewGridBtn.className = 'p-1.5 rounded-lg text-slate-500 hover:text-slate-800 transition-all cursor-pointer';
+      renderDatabaseView();
+    });
+
+    document.getElementById('btn-reset-db').addEventListener('click', async () => {
+      dbTree = createInitialDatabase();
+      trashItems = [];
+      activeCurriculum = {
+        label: 'Tuton_Semester-1',
+        semesterNumber: 1,
+        patternPrefix: 'Tuton_Semester-'
+      };
+      selectedCertSemester = 1;
+      await syncFullStateToGitHub('Mereset seluruh database ke bawaan Tuton_Semester-1', true);
+      renderCurriculumUI();
+
+      currentPathIds = ['root'];
+      searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      switchMainTab('database', false);
+      showToast('Struktur direktori, sampah & kurikulum dikembalikan ke bawaan Tuton_Semester-1.', 'info');
+    });
+
+    async function saveTreeToDB(treeData, activityDesc = null) {
+      dbTree = treeData;
+      await syncFullStateToGitHub(activityDesc, true);
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+
+      const colors = {
+        success: 'bg-emerald-900 text-white border-emerald-700',
+        error: 'bg-rose-900 text-white border-rose-700',
+        info: 'bg-navy-900 text-white border-navy-700'
+      };
+      const icons = {
+        success: 'check-circle-2',
+        error: 'alert-circle',
+        info: 'info'
+      };
+
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg border text-xs font-medium animate-fade-up ${colors[type] || colors.info}`;
+      toast.innerHTML = `<i data-lucide="${icons[type] || 'info'}" class="w-4 h-4 text-gold-400 shrink-0"></i><span>${escapeHtml(message)}</span>`;
+
+      container.appendChild(toast);
+      lucide.createIcons();
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 3600);
+    }
+
+    // =========================================================================
+    // 15. MODAL PENGATURAN GITHUB REPOSITORY & AUTO-CONNECT HP
+    // =========================================================================
+    const githubConfigModal = document.getElementById('github-config-modal');
+    const ghOwnerInput = document.getElementById('gh-owner-input');
+    const ghRepoInput = document.getElementById('gh-repo-input');
+    const ghBranchInput = document.getElementById('gh-branch-input');
+    const ghTokenInput = document.getElementById('gh-token-input');
 
     document.getElementById('toggle-gh-token-btn').addEventListener('click', () => {
       const isPass = ghTokenInput.type === 'password';
       ghTokenInput.type = isPass ? 'text' : 'password';
-      ghTokenInput.innerHTML = '';
-      document.getElementById('toggle-gh-token-btn').innerHTML = `<i data-lucide="${isPass ? 'eye-off' : 'eye'}" class="w-4 h-4"></i>`;
+      document.getElementById('gh-token-eye-icon').setAttribute('data-lucide', isPass ? 'eye-off' : 'eye');
       lucide.createIcons();
     });
 
-    document.getElementById('btn-fill-saved-github').addEventListener('click', () => {
-      ghOwnerInput.value = (githubConfig && githubConfig.owner) || DEFAULT_GITHUB_PRESET.owner;
-      ghRepoInput.value = (githubConfig && githubConfig.repo) || DEFAULT_GITHUB_PRESET.repo;
-      ghBranchInput.value = (githubConfig && githubConfig.branch) || DEFAULT_GITHUB_PRESET.branch;
-      if (githubConfig && githubConfig.token) {
-        ghTokenInput.value = githubConfig.token;
-        showToast('Data GitHub (Milwan12 / Tugas-Tuton-UT) diisi ke formulir.', 'info');
-      } else {
-        showToast('Username & Repository diisi. Silakan tempel Personal Access Token baru Anda.', 'info');
-      }
-    });
-<!-- ... existing code ... -->
+    function openGitHubConfigModal() {
+      const statusBox = document.getElementById('github-modal-status-box');
+      const statusTitle = document.getElementById('github-modal-status-title');
+      const statusDesc = document.getElementById('github-modal-status-desc');
+      const statusBadge = document.getElementById('github-modal-badge');
+      const clearBtn = document.getElementById('btn-clear-github-config');
+      const shareTools = document.getElementById('github-share-tools');
+
       if (githubConfig) {
         ghOwnerInput.value = githubConfig.owner || '';
         ghRepoInput.value = githubConfig.repo || '';
         ghBranchInput.value = githubConfig.branch || 'main';
-        if (githubConfig.token) ghTokenInput.value = githubConfig.token;
-      } else {
-        ghOwnerInput.value = DEFAULT_GITHUB_PRESET.owner;
-        ghRepoInput.value = DEFAULT_GITHUB_PRESET.repo;
-        ghBranchInput.value = DEFAULT_GITHUB_PRESET.branch;
-      }
-<!-- ... existing code ... -->
-      if (githubConfig && githubConfig.token) {
-        await initGitHubConnection(false);
-      } else {
-        updateGitHubSyncUI('disconnected', 'Hubungkan GitHub');
+        ghTokenInput.value = githubConfig.token || '';
       }
 
+      if (githubConnected && githubConfig) {
+        statusBox.className = 'p-4 rounded-xl border bg-emerald-50 border-emerald-200 flex items-start justify-between gap-3';
+        statusTitle.textContent = `Terhubung ke GitHub: ${githubConfig.owner}/${githubConfig.repo}`;
+        statusDesc.textContent = `Branch "${githubConfig.branch}" aktif. Setiap upload file/folder, pembuatan folder, maupun navigasi otomatis tersimpan ke database/repo_state.json di repository GitHub Anda.`;
+        statusBadge.textContent = 'ONLINE • SYNC';
+        statusBadge.className = 'px-2.5 py-1 rounded-lg font-mono font-bold text-[11px] bg-emerald-600 text-white shrink-0';
+        clearBtn.classList.remove('hidden');
+        shareTools.classList.remove('hidden');
+      } else {
+        statusBox.className = 'p-4 rounded-xl border bg-amber-50 border-amber-200 flex items-start justify-between gap-3';
+        statusTitle.textContent = 'Belum Terhubung ke GitHub Repository';
+        statusDesc.textContent = 'Masukkan Username GitHub, Nama Repository, dan Personal Access Token (izin repo) di bawah ini untuk mengaktifkan penyimpanan langsung ke GitHub.';
+        statusBadge.textContent = 'OFFLINE';
+        statusBadge.className = 'px-2.5 py-1 rounded-lg font-mono font-bold text-[11px] bg-amber-600 text-white shrink-0';
+        clearBtn.classList.toggle('hidden', !githubConfig);
+        shareTools.classList.add('hidden');
+      }
+
+      githubConfigModal.classList.remove('hidden');
       lucide.createIcons();
+    }
+
+    document.getElementById('github-sync-badge').addEventListener('click', openGitHubConfigModal);
+    document.getElementById('btn-banner-open-github').addEventListener('click', openGitHubConfigModal);
+    document.getElementById('close-github-modal').addEventListener('click', () => githubConfigModal.classList.add('hidden'));
+    document.getElementById('btn-close-github-footer').addEventListener('click', () => githubConfigModal.classList.add('hidden'));
+
+    document.getElementById('btn-force-sync-now').addEventListener('click', async () => {
+      if (!githubConnected) {
+        openGitHubConfigModal();
+        return;
+      }
+      await pullLatestFromGitHub(false);
+      await syncFullStateToGitHub('Sinkronisasi manual dengan GitHub Repository', true);
     });
+
+    document.getElementById('github-config-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const owner = ghOwnerInput.value.trim();
+      const repo = ghRepoInput.value.trim();
+      const branch = (ghBranchInput.value.trim() || 'main');
+      const token = ghTokenInput.value.trim();
+
+      if (!owner || !repo || !token) {
+        showToast('Harap lengkapi Username GitHub, Nama Repository, dan Token.', 'error');
+        return;
+      }
+
+      const newCfg = { owner, repo, branch, token };
+      localStorage.setItem(STORAGE_KEY_GITHUB_CFG, JSON.stringify(newCfg));
+      const ok = await initGitHubConnection(true);
+      if (ok) {
+        await syncFullStateToGitHub(`Menghubungkan perangkat ${DEVICE_FINGERPRINT} ke GitHub`, true);
+        openGitHubConfigModal();
+      }
+    });
+
+    document.getElementById('btn-clear-github-config').addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY_GITHUB_CFG);
+      githubConfig = null;
+      githubConnected = false;
+      if (githubPollTimer) clearInterval(githubPollTimer);
+      updateGitHubSyncUI('disconnected', 'Hubungkan GitHub');
+      openGitHubConfigModal();
+      showToast('Koneksi GitHub Repository diputuskan.', 'info');
+    });
+
+    document.getElementById('btn-copy-github-autoconnect').addEventListener('click', () => {
+      if (!githubConfig) return;
+      const encoded = utf8ToBase64(JSON.stringify(githubConfig));
+      const baseUrl = window.location.origin + window.location.pathname;
+      const fullUrl = `${baseUrl}#gh=${encoded}`;
+
+      const tempInput = document.createElement('input');
+      tempInput.value = fullUrl;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      tempInput.remove();
+
+      showToast('Link Auto-Connect GitHub berhasil disalin! Buka link ini di HP Anda agar langsung terhubung otomatis.', 'success');
+    });
+
+    document.getElementById('btn-download-github-html').addEventListener('click', () => {
+      const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+      triggerDownload(blob, 'index.html');
+      showToast('File index.html berhasil diunduh! Upload file ini ke repository GitHub Anda.', 'success');
+    });
+
+    // =========================================================================
+    // 16. INISIALISASI SAAT HALAMAN DIMUAT
+    // =========================================================================
+    async function bootstrapApp() {
+      lucide.createIcons();
+      await initGitHubConnection(false);
+      renderCurriculumUI();
+      renderLastActivityBar();
+
+      if (localStorage.getItem(PERSISTENT_AUTH_KEY) === VALID_NIM) {
+        enterDashboardDirectly();
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', bootstrapApp);
+    } else {
+      bootstrapApp();
+    }
   </script>
 </body>
 </html>
