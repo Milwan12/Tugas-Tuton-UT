@@ -606,16 +606,16 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Memindahkan \"Tuton_Semester-2\" ke Sampah",
+    "action": "Membuka Folder Sampah",
     "device": "Laptop Windows",
-    "updatedAt": 1797254973602
+    "updatedAt": 1797254979535
   },
   "latestNavigation": {
     "currentPathIds": [
       "root"
     ],
-    "activeTab": "database",
+    "activeTab": "trash",
     "selectedCertSemester": 2
   },
-  "updatedAt": 1797254973602
+  "updatedAt": 1797254979535
 }
