@@ -304,6 +304,62 @@
             ]
           }
         ]
+      },
+      {
+        "id": "tuton-sem-3-1797256566191",
+        "name": "Tuton_Semester-3",
+        "type": "folder",
+        "children": [
+          {
+            "id": "tugas-tuton-sem-3-1797256566191",
+            "name": "Tugas_Tuton",
+            "type": "folder",
+            "children": [
+              {
+                "id": "mk-fsih4201-1797256566191-s7g",
+                "name": "Hukum Internasional_FSIH4201",
+                "type": "folder",
+                "children": []
+              },
+              {
+                "id": "mk-fsih4202-1797256566191-0hb",
+                "name": "Hukum Acara Perdata_FSIH4202",
+                "type": "folder",
+                "children": []
+              },
+              {
+                "id": "mk-fsih4203-1797256566191-65z",
+                "name": "Hukum Acara Pidana_FSIH4203",
+                "type": "folder",
+                "children": []
+              },
+              {
+                "id": "mk-fsih4204-1797256566191-025",
+                "name": "Hukum Islam dan Acara Peradilan Agama_FSIH4204",
+                "type": "folder",
+                "children": []
+              },
+              {
+                "id": "mk-fsih4205-1797256566191-fse",
+                "name": "Hukum Agraria_FSIH4205",
+                "type": "folder",
+                "children": []
+              },
+              {
+                "id": "mk-fsih4206-1797256566191-fvi",
+                "name": "Hukum Adat_FSIH4206",
+                "type": "folder",
+                "children": []
+              },
+              {
+                "id": "mk-mkdi4202-1797256566191-142",
+                "name": "Belajar di Era Digital_MKDI4202",
+                "type": "folder",
+                "children": []
+              }
+            ]
+          }
+        ]
       }
     ]
   },
@@ -365,23 +421,23 @@
     }
   ],
   "activeCurriculum": {
-    "label": "Tuton_Semester-1",
-    "semesterNumber": 1,
+    "label": "Tuton_Semester-2",
+    "semesterNumber": 2,
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Menyiapkan struktur folder Tuton_Semester-2 (5 MK baru)",
+    "action": "Menyiapkan struktur folder Tuton_Semester-3 (7 MK baru)",
     "device": "HP Android",
-    "updatedAt": 1797256556412
+    "updatedAt": 1797256566191
   },
   "latestNavigation": {
     "currentPathIds": [
       "root",
-      "tuton-sem-2-1797256556412",
-      "tugas-tuton-sem-2-1797256556412"
+      "tuton-sem-3-1797256566191",
+      "tugas-tuton-sem-3-1797256566191"
     ],
     "activeTab": "database",
-    "selectedCertSemester": 1
+    "selectedCertSemester": 2
   },
-  "updatedAt": 1797256556412
+  "updatedAt": 1797256566191
 }
