@@ -595,16 +595,17 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Membuka folder \"Database Utama\"",
+    "action": "Membuka direktori \"Tuton_Semester-2\"",
     "device": "Laptop Windows",
-    "updatedAt": 1797254843050
+    "updatedAt": 1797254858425
   },
   "latestNavigation": {
     "currentPathIds": [
-      "root"
+      "root",
+      "tuton-sem-2-1797254821775"
     ],
     "activeTab": "database",
     "selectedCertSemester": 2
   },
-  "updatedAt": 1797254843050
+  "updatedAt": 1797254858425
 }
