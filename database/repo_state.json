@@ -595,16 +595,18 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Membuka Penjelajah Database Tugas",
+    "action": "Membuka direktori \"Tugas_Tuton\"",
     "device": "Laptop Windows",
-    "updatedAt": 1797254917739
+    "updatedAt": 1797254920943
   },
   "latestNavigation": {
     "currentPathIds": [
-      "root"
+      "root",
+      "folder-1797254060054-e1hob",
+      "folder-1797254060054-75kkl"
     ],
     "activeTab": "database",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797254917739
+  "updatedAt": 1797254920943
 }
