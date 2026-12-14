@@ -260,8 +260,21 @@
             ]
           }
         ]
-      },
-      {
+      }
+    ]
+  },
+  "trashItems": [
+    {
+      "trashId": "trash-1797280252198-md8n",
+      "deletedAt": "2026-12-14T20:30:52.198Z",
+      "originalParentId": "root",
+      "originalPathIds": [
+        "root"
+      ],
+      "originalPathNames": [
+        "Database Utama"
+      ],
+      "node": {
         "id": "tuton-sem-2-1797280230103",
         "name": "Tuton_Semester-2",
         "type": "folder",
@@ -305,9 +318,7 @@
           }
         ]
       }
-    ]
-  },
-  "trashItems": [
+    },
     {
       "trashId": "trash-1797280095237-ogla",
       "deletedAt": "2026-12-14T20:28:15.237Z",
@@ -577,16 +588,16 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Mengubah nama folder \"Tuton_Semester-1\" menjadi \"Tuton_Semester-1\"",
+    "action": "Membuka Status Tuton & Surat Semester 1",
     "device": "Laptop Windows",
-    "updatedAt": 1797280249387
+    "updatedAt": 1797280258938
   },
   "latestNavigation": {
     "currentPathIds": [
       "root"
     ],
-    "activeTab": "database",
+    "activeTab": "certificate",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797280249387
+  "updatedAt": 1797280258938
 }
