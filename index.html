@@ -339,8 +339,13 @@
           </div>
         </div>
 
-        <!-- Aksi Navbar Kanan: Kurikulum Aktif & Reset -->
+        <!-- Aksi Navbar Kanan: Status Sinkronisasi Server, Kurikulum Aktif & Reset -->
         <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div id="cloud-sync-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-xs">
+            <span id="cloud-sync-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="cloud-sync-text" class="text-emerald-200 font-semibold hidden sm:inline">Server Tersinkron</span>
+          </div>
+
           <div id="navbar-curriculum-pill" class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-gold-500/30 text-xs">
             <i data-lucide="book-open-check" class="w-3.5 h-3.5 text-gold-500"></i>
             <span id="navbar-curriculum-text" class="text-amber-100 font-medium">Kurikulum 20252 • Tuton Semester 1</span>
@@ -680,7 +685,7 @@
 
 
   <!-- ===================================================================== -->
-  <!-- MODAL DETAIL, PREVIEW & UNDUH FILE                                    -->
+  <!-- MODAL DETAIL FILE, LAMPIRKAN FILE ASLI & UNDUH                        -->
   <!-- ===================================================================== -->
   <div id="file-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90vh]">
@@ -905,36 +910,38 @@
 
 
   <!-- ===================================================================== -->
-  <!-- JAVASCRIPT LOGIC, KURIKULUM LKAM 1-8, SAMPAH & SURAT KETERANGAN       -->
+  <!-- JAVASCRIPT LOGIC, CLOUD SYNC REAL-TIME, KURIKULUM LKAM 1-8 & SURAT    -->
   <!-- ===================================================================== -->
-  <script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
     // =========================================================================
     // 1. KONFIGURASI IDENTITAS MAHASISWA, NIM & KURIKULUM LKAM 20252 (SEM 1-8)
     // =========================================================================
     const VALID_NIM = '059888616';
-    const STORAGE_KEY_AUTH = 'milwan_ut_auth';
-    const STORAGE_KEY_CURRICULUM = 'milwan_ut_curriculum_v2';
+    const SESSION_KEY_AUTH = 'milwan_ut_session_auth';
+    const STORAGE_KEY_CURRICULUM = 'milwan_ut_curriculum_v1';
+    const MAX_CLOUD_FILE_BYTES = 15 * 1024 * 1024;
+    const CHUNK_CHAR_SIZE = 600000;
 
     const STUDENT_PROFILE = {
       nama: 'MUHAMMAD MILWAN KURNIAWAN',
       nim: '059888616',
       prodiKode: '321',
       prodiNama: 'Ilmu Hukum (S1)',
-      utDaerahKode: '41',
-      utDaerahNama: 'Purwokerto',
       kurikulum: '20252',
-      regisAwal: '20261',
-      alamat: 'Dk. Krajan Lor, RT. 003 RW. 002, Desa Kaliwadas, Kec. Bumiayu, Kab. Brebes, Kode Pos 52273',
-      ttl: 'BREBES, 12/07/2007'
+      utDaerahKode: '41',
+      utDaerahNama: 'Purwokerto'
     };
 
-    // Daftar Mata Kuliah Semester 1 - 8 persis berdasarkan LKAM (Kurikulum 20252)
     const LKAM_CURRICULUM = {
       1: [
         { code: 'FSIH4101', name: 'Pengantar Ilmu Hukum', sks: 3 },
         { code: 'FSIH4102', name: 'Sistem Hukum Indonesia', sks: 3 },
         { code: 'FSIH4103', name: 'Ilmu Negara', sks: 2 },
-        { code: 'MKWN4101', name: 'Pendidikan Agama Islam', sks: 3, aliases: ['PAI'] },
+        { code: 'MKWN4101', name: 'Pendidikan Agama Islam', sks: 3 },
         { code: 'MKWN4108', name: 'Bahasa Indonesia', sks: 2 },
         { code: 'MKWN4109', name: 'Pendidikan Kewarganegaraan', sks: 2 },
         { code: 'MKWN4110', name: 'Pancasila', sks: 2 }
@@ -942,7 +949,7 @@
       2: [
         { code: 'FSIH4104', name: 'Hukum Perdata', sks: 4 },
         { code: 'FSIH4105', name: 'Hukum Pidana', sks: 4 },
-        { code: 'FSIH4106', name: 'Hukum Tata Negara', sks: 3 },
+        { code: 'FSIH4106', name: 'Hukum Tata Negara', sks: 4 },
         { code: 'FSIH4107', name: 'Hukum Administrasi Negara', sks: 3 },
         { code: 'MKDI4203', name: 'Kewirausahaan di Era Digital', sks: 3 }
       ],
@@ -1004,11 +1011,10 @@
       ]
     };
 
-    // Data awal persis sesuai hierarki Format_UT-S1.zip (7 MK Semester 1 dengan 3 tugas masing-masing)
     function createInitialDatabase() {
       return {
         id: 'root',
-        name: 'Database',
+        name: 'Database Utama',
         type: 'folder',
         children: [
           {
@@ -1022,73 +1028,73 @@
                 type: 'folder',
                 children: [
                   {
-                    id: 'mk-1',
+                    id: 'mk-bi-mkwn4108',
                     name: 'BAHASA INDONESIA_MKWN4108',
                     type: 'folder',
                     children: [
-                      { id: 'mk1-f1', name: 'MILWAN-Tugas_1.pdf', type: 'file', ext: 'pdf', size: 500806 },
-                      { id: 'mk1-f2', name: 'MILWAN-Tugas_2.pdf', type: 'file', ext: 'pdf', size: 384118 },
-                      { id: 'mk1-f3', name: 'MILWAN-Tugas_3.pdf', type: 'file', ext: 'pdf', size: 342871 }
+                      { id: 'f-bi-1', name: 'MILWAN-Tugas_1.pdf', type: 'file', ext: 'pdf', size: 500806 },
+                      { id: 'f-bi-2', name: 'MILWAN-Tugas_2.pdf', type: 'file', ext: 'pdf', size: 384118 },
+                      { id: 'f-bi-3', name: 'MILWAN-Tugas_3.pdf', type: 'file', ext: 'pdf', size: 342871 }
                     ]
                   },
                   {
-                    id: 'mk-2',
+                    id: 'mk-in-fsih4103',
                     name: 'Ilmu Negara_FSIH4103',
                     type: 'folder',
                     children: [
-                      { id: 'mk2-f1', name: 'MILWAN-Tugas_1.pdf', type: 'file', ext: 'pdf', size: 412254 },
-                      { id: 'mk2-f2', name: 'MILWAN-Tugas_2.pdf', type: 'file', ext: 'pdf', size: 329442 },
-                      { id: 'mk2-f3', name: 'MILWAN-Tugas_3.pdf', type: 'file', ext: 'pdf', size: 243001 }
+                      { id: 'f-in-1', name: 'MILWAN-Tugas_1.pdf', type: 'file', ext: 'pdf', size: 412254 },
+                      { id: 'f-in-2', name: 'MILWAN-Tugas_2.pdf', type: 'file', ext: 'pdf', size: 329442 },
+                      { id: 'f-in-3', name: 'MILWAN-Tugas_3.pdf', type: 'file', ext: 'pdf', size: 243001 }
                     ]
                   },
                   {
-                    id: 'mk-3',
+                    id: 'mk-pai-mkwn4101',
                     name: 'PAI_MKWN4101',
                     type: 'folder',
                     children: [
-                      { id: 'mk3-f1', name: 'MILWAN-Tugas_1.pdf', type: 'file', ext: 'pdf', size: 438971 },
-                      { id: 'mk3-f2', name: 'MILWAN-Tugas_2.pdf', type: 'file', ext: 'pdf', size: 305404 },
-                      { id: 'mk3-f3', name: 'MILWAN-Tugas_3.png', type: 'file', ext: 'png', size: 4572835 }
+                      { id: 'f-pai-1', name: 'MILWAN-Tugas_1.pdf', type: 'file', ext: 'pdf', size: 438971 },
+                      { id: 'f-pai-2', name: 'MILWAN-Tugas_2.pdf', type: 'file', ext: 'pdf', size: 305404 },
+                      { id: 'f-pai-3', name: 'MILWAN-Tugas_3.png', type: 'file', ext: 'png', size: 4572835 }
                     ]
                   },
                   {
-                    id: 'mk-4',
+                    id: 'mk-pancasila-mkwn4110',
                     name: 'Pancasila_MKWN4110',
                     type: 'folder',
                     children: [
-                      { id: 'mk4-f1', name: 'MILWAN-Tugas_1.docx', type: 'file', ext: 'docx', size: 24521 },
-                      { id: 'mk4-f2', name: 'MILWAN-Tugas_2.pdf', type: 'file', ext: 'pdf', size: 333524 },
-                      { id: 'mk4-f3', name: 'MILWAN-Tugas_3.pdf', type: 'file', ext: 'pdf', size: 306491 }
+                      { id: 'f-pan-1', name: 'MILWAN-Tugas_1.docx', type: 'file', ext: 'docx', size: 24521 },
+                      { id: 'f-pan-2', name: 'MILWAN-Tugas_2.pdf', type: 'file', ext: 'pdf', size: 333524 },
+                      { id: 'f-pan-3', name: 'MILWAN-Tugas_3.pdf', type: 'file', ext: 'pdf', size: 306491 }
                     ]
                   },
                   {
-                    id: 'mk-5',
+                    id: 'mk-pkn-mkwn4109',
                     name: 'Pendidikan Kewarganegaraan_MKWN4109',
                     type: 'folder',
                     children: [
-                      { id: 'mk5-f1', name: 'MILWAN-Tugas_1.pdf', type: 'file', ext: 'pdf', size: 233480 },
-                      { id: 'mk5-f2', name: 'MILWAN-Tugas_2.pdf', type: 'file', ext: 'pdf', size: 315035 },
-                      { id: 'mk5-f3', name: 'MILWAN-Tugas_3.pdf', type: 'file', ext: 'pdf', size: 233298 }
+                      { id: 'f-pkn-1', name: 'MILWAN-Tugas_1.pdf', type: 'file', ext: 'pdf', size: 233480 },
+                      { id: 'f-pkn-2', name: 'MILWAN-Tugas_2.pdf', type: 'file', ext: 'pdf', size: 315035 },
+                      { id: 'f-pkn-3', name: 'MILWAN-Tugas_3.pdf', type: 'file', ext: 'pdf', size: 233298 }
                     ]
                   },
                   {
-                    id: 'mk-6',
+                    id: 'mk-pih-fsih4101',
                     name: 'Pengantar Ilmu Hukum_FSIH4101',
                     type: 'folder',
                     children: [
-                      { id: 'mk6-f1', name: 'MILWAN-Tugas_1.pdf', type: 'file', ext: 'pdf', size: 237934 },
-                      { id: 'mk6-f2', name: 'MILWAN-Tugas_2.pdf', type: 'file', ext: 'pdf', size: 300118 },
-                      { id: 'mk6-f3', name: 'MILWAN-Tugas_3.pdf', type: 'file', ext: 'pdf', size: 414417 }
+                      { id: 'f-pih-1', name: 'MILWAN-Tugas_1.pdf', type: 'file', ext: 'pdf', size: 237934 },
+                      { id: 'f-pih-2', name: 'MILWAN-Tugas_2.pdf', type: 'file', ext: 'pdf', size: 300118 },
+                      { id: 'f-pih-3', name: 'MILWAN-Tugas_3.pdf', type: 'file', ext: 'pdf', size: 414417 }
                     ]
                   },
                   {
-                    id: 'mk-7',
+                    id: 'mk-shi-fsih4102',
                     name: 'Sistem Hukum Indonesia_FSIH4102',
                     type: 'folder',
                     children: [
-                      { id: 'mk7-f1', name: 'MILWAN-Tugas_1.pdf', type: 'file', ext: 'pdf', size: 287582 },
-                      { id: 'mk7-f2', name: 'MILWAN-Tugas_2.pdf', type: 'file', ext: 'pdf', size: 277515 },
-                      { id: 'mk7-f3', name: 'MILWAN-Tugas_3.pdf', type: 'file', ext: 'pdf', size: 239063 }
+                      { id: 'f-shi-1', name: 'MILWAN-Tugas_1.pdf', type: 'file', ext: 'pdf', size: 287582 },
+                      { id: 'f-shi-2', name: 'MILWAN-Tugas_2.pdf', type: 'file', ext: 'pdf', size: 277515 },
+                      { id: 'f-shi-3', name: 'MILWAN-Tugas_3.pdf', type: 'file', ext: 'pdf', size: 239063 }
                     ]
                   }
                 ]
@@ -1099,9 +1105,6 @@
       };
     }
 
-    // =========================================================================
-    // 2. STATE APLIKASI & KURIKULUM OTOMATIS
-    // =========================================================================
     function loadCurriculumState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY_CURRICULUM);
@@ -1110,7 +1113,7 @@
           if (parsed && parsed.label && parsed.rawFormat) return parsed;
         }
       } catch (e) {
-        console.warn('Gagal memuat state kurikulum:', e);
+        console.warn('Gagal memuat kurikulum lokal:', e);
       }
       return {
         label: 'Tuton Semester 1',
@@ -1118,6 +1121,27 @@
         semesterNum: 1
       };
     }
+
+    // =========================================================================
+    // 2. STATE APLIKASI, KONEKSI SERVER CLOUD & KURIKULUM OTOMATIS
+    // =========================================================================
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'milwan-ut-s1-hukum';
+    let firebaseConfig = null;
+    try {
+      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+        firebaseConfig = JSON.parse(__firebase_config);
+      }
+    } catch (e) {
+      console.warn('Konfigurasi server tidak terbaca:', e);
+    }
+
+    let app = null;
+    let auth = null;
+    let db = null;
+    let currentCloudUser = null;
+    let unsubscribeRepoListener = null;
+    let isApplyingRemoteSnapshot = false;
+    const memoryBlobCache = new Map();
 
     let dbTree = createInitialDatabase();
     let trashItems = [];
@@ -1132,13 +1156,159 @@
     let deleteModalContext = null;
     let activeCurriculum = loadCurriculumState();
 
-    function saveCurriculumState() {
+    function updateCloudSyncStatus(status, customLabel = null) {
+      const badge = document.getElementById('cloud-sync-badge');
+      const dot = document.getElementById('cloud-sync-dot');
+      const text = document.getElementById('cloud-sync-text');
+      if (!badge || !dot || !text) return;
+
+      if (status === 'syncing') {
+        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/40 text-xs';
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-ping';
+        text.className = 'text-amber-200 font-semibold hidden sm:inline';
+        text.textContent = customLabel || 'Menyimpan ke Server...';
+      } else if (status === 'error') {
+        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-500/20 border border-rose-400/40 text-xs';
+        dot.className = 'w-2 h-2 rounded-full bg-rose-400';
+        text.className = 'text-rose-200 font-semibold hidden sm:inline';
+        text.textContent = customLabel || 'Mode Lokal';
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-xs';
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+        text.className = 'text-emerald-200 font-semibold hidden sm:inline';
+        text.textContent = customLabel || 'Server Tersinkron';
+      }
+    }
+
+    function getRepoStateDocRef() {
+      return doc(db, 'artifacts', appId, 'public', 'data', 'milwan_ut_repo', 'main_state');
+    }
+
+    function getCloudFileDocRef(fileId) {
+      return doc(db, 'artifacts', appId, 'public', 'data', 'milwan_ut_files', fileId);
+    }
+
+    function getCloudChunkDocRef(fileId, chunkIndex) {
+      return doc(db, 'artifacts', appId, 'public', 'data', 'milwan_ut_file_chunks', `${fileId}_c_${chunkIndex}`);
+    }
+
+    async function syncFullStateToServer() {
+      // Simpan juga salinan lokal sebagai cadangan instan
+      await saveLocalMeta('dbTree', dbTree);
+      await saveLocalMeta('trashItems', trashItems);
       try {
         localStorage.setItem(STORAGE_KEY_CURRICULUM, JSON.stringify(activeCurriculum));
-      } catch (e) {
-        console.warn('Gagal menyimpan state kurikulum:', e);
+      } catch (e) {}
+
+      if (!db || !currentCloudUser || isApplyingRemoteSnapshot) return;
+      try {
+        updateCloudSyncStatus('syncing', 'Menyimpan ke Server...');
+        const payload = {
+          dbTreeJson: JSON.stringify(dbTree),
+          trashItemsJson: JSON.stringify(trashItems),
+          activeCurriculum,
+          updatedAt: Date.now()
+        };
+        await setDoc(getRepoStateDocRef(), payload);
+        updateCloudSyncStatus('synced', 'Server Tersinkron');
+      } catch (err) {
+        console.error('Gagal menyimpan state ke server:', err);
+        updateCloudSyncStatus('error', 'Mode Lokal');
       }
+    }
+
+    async function initCloudServer() {
+      // Muat data lokal terlebih dahulu jika ada
+      const localTree = await loadLocalMeta('dbTree');
+      const localTrash = await loadLocalMeta('trashItems');
+      if (localTree) dbTree = localTree;
+      if (Array.isArray(localTrash)) trashItems = localTrash;
+
+      if (!firebaseConfig) {
+        updateCloudSyncStatus('synced', 'Penyimpanan Aktif');
+        return;
+      }
+
+      try {
+        updateCloudSyncStatus('syncing', 'Menghubungkan Server...');
+        app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        currentCloudUser = auth.currentUser;
+        if (!currentCloudUser) {
+          updateCloudSyncStatus('error', 'Mode Lokal');
+          return;
+        }
+
+        const repoRef = getRepoStateDocRef();
+        const initialSnap = await getDoc(repoRef);
+
+        if (!initialSnap.exists()) {
+          await syncFullStateToServer();
+        } else {
+          const data = initialSnap.data();
+          if (data.dbTreeJson) dbTree = JSON.parse(data.dbTreeJson);
+          if (data.trashItemsJson) trashItems = JSON.parse(data.trashItemsJson);
+          if (data.activeCurriculum) activeCurriculum = data.activeCurriculum;
+        }
+
+        if (unsubscribeRepoListener) unsubscribeRepoListener();
+        unsubscribeRepoListener = onSnapshot(
+          repoRef,
+          (snapshot) => {
+            if (!snapshot.exists()) return;
+            const data = snapshot.data();
+            isApplyingRemoteSnapshot = true;
+            try {
+              if (data.dbTreeJson) {
+                dbTree = JSON.parse(data.dbTreeJson);
+              }
+              if (data.trashItemsJson) {
+                trashItems = JSON.parse(data.trashItemsJson);
+              }
+              if (data.activeCurriculum) {
+                activeCurriculum = data.activeCurriculum;
+                if (activeCurriculum.semesterNum >= 1 && activeCurriculum.semesterNum <= 8) {
+                  selectedCertSemester = activeCurriculum.semesterNum;
+                }
+              }
+
+              renderCurriculumUI();
+              if (activeTab === 'database') {
+                renderDatabaseView();
+              } else if (activeTab === 'certificate') {
+                renderCertificateTab();
+              } else if (activeTab === 'trash') {
+                renderTrashTab();
+              }
+              updateCloudSyncStatus('synced', 'Server Tersinkron');
+            } finally {
+              isApplyingRemoteSnapshot = false;
+            }
+          },
+          (error) => {
+            console.error('Error listener real-time server:', error);
+            updateCloudSyncStatus('error', 'Mode Lokal');
+          }
+        );
+
+        updateCloudSyncStatus('synced', 'Server Tersinkron');
+      } catch (err) {
+        console.error('Inisialisasi server gagal:', err);
+        updateCloudSyncStatus('error', 'Mode Lokal');
+      }
+    }
+
+    async function saveCurriculumState() {
       renderCurriculumUI();
+      await syncFullStateToServer();
     }
 
     function parseSemesterPattern(folderName) {
@@ -1198,90 +1368,85 @@
     }
 
     // =========================================================================
-    // 3. PENYIMPANAN PERSISTEN INDEXEDDB (METADATA POHON, SAMPAH & BLOB FILE)
+    // 3. PENYIMPANAN BERKAS KE CLOUD SERVER & CADANGAN INDEXEDDB LOKAL
     // =========================================================================
-    const DB_NAME = 'MilwanUT_AcademicRepo_DB';
-    const DB_VERSION = 1;
+    const LOCAL_DB_NAME = 'MilwanUT_AcademicRepo_DB';
+    const LOCAL_DB_VERSION = 1;
 
-    function openIndexedDB() {
+    function openLocalIndexedDB() {
       return new Promise((resolve, reject) => {
-        const request = indexedDB.open(DB_NAME, DB_VERSION);
+        const request = indexedDB.open(LOCAL_DB_NAME, LOCAL_DB_VERSION);
         request.onupgradeneeded = (event) => {
-          const db = event.target.result;
-          if (!db.objectStoreNames.contains('meta')) {
-            db.createObjectStore('meta');
-          }
-          if (!db.objectStoreNames.contains('blobs')) {
-            db.createObjectStore('blobs');
-          }
+          const idb = event.target.result;
+          if (!idb.objectStoreNames.contains('meta')) idb.createObjectStore('meta');
+          if (!idb.objectStoreNames.contains('blobs')) idb.createObjectStore('blobs');
         };
         request.onsuccess = () => resolve(request.result);
         request.onerror = () => reject(request.error);
       });
     }
 
-    async function saveMetaToDB(key, value) {
+    async function saveLocalMeta(key, value) {
       try {
-        const db = await openIndexedDB();
-        return new Promise((resolve, reject) => {
-          const tx = db.transaction('meta', 'readwrite');
+        const idb = await openLocalIndexedDB();
+        return new Promise((resolve) => {
+          const tx = idb.transaction('meta', 'readwrite');
           tx.objectStore('meta').put(value, key);
           tx.oncomplete = () => resolve(true);
-          tx.onerror = () => reject(tx.error);
+          tx.onerror = () => resolve(false);
         });
       } catch (e) {
-        console.warn('IndexedDB saveMeta gagal:', e);
+        return false;
       }
     }
 
-    async function loadMetaFromDB(key) {
+    async function loadLocalMeta(key) {
       try {
-        const db = await openIndexedDB();
-        return new Promise((resolve, reject) => {
-          const tx = db.transaction('meta', 'readonly');
+        const idb = await openLocalIndexedDB();
+        return new Promise((resolve) => {
+          const tx = idb.transaction('meta', 'readonly');
           const req = tx.objectStore('meta').get(key);
-          req.onsuccess = () => resolve(req.result);
-          req.onerror = () => reject(req.error);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
         });
       } catch (e) {
-        console.warn('IndexedDB loadMeta gagal:', e);
         return null;
       }
     }
 
-    async function saveFileBlob(fileId, blob) {
+    async function saveLocalBlob(fileId, blob) {
       try {
-        const db = await openIndexedDB();
-        return new Promise((resolve, reject) => {
-          const tx = db.transaction('blobs', 'readwrite');
+        const idb = await openLocalIndexedDB();
+        return new Promise((resolve) => {
+          const tx = idb.transaction('blobs', 'readwrite');
           tx.objectStore('blobs').put(blob, fileId);
           tx.oncomplete = () => resolve(true);
-          tx.onerror = () => reject(tx.error);
+          tx.onerror = () => resolve(false);
         });
       } catch (e) {
-        console.warn('IndexedDB saveFileBlob gagal:', e);
+        return false;
       }
     }
 
-    async function getFileBlob(fileId) {
+    async function getLocalBlob(fileId) {
       try {
-        const db = await openIndexedDB();
-        return new Promise((resolve, reject) => {
-          const tx = db.transaction('blobs', 'readonly');
+        const idb = await openLocalIndexedDB();
+        return new Promise((resolve) => {
+          const tx = idb.transaction('blobs', 'readonly');
           const req = tx.objectStore('blobs').get(fileId);
           req.onsuccess = () => resolve(req.result || null);
-          req.onerror = () => reject(req.error);
+          req.onerror = () => resolve(null);
         });
       } catch (e) {
         return null;
       }
     }
 
-    async function deleteFileBlob(fileId) {
+    async function deleteLocalBlob(fileId) {
       try {
-        const db = await openIndexedDB();
+        const idb = await openLocalIndexedDB();
         return new Promise((resolve) => {
-          const tx = db.transaction('blobs', 'readwrite');
+          const tx = idb.transaction('blobs', 'readwrite');
           tx.objectStore('blobs').delete(fileId);
           tx.oncomplete = () => resolve(true);
           tx.onerror = () => resolve(false);
@@ -1291,18 +1456,152 @@
       }
     }
 
-    async function clearAllBlobs() {
+    function fileToDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(reader.error);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function dataUrlToBlob(dataUrl, fallbackMime = 'application/octet-stream') {
+      const parts = dataUrl.split(',');
+      const mimeMatch = parts[0].match(/:(.*?);/);
+      const mime = mimeMatch ? mimeMatch[1] : fallbackMime;
+      const binaryStr = atob(parts[1] || '');
+      const len = binaryStr.length;
+      const bytes = new Uint8Array(len);
+      for (let i = 0; i < len; i++) {
+        bytes[i] = binaryStr.charCodeAt(i);
+      }
+      return new Blob([bytes], { type: mime });
+    }
+
+    async function saveMetaToDB(key, value) {
+      if (key === 'dbTree') dbTree = value;
+      if (key === 'trashItems') trashItems = value;
+      await syncFullStateToServer();
+    }
+
+    async function saveFileBlob(fileId, file) {
+      memoryBlobCache.set(fileId, file);
+      await saveLocalBlob(fileId, file);
+
+      if (!db || !currentCloudUser) return;
+
+      if (file.size > MAX_CLOUD_FILE_BYTES) {
+        showToast(`Ukuran "${file.name}" melebihi 15 MB; hanya metadata yang disinkronkan.`, 'error');
+        return;
+      }
+
       try {
-        const db = await openIndexedDB();
-        return new Promise((resolve) => {
-          const tx = db.transaction('blobs', 'readwrite');
-          tx.objectStore('blobs').clear();
-          tx.oncomplete = () => resolve(true);
-          tx.onerror = () => resolve(false);
+        updateCloudSyncStatus('syncing', `Mengunggah ${file.name}...`);
+        const dataUrl = await fileToDataUrl(file);
+        const totalChunks = Math.ceil(dataUrl.length / CHUNK_CHAR_SIZE);
+
+        for (let i = 0; i < totalChunks; i++) {
+          const slice = dataUrl.slice(i * CHUNK_CHAR_SIZE, (i + 1) * CHUNK_CHAR_SIZE);
+          await setDoc(getCloudChunkDocRef(fileId, i), {
+            fileId,
+            chunkIndex: i,
+            data: slice
+          });
+        }
+
+        await setDoc(getCloudFileDocRef(fileId), {
+          fileId,
+          name: file.name,
+          mimeType: file.type || 'application/octet-stream',
+          size: file.size,
+          totalChunks,
+          uploadedAt: Date.now()
         });
-      } catch (e) {
+
+        updateCloudSyncStatus('synced', 'Server Tersinkron');
+      } catch (err) {
+        console.error('Gagal mengunggah berkas ke server:', err);
+        updateCloudSyncStatus('error', 'Mode Lokal');
+      }
+    }
+
+    async function getFileBlob(fileId) {
+      if (memoryBlobCache.has(fileId)) {
+        return memoryBlobCache.get(fileId);
+      }
+
+      const localBlob = await getLocalBlob(fileId);
+      if (localBlob) {
+        memoryBlobCache.set(fileId, localBlob);
+        return localBlob;
+      }
+
+      if (!db || !currentCloudUser) return null;
+
+      try {
+        updateCloudSyncStatus('syncing', 'Mengambil dari Server...');
+        const metaSnap = await getDoc(getCloudFileDocRef(fileId));
+        if (!metaSnap.exists()) {
+          updateCloudSyncStatus('synced', 'Server Tersinkron');
+          return null;
+        }
+
+        const meta = metaSnap.data();
+        const totalChunks = Number(meta.totalChunks) || 0;
+        let combinedDataUrl = '';
+
+        for (let i = 0; i < totalChunks; i++) {
+          const chunkSnap = await getDoc(getCloudChunkDocRef(fileId, i));
+          if (!chunkSnap.exists()) {
+            updateCloudSyncStatus('synced', 'Server Tersinkron');
+            return null;
+          }
+          combinedDataUrl += chunkSnap.data().data || '';
+        }
+
+        const blob = dataUrlToBlob(combinedDataUrl, meta.mimeType);
+        memoryBlobCache.set(fileId, blob);
+        await saveLocalBlob(fileId, blob);
+        updateCloudSyncStatus('synced', 'Server Tersinkron');
+        return blob;
+      } catch (err) {
+        console.error('Gagal mengambil berkas dari server:', err);
+        updateCloudSyncStatus('error', 'Mode Lokal');
+        return null;
+      }
+    }
+
+    async function deleteFileBlob(fileId) {
+      memoryBlobCache.delete(fileId);
+      await deleteLocalBlob(fileId);
+      if (!db || !currentCloudUser) return false;
+
+      try {
+        const metaSnap = await getDoc(getCloudFileDocRef(fileId));
+        if (metaSnap.exists()) {
+          const totalChunks = Number(metaSnap.data().totalChunks) || 0;
+          for (let i = 0; i < totalChunks; i++) {
+            await deleteDoc(getCloudChunkDocRef(fileId, i));
+          }
+          await deleteDoc(getCloudFileDocRef(fileId));
+        }
+        return true;
+      } catch (err) {
+        console.warn('Gagal menghapus chunk berkas dari server:', err);
         return false;
       }
+    }
+
+    async function clearAllBlobs() {
+      const allIds = [
+        ...collectAllDescendantFileIds(dbTree),
+        ...trashItems.flatMap(t => collectAllDescendantFileIds(t.node))
+      ];
+      memoryBlobCache.clear();
+      for (const fId of allIds) {
+        await deleteFileBlob(fId);
+      }
+      return true;
     }
 
     // =========================================================================
@@ -1611,7 +1910,7 @@
     const authCard = document.getElementById('auth-card');
 
     function enterDashboardDirectly() {
-      localStorage.setItem(STORAGE_KEY_AUTH, VALID_NIM);
+      sessionStorage.setItem(SESSION_KEY_AUTH, VALID_NIM);
       pageHome.classList.add('hidden');
       loginTransitionOverlay.classList.add('hidden');
       pageDatabase.classList.remove('hidden');
@@ -1620,7 +1919,7 @@
     }
 
     function unlockWithTransitionNotification() {
-      localStorage.setItem(STORAGE_KEY_AUTH, VALID_NIM);
+      sessionStorage.setItem(SESSION_KEY_AUTH, VALID_NIM);
       pageHome.classList.add('hidden');
       loginTransitionOverlay.classList.remove('hidden');
 
@@ -1634,12 +1933,12 @@
         pageDatabase.classList.remove('hidden');
         currentPathIds = ['root'];
         switchMainTab('database');
-        showToast('Selamat datang di Database Tugas S1 Ilmu Hukum UT.', 'success');
+        showToast('Selamat datang di Database Tugas S1 Ilmu Hukum UT (Tersinkron Server).', 'success');
       }, 2000);
     }
 
     function lockDatabaseAndLogout() {
-      localStorage.removeItem(STORAGE_KEY_AUTH);
+      sessionStorage.removeItem(SESSION_KEY_AUTH);
       passwordInput.value = '';
       loginError.classList.add('hidden');
       pageDatabase.classList.add('hidden');
@@ -3364,11 +3663,9 @@
     });
 
     document.getElementById('btn-reset-db').addEventListener('click', async () => {
+      await clearAllBlobs();
       dbTree = createInitialDatabase();
       trashItems = [];
-      await clearAllBlobs();
-      await saveMetaToDB('dbTree', dbTree);
-      await saveMetaToDB('trashItems', trashItems);
 
       activeCurriculum = {
         label: 'Tuton Semester 1',
@@ -3376,18 +3673,20 @@
         semesterNum: 1
       };
       selectedCertSemester = 1;
-      saveCurriculumState();
+      await syncFullStateToServer();
+      renderCurriculumUI();
 
       currentPathIds = ['root'];
       searchQuery = '';
       searchInput.value = '';
       clearSearchBtn.classList.add('hidden');
       switchMainTab('database');
-      showToast('Struktur direktori, sampah & kurikulum dikembalikan ke bawaan Tuton_Semester-1.', 'info');
+      showToast('Struktur direktori, sampah & kurikulum di server dikembalikan ke bawaan Tuton_Semester-1.', 'info');
     });
 
     async function saveTreeToDB(treeData) {
-      await saveMetaToDB('dbTree', treeData);
+      dbTree = treeData;
+      await syncFullStateToServer();
     }
 
     function escapeHtml(str) {
@@ -3397,27 +3696,23 @@
     }
 
     // =========================================================================
-    // 16. INISIALISASI SAAT HALAMAN DIMUAT (LOAD TREE, TRASH & AUTO-LOGIN NIM)
+    // 16. INISIALISASI SAAT HALAMAN DIMUAT (KONEKSI SERVER REAL-TIME & SESI)
     // =========================================================================
-    window.addEventListener('DOMContentLoaded', async () => {
+    async function bootstrapApp() {
       lucide.createIcons();
+      await initCloudServer();
+      renderCurriculumUI();
 
-      const savedTree = await loadMetaFromDB('dbTree');
-      if (savedTree) {
-        dbTree = savedTree;
-      } else {
-        await saveMetaToDB('dbTree', dbTree);
-      }
-
-      const savedTrash = await loadMetaFromDB('trashItems');
-      if (Array.isArray(savedTrash)) {
-        trashItems = savedTrash;
-      }
-
-      if (localStorage.getItem(STORAGE_KEY_AUTH) === VALID_NIM) {
+      if (sessionStorage.getItem(SESSION_KEY_AUTH) === VALID_NIM) {
         enterDashboardDirectly();
       }
-    });
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', bootstrapApp);
+    } else {
+      bootstrapApp();
+    }
   </script>
 </body>
 </html>
