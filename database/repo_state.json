@@ -531,16 +531,16 @@
     "semesterNum": 1
   },
   "lastActivity": {
-    "action": "Membuka Status Tuton & Surat Semester 1",
+    "action": "Membuka Penjelajah Database Tugas",
     "device": "Laptop Windows",
-    "updatedAt": 1797254226951
+    "updatedAt": 1797254246878
   },
   "latestNavigation": {
     "currentPathIds": [
       "root"
     ],
-    "activeTab": "certificate",
+    "activeTab": "database",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797254226951
+  "updatedAt": 1797254246878
 }
