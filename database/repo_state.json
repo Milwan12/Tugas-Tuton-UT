@@ -531,9 +531,9 @@
     "semesterNum": 1
   },
   "lastActivity": {
-    "action": "Mengunggah folder \"Format_UT-S1\" (21 berkas)",
-    "device": "Laptop Windows",
-    "updatedAt": 1797254130955
+    "action": "Menghubungkan perangkat HP Android ke GitHub",
+    "device": "HP Android",
+    "updatedAt": 1797254162580
   },
   "latestNavigation": {
     "currentPathIds": [
@@ -542,5 +542,5 @@
     "activeTab": "database",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797254130955
+  "updatedAt": 1797254162580
 }
