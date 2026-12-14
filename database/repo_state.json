@@ -531,9 +531,9 @@
     "semesterNum": 1
   },
   "lastActivity": {
-    "action": "Membuka Folder Sampah",
+    "action": "Membuka Penjelajah Database Tugas",
     "device": "Laptop Windows",
-    "updatedAt": 1797254202368
+    "updatedAt": 1797254206998
   },
   "latestNavigation": {
     "currentPathIds": [
@@ -542,8 +542,8 @@
       "folder-1797254060054-75kkl",
       "folder-1797254120445-ovyqc"
     ],
-    "activeTab": "trash",
+    "activeTab": "database",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797254202368
+  "updatedAt": 1797254206998
 }
