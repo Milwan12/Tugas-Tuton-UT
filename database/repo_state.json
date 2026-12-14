@@ -227,7 +227,34 @@
                 "id": "folder-1797279430735-6i8s5",
                 "name": "BAHASA INDONESIA_MKWN4108",
                 "type": "folder",
-                "children": []
+                "children": [
+                  {
+                    "id": "file-1797279430735-wjp74",
+                    "name": "MILWAN-Tugas_1.pdf",
+                    "type": "file",
+                    "ext": "pdf",
+                    "size": 500806,
+                    "course": "BAHASA INDONESIA_MKWN4108"
+                  },
+                  {
+                    "id": "file-1797279434495-y0a02",
+                    "name": "MILWAN-Tugas_2.pdf",
+                    "type": "file",
+                    "ext": "pdf",
+                    "size": 384118,
+                    "course": "BAHASA INDONESIA_MKWN4108",
+                    "githubPath": "database/files/file-1797279434495-y0a02_MILWAN-Tugas_2.pdf"
+                  },
+                  {
+                    "id": "file-1797279437800-6e66q",
+                    "name": "MILWAN-Tugas_3.pdf",
+                    "type": "file",
+                    "ext": "pdf",
+                    "size": 342871,
+                    "course": "BAHASA INDONESIA_MKWN4108",
+                    "githubPath": "database/files/file-1797279437800-6e66q_MILWAN-Tugas_3.pdf"
+                  }
+                ]
               }
             ]
           }
@@ -242,9 +269,9 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Membuka direktori \"Tugas_Tuton\"",
+    "action": "Mengunggah folder \"Format_UT-S1\" (21 berkas)",
     "device": "Laptop Windows",
-    "updatedAt": 1797279434434
+    "updatedAt": 1797279441446
   },
   "latestNavigation": {
     "currentPathIds": [
@@ -255,5 +282,5 @@
     "activeTab": "database",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797279434434
+  "updatedAt": 1797279441446
 }
