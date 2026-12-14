@@ -88,23 +88,91 @@
       background: #94a3b8;
     }
 
+    /* ===================================================================== */
+    /* STANDAR DOKUMEN RESMI ISO A4 (210mm x 297mm) - TEPAT 1 HALAMAN         */
+    /* ===================================================================== */
+    .a4-preview-viewport {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .a4-scale-stage {
+      width: 210mm;
+      height: 297mm;
+      transform-origin: top center;
+      transition: transform 0.2s ease-out;
+    }
+
+    .a4-sheet {
+      width: 210mm;
+      height: 297mm;
+      min-height: 297mm;
+      max-height: 297mm;
+      padding: 14mm 18mm 14mm 20mm;
+      box-sizing: border-box;
+      background-color: #ffffff;
+      color: #0f172a;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      position: relative;
+      font-family: 'Merriweather', 'Times New Roman', Georgia, serif;
+    }
+
+    .a4-sheet .font-sans-doc {
+      font-family: 'Inter', Arial, sans-serif;
+    }
+
+    .a4-sheet .font-mono-doc {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 0mm;
+    }
+
     @media print {
+      html, body {
+        width: 210mm !important;
+        height: 297mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        overflow: hidden !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
       body * {
         visibility: hidden;
       }
+      #a4-scale-stage,
       #printable-certificate-area,
       #printable-certificate-area * {
         visibility: visible;
       }
+      #a4-scale-stage {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        transform: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
       #printable-certificate-area {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
+        width: 210mm !important;
+        height: 297mm !important;
+        min-height: 297mm !important;
+        max-height: 297mm !important;
+        margin: 0 !important;
+        padding: 14mm 18mm 14mm 20mm !important;
         box-shadow: none !important;
         border: none !important;
-        margin: 0 !important;
-        padding: 16px !important;
       }
     }
   </style>
@@ -2890,7 +2958,7 @@
     // =========================================================================
     function getOfficialUTLogoSVG() {
       return `
-        <svg viewBox="0 0 240 245" class="w-20 h-20 sm:w-24 sm:h-24 shrink-0" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Resmi Universitas Terbuka">
+        <svg viewBox="0 0 240 245" style="width: 21mm; height: 21mm;" class="shrink-0" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Resmi Universitas Terbuka">
           <defs>
             <clipPath id="ut-globe-clip">
               <circle cx="120" cy="84" r="64" />
@@ -2919,6 +2987,24 @@
         </svg>
       `;
     }
+
+    function updateA4PreviewScale() {
+      const viewport = document.getElementById('a4-preview-viewport');
+      const stage = document.getElementById('a4-scale-stage');
+      if (!viewport || !stage) return;
+
+      const availableWidth = viewport.clientWidth;
+      if (!availableWidth || availableWidth <= 0) return;
+
+      const a4WidthPx = 793.7; // 210mm pada 96 DPI
+      const a4HeightPx = 1122.5; // 297mm pada 96 DPI
+      const scale = Math.min(1, availableWidth / a4WidthPx);
+
+      stage.style.transform = `scale(${scale})`;
+      viewport.style.height = `${Math.ceil(a4HeightPx * scale)}px`;
+    }
+
+    window.addEventListener('resize', updateA4PreviewScale);
 
     function renderCertificateTab() {
       const pillsContainer = document.getElementById('cert-semester-pills');
@@ -3050,6 +3136,13 @@
         year: 'numeric'
       });
       const nomorSurat = `B/${String(selectedCertSemester).padStart(2, '0')}${STUDENT_PROFILE.nim.slice(-4)}/UN31.UPBJJ41/KM.00/${new Date().getFullYear()}`;
+      const totalSksSemester = status.courses.reduce((sum, c) => sum + (c.sks || 0), 0);
+      const totalBerkasSemester = status.courses.reduce((sum, c) => sum + (c.fileCount || 0), 0);
+
+      // Penyesuaian kepadatan baris tabel otomatis agar selalu muat 1 halaman penuh A4 (baik 5 MK maupun 10 MK)
+      const isDenseTable = status.courses.length >= 8;
+      const cellPadY = isDenseTable ? '3.5px' : '5.5px';
+      const tableFontSize = isDenseTable ? '8.5pt' : '9.2pt';
 
       docWrapper.innerHTML = `
         <div class="space-y-4 animate-fade-up">
@@ -3059,8 +3152,13 @@
                 <i data-lucide="check-circle-2" class="w-5 h-5"></i>
               </div>
               <div>
-                <h4 class="text-sm font-bold text-emerald-950">Selamat! Seluruh Tugas Tuton Semester ${status.semester} Telah Lengkap</h4>
-                <p class="text-xs text-emerald-800">Surat Keterangan resmi telah terbit dan siap diunduh dalam format PDF atau dicetak.</p>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h4 class="text-sm font-bold text-emerald-950">Surat Keterangan Semester ${status.semester} Siap Diterbitkan</h4>
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-navy-900 text-gold-400">
+                    ISO A4 (210×297mm) • 1 Halaman
+                  </span>
+                </div>
+                <p class="text-xs text-emerald-800 mt-0.5">Format tata naskah dinas resmi siap diunduh (PDF 1 halaman penuh) atau dicetak.</p>
               </div>
             </div>
 
@@ -3071,7 +3169,7 @@
                 class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 shadow-sm transition-colors cursor-pointer"
               >
                 <i data-lucide="printer" class="w-4 h-4"></i>
-                <span>Cetak</span>
+                <span>Cetak A4</span>
               </button>
               <button
                 type="button"
@@ -3079,161 +3177,217 @@
                 class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-navy-900 hover:bg-navy-800 text-white shadow-sm transition-colors cursor-pointer"
               >
                 <i data-lucide="download" class="w-4 h-4 text-gold-400"></i>
-                <span>Unduh Surat (PDF)</span>
+                <span>Unduh Surat A4 (PDF)</span>
               </button>
             </div>
           </div>
 
-          <div class="bg-slate-200/70 p-3 sm:p-6 rounded-2xl overflow-x-auto">
-            <div
-              id="printable-certificate-area"
-              class="bg-white max-w-[820px] mx-auto p-6 sm:p-12 shadow-xl border border-slate-300 text-slate-900"
-            >
-              <!-- KOP SURAT RESMI UNIVERSITAS TERBUKA PURWOKERTO -->
-              <div class="flex items-center gap-4 sm:gap-5 pb-4 border-b-[3px] border-double border-navy-900">
-                ${getOfficialUTLogoSVG()}
-                <div class="text-center flex-1 space-y-0.5">
-                  <p class="text-[10px] sm:text-xs font-bold tracking-wider uppercase text-slate-700">
-                    ${STUDENT_PROFILE.kantorUT.judul}
-                  </p>
-                  <p class="text-base sm:text-xl font-extrabold tracking-wide uppercase text-navy-900">
-                    ${STUDENT_PROFILE.kantorUT.universitas}
-                  </p>
-                  <p class="text-xs sm:text-sm font-bold uppercase text-navy-800">
-                    ${STUDENT_PROFILE.kantorUT.unit}
-                  </p>
-                  <p class="text-[10px] sm:text-[11px] text-slate-600 leading-snug pt-0.5">
-                    ${STUDENT_PROFILE.kantorUT.alamat}
-                  </p>
-                  <p class="text-[10px] sm:text-[11px] text-slate-600 leading-snug">
-                    ${STUDENT_PROFILE.kantorUT.kontak}
-                  </p>
-                </div>
-              </div>
+          <!-- KANVAS PRATINJAU KERTAS A4 PRESISI (210mm x 297mm, SKALA PROPORSIONAL) -->
+          <div class="bg-slate-300/80 border border-slate-300 p-3 sm:p-6 rounded-2xl">
+            <div class="flex items-center justify-between text-[11px] text-slate-600 mb-2.5 px-1">
+              <span class="font-semibold flex items-center gap-1.5">
+                <i data-lucide="file-check" class="w-3.5 h-3.5 text-navy-800"></i>
+                Pratinjau Dokumen Resmi — Ukuran Kertas Standar A4 (210 mm × 297 mm)
+              </span>
+              <span class="font-mono font-bold text-navy-900">Halaman 1 dari 1</span>
+            </div>
 
-              <!-- JUDUL SURAT -->
-              <div class="text-center my-6 space-y-1">
-                <h2 class="text-base sm:text-lg font-extrabold uppercase tracking-wide underline decoration-2 underline-offset-4 text-slate-900">
-                  SURAT KETERANGAN KELENGKAPAN UPLOAD TUGAS TUTON
-                </h2>
-                <p class="text-xs font-mono text-slate-600">Nomor: ${nomorSurat}</p>
-              </div>
+            <div id="a4-preview-viewport" class="a4-preview-viewport">
+              <div id="a4-scale-stage" class="a4-scale-stage">
+                <article
+                  id="printable-certificate-area"
+                  class="a4-sheet shadow-2xl border border-slate-300"
+                >
+                  <!-- BAGIAN ATAS: KOP SURAT + JUDUL + IDENTITAS + TABEL MATA KULIAH -->
+                  <div>
+                    <!-- KOP SURAT RESMI TATA NASKAH DINAS UNIVERSITAS TERBUKA -->
+                    <header class="flex items-center gap-4 pb-3 border-b-[3px] border-double border-slate-900">
+                      ${getOfficialUTLogoSVG()}
+                      <div class="text-center flex-1 font-sans-doc leading-tight">
+                        <p style="font-size: 9pt;" class="font-bold tracking-wider uppercase text-slate-800">
+                          ${STUDENT_PROFILE.kantorUT.judul}
+                        </p>
+                        <p style="font-size: 13.5pt;" class="font-extrabold tracking-wide uppercase text-navy-900 mt-0.5">
+                          ${STUDENT_PROFILE.kantorUT.universitas}
+                        </p>
+                        <p style="font-size: 10pt;" class="font-bold uppercase text-navy-800 mt-0.5">
+                          ${STUDENT_PROFILE.kantorUT.unit}
+                        </p>
+                        <p style="font-size: 7.8pt;" class="text-slate-700 mt-1">
+                          ${STUDENT_PROFILE.kantorUT.alamat}
+                        </p>
+                        <p style="font-size: 7.8pt;" class="text-slate-700">
+                          ${STUDENT_PROFILE.kantorUT.kontak}
+                        </p>
+                      </div>
+                    </header>
 
-              <!-- IDENTITAS MAHASISWA -->
-              <div class="text-xs sm:text-sm space-y-3 leading-relaxed">
-                <p>
-                  Berdasarkan verifikasi otomatis pada Sistem Repositori Digital Tugas Tutorial Online (Tuton) Mahasiswa Program Sarjana Universitas Terbuka, dengan ini menerangkan bahwa:
-                </p>
+                    <!-- JUDUL & NOMOR SURAT -->
+                    <div class="text-center mt-4 mb-3.5">
+                      <h2 style="font-size: 11.5pt;" class="font-bold uppercase tracking-wide underline decoration-[1.5px] underline-offset-4 text-slate-950">
+                        SURAT KETERANGAN KELENGKAPAN UPLOAD TUGAS TUTON
+                      </h2>
+                      <p style="font-size: 9pt;" class="font-mono-doc text-slate-700 mt-1">
+                        Nomor: ${nomorSurat}
+                      </p>
+                    </div>
 
-                <table class="w-full max-w-xl my-2 text-xs sm:text-sm">
-                  <tbody>
-                    <tr>
-                      <td class="py-1 w-44 font-semibold text-slate-700">Nama Mahasiswa</td>
-                      <td class="py-1 w-4">:</td>
-                      <td class="py-1 font-bold text-slate-900">${STUDENT_PROFILE.nama}</td>
-                    </tr>
-                    <tr>
-                      <td class="py-1 font-semibold text-slate-700">Nomor Induk Mahasiswa</td>
-                      <td class="py-1">:</td>
-                      <td class="py-1 font-mono font-bold text-slate-900">${STUDENT_PROFILE.nim}</td>
-                    </tr>
-                    <tr>
-                      <td class="py-1 font-semibold text-slate-700">Program Studi</td>
-                      <td class="py-1">:</td>
-                      <td class="py-1">${STUDENT_PROFILE.prodiKode} / ${STUDENT_PROFILE.prodiNama}</td>
-                    </tr>
-                    <tr>
-                      <td class="py-1 font-semibold text-slate-700">UT Daerah</td>
-                      <td class="py-1">:</td>
-                      <td class="py-1">${STUDENT_PROFILE.utDaerahKode} / ${STUDENT_PROFILE.utDaerahNama}</td>
-                    </tr>
-                    <tr>
-                      <td class="py-1 font-semibold text-slate-700">Kurikulum / Masa</td>
-                      <td class="py-1">:</td>
-                      <td class="py-1">Kurikulum ${STUDENT_PROFILE.kurikulum} — Semester ${status.semester}</td>
-                    </tr>
-                  </tbody>
-                </table>
+                    <!-- PARAGRAF PEMBUKA -->
+                    <p style="font-size: 9.5pt; line-height: 1.5;" class="text-justify text-slate-900 mb-2.5">
+                      Berdasarkan hasil verifikasi sistem pada Repositori Digital Tugas Tutorial Online (Tuton) Mahasiswa Program Sarjana Universitas Terbuka, dengan ini menerangkan bahwa:
+                    </p>
 
-                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-300 font-medium text-slate-900">
-                  "Data <strong>Semester ${status.semester}</strong> sudah lengkap, dan berikut daftar matakuliah yang sudah Anda upload:"
-                </div>
-
-                <!-- KOTAK DATA DAFTAR MATA KULIAH & KODE MATA KULIAH -->
-                <div class="pt-2">
-                  <table class="w-full border-collapse border border-slate-400 text-xs sm:text-sm">
-                    <thead>
-                      <tr class="bg-navy-900 text-white">
-                        <th class="border border-slate-400 py-2 px-3 text-center w-12">No</th>
-                        <th class="border border-slate-400 py-2 px-3 text-left w-32">Kode Mata Kuliah</th>
-                        <th class="border border-slate-400 py-2 px-3 text-left">Nama Mata Kuliah</th>
-                        <th class="border border-slate-400 py-2 px-3 text-center w-28">Jumlah Tugas</th>
-                        <th class="border border-slate-400 py-2 px-3 text-center w-24">Status</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      ${status.courses.map((c, index) => `
-                        <tr class="${index % 2 === 0 ? 'bg-white' : 'bg-slate-50'}">
-                          <td class="border border-slate-400 py-2 px-3 text-center">${index + 1}</td>
-                          <td class="border border-slate-400 py-2 px-3 font-mono font-bold text-navy-900">${escapeHtml(c.code)}</td>
-                          <td class="border border-slate-400 py-2 px-3 font-medium">${escapeHtml(c.name)}</td>
-                          <td class="border border-slate-400 py-2 px-3 text-center font-mono">${c.fileCount} / 3 Tugas</td>
-                          <td class="border border-slate-400 py-2 px-3 text-center font-bold text-emerald-700">SELESAI</td>
+                    <!-- TABEL IDENTITAS MAHASISWA RATA TITIK DUA -->
+                    <table style="font-size: 9.5pt; line-height: 1.45;" class="w-full mb-3 text-slate-900">
+                      <tbody>
+                        <tr>
+                          <td class="w-48 font-semibold text-slate-800 py-0.5">Nama Mahasiswa</td>
+                          <td class="w-4 py-0.5">:</td>
+                          <td class="font-bold uppercase text-slate-950 py-0.5">${STUDENT_PROFILE.nama}</td>
                         </tr>
-                      `).join('')}
-                    </tbody>
-                  </table>
-                </div>
+                        <tr>
+                          <td class="font-semibold text-slate-800 py-0.5">Nomor Induk Mahasiswa (NIM)</td>
+                          <td class="py-0.5">:</td>
+                          <td class="font-mono-doc font-bold text-slate-950 py-0.5">${STUDENT_PROFILE.nim}</td>
+                        </tr>
+                        <tr>
+                          <td class="font-semibold text-slate-800 py-0.5">Program Studi</td>
+                          <td class="py-0.5">:</td>
+                          <td class="py-0.5">${STUDENT_PROFILE.prodiKode} / ${STUDENT_PROFILE.prodiNama}</td>
+                        </tr>
+                        <tr>
+                          <td class="font-semibold text-slate-800 py-0.5">UT Daerah</td>
+                          <td class="py-0.5">:</td>
+                          <td class="py-0.5">${STUDENT_PROFILE.utDaerahKode} / ${STUDENT_PROFILE.utDaerahNama}</td>
+                        </tr>
+                        <tr>
+                          <td class="font-semibold text-slate-800 py-0.5">Kurikulum / Masa Registrasi</td>
+                          <td class="py-0.5">:</td>
+                          <td class="py-0.5">Kurikulum ${STUDENT_PROFILE.kurikulum} — Semester ${status.semester}</td>
+                        </tr>
+                      </tbody>
+                    </table>
 
-                <p class="pt-2">
-                  Demikian surat keterangan ini diterbitkan secara otomatis oleh sistem sebagai bukti sah bahwa mahasiswa bersangkutan telah menyelesaikan seluruh unggahan Tugas Tutorial Online (Tuton) pada <strong>Semester ${status.semester}</strong>.
-                </p>
-              </div>
+                    <!-- PERNYATAAN KELENGKAPAN -->
+                    <div style="font-size: 9.2pt; line-height: 1.45;" class="px-3 py-2 mb-3 bg-slate-50 border-l-[3px] border-navy-900 text-slate-900">
+                      Telah memenuhi seluruh kewajiban pengunggahan berkas Tugas Tutorial Online (Tuton) pada <strong>Semester ${status.semester}</strong> (minimal 3 tugas per mata kuliah) dengan rincian daftar mata kuliah sebagai berikut:
+                    </div>
 
-              <!-- TANDA TANGAN & PENGESAHAN DIGITAL -->
-              <div class="mt-8 pt-4 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6 text-xs sm:text-sm">
-                <div class="p-3 rounded-xl border border-slate-300 bg-slate-50 max-w-xs text-[11px] text-slate-600 space-y-1">
-                  <p class="font-bold text-navy-900 uppercase">Validasi Sistem Akademik</p>
-                  <p>Status: <span class="font-bold text-emerald-700">TERVERIFIKASI LENGKAP</span></p>
-                  <p>Total Mata Kuliah: ${status.totalCourses} MK (${status.totalCourses * 3}+ Tugas)</p>
-                  <p class="font-mono text-[10px] text-slate-400">ID: UT-PWT-${STUDENT_PROFILE.nim}-S${status.semester}</p>
-                </div>
+                    <!-- TABEL DAFTAR MATA KULIAH TERVERIFIKASI -->
+                    <table style="font-size: ${tableFontSize};" class="w-full border-collapse border border-slate-700 font-sans-doc text-slate-900">
+                      <thead>
+                        <tr class="bg-navy-900 text-white">
+                          <th style="padding: ${cellPadY} 6px;" class="border border-slate-700 text-center w-9 font-bold">No</th>
+                          <th style="padding: ${cellPadY} 8px;" class="border border-slate-700 text-left w-24 font-bold">Kode MK</th>
+                          <th style="padding: ${cellPadY} 8px;" class="border border-slate-700 text-left font-bold">Nama Mata Kuliah</th>
+                          <th style="padding: ${cellPadY} 6px;" class="border border-slate-700 text-center w-12 font-bold">SKS</th>
+                          <th style="padding: ${cellPadY} 6px;" class="border border-slate-700 text-center w-24 font-bold">Unggahan</th>
+                          <th style="padding: ${cellPadY} 6px;" class="border border-slate-700 text-center w-24 font-bold">Keterangan</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        ${status.courses.map((c, index) => `
+                          <tr class="${index % 2 === 0 ? 'bg-white' : 'bg-slate-50/80'}">
+                            <td style="padding: ${cellPadY} 6px;" class="border border-slate-500 text-center">${index + 1}</td>
+                            <td style="padding: ${cellPadY} 8px;" class="border border-slate-500 font-mono-doc font-bold text-navy-900">${escapeHtml(c.code)}</td>
+                            <td style="padding: ${cellPadY} 8px;" class="border border-slate-500 font-medium">${escapeHtml(c.name)}</td>
+                            <td style="padding: ${cellPadY} 6px;" class="border border-slate-500 text-center font-mono-doc">${c.sks || 3}</td>
+                            <td style="padding: ${cellPadY} 6px;" class="border border-slate-500 text-center font-mono-doc">${c.fileCount} / 3 Tugas</td>
+                            <td style="padding: ${cellPadY} 6px;" class="border border-slate-500 text-center font-bold text-emerald-800">LENGKAP</td>
+                          </tr>
+                        `).join('')}
+                        <tr class="bg-slate-100 font-bold">
+                          <td colspan="3" style="padding: ${cellPadY} 8px;" class="border border-slate-700 text-right uppercase">
+                            Total Keseluruhan Semester ${status.semester} (${status.totalCourses} Mata Kuliah)
+                          </td>
+                          <td style="padding: ${cellPadY} 6px;" class="border border-slate-700 text-center font-mono-doc">${totalSksSemester}</td>
+                          <td style="padding: ${cellPadY} 6px;" class="border border-slate-700 text-center font-mono-doc">${totalBerkasSemester} Berkas</td>
+                          <td style="padding: ${cellPadY} 6px;" class="border border-slate-700 text-center text-emerald-800">TERVERIFIKASI</td>
+                        </tr>
+                      </tbody>
+                    </table>
 
-                <div class="text-left sm:text-center space-y-1 min-w-[230px]">
-                  <p>Purwokerto, ${todayFormatted}</p>
-                  <p class="font-semibold">Mahasiswa Penyusun Arsip,</p>
-                  <div class="h-16 flex items-center justify-center">
-                    <span class="px-3 py-1 rounded-lg border border-navy-800/30 bg-navy-900/5 font-mono text-[11px] text-navy-800">
-                      Ditandatangani secara digital
-                    </span>
+                    <!-- PARAGRAF PENUTUP -->
+                    <p style="font-size: 9.5pt; line-height: 1.5;" class="text-justify text-slate-900 mt-3">
+                      Demikian surat keterangan ini diterbitkan secara resmi melalui sistem arsip digital akademik sebagai bukti sah bahwa mahasiswa yang bersangkutan telah melengkapi seluruh unggahan Tugas Tutorial Online (Tuton) pada <strong>Semester ${status.semester}</strong> untuk dipergunakan sebagaimana mestinya.
+                    </p>
                   </div>
-                  <p class="font-bold underline text-slate-900">${STUDENT_PROFILE.nama}</p>
-                  <p class="font-mono text-xs text-slate-700">NIM. ${STUDENT_PROFILE.nim}</p>
-                </div>
+
+                  <!-- BAGIAN BAWAH: STEMPEL VALIDASI DIGITAL & BLOK TANDA TANGAN RESMI -->
+                  <footer class="pt-3 mt-2 border-t border-slate-300 flex items-end justify-between gap-6 font-sans-doc">
+                    <div style="font-size: 7.5pt; line-height: 1.4;" class="p-2.5 rounded-lg border border-slate-400 bg-slate-50 max-w-[74mm] text-slate-700">
+                      <p class="font-bold text-navy-900 uppercase tracking-wider">Pengesahan Sistem Arsip Digital</p>
+                      <p class="mt-0.5">Status Verifikasi : <span class="font-bold text-emerald-800">SAH &amp; LENGKAP (100%)</span></p>
+                      <p>Rekapitulasi : ${status.totalCourses} MK • ${totalSksSemester} SKS • ${totalBerkasSemester} Berkas</p>
+                      <p class="font-mono-doc text-[7pt] text-slate-500 mt-0.5">Kode Ref: UT-PWT-${STUDENT_PROFILE.nim}-SEM${status.semester}</p>
+                    </div>
+
+                    <div style="font-size: 9pt; line-height: 1.35;" class="text-left min-w-[66mm] text-slate-950">
+                      <p>Purwokerto, ${todayFormatted}</p>
+                      <p class="font-semibold">Mahasiswa Penyusun Arsip,</p>
+                      <div class="my-2 h-12 flex items-center">
+                        <span style="font-size: 7.5pt;" class="px-2.5 py-1 rounded border border-navy-800/40 bg-navy-900/5 font-mono-doc text-navy-900">
+                          ✓ Ditandatangani secara digital
+                        </span>
+                      </div>
+                      <p class="font-bold underline uppercase">${STUDENT_PROFILE.nama}</p>
+                      <p class="font-mono-doc text-[8.5pt] text-slate-800">NIM. ${STUDENT_PROFILE.nim}</p>
+                    </div>
+                  </footer>
+                </article>
               </div>
             </div>
           </div>
         </div>
       `;
 
+      requestAnimationFrame(() => updateA4PreviewScale());
+
       document.getElementById('btn-print-certificate').addEventListener('click', () => window.print());
-      document.getElementById('btn-download-certificate-pdf').addEventListener('click', () => {
+      document.getElementById('btn-download-certificate-pdf').addEventListener('click', async () => {
         const element = document.getElementById('printable-certificate-area');
+        const stage = document.getElementById('a4-scale-stage');
+        const viewport = document.getElementById('a4-preview-viewport');
         const filename = `Surat_Keterangan_Tuton_Semester-${status.semester}_${STUDENT_PROFILE.nim}.pdf`;
-        showToast('Menyiapkan dokumen PDF Surat Keterangan...', 'info');
+
+        showToast('Menyiapkan dokumen PDF ukuran A4 (1 halaman)...', 'info');
 
         if (typeof html2pdf !== 'undefined') {
-          html2pdf()
-            .set({
-              margin: [10, 10, 10, 10],
-              filename,
-              image: { type: 'jpeg', quality: 0.98 },
-              html2canvas: { scale: 2, useCORS: true },
-              jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-            })
-            .from(element)
-            .save()
-            .then(() => showToast(`Berhasil mengunduh "${filename}".`, 'success'));
+          const prevTransform = stage ? stage.style.transform : '';
+          const prevViewportHeight = viewport ? viewport.style.height : '';
+
+          // Reset sementara transformasi layar agar html2pdf menangkap skala penuh 210mm x 297mm tepat 1 halaman
+          if (stage) stage.style.transform = 'none';
+          if (viewport) viewport.style.height = 'auto';
+
+          try {
+            await html2pdf()
+              .set({
+                margin: 0,
+                filename,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: {
+                  scale: 2,
+                  useCORS: true,
+                  scrollX: 0,
+                  scrollY: 0,
+                  windowWidth: 794
+                },
+                jsPDF: {
+                  unit: 'mm',
+                  format: 'a4',
+                  orientation: 'portrait'
+                },
+                pagebreak: { mode: ['avoid-all'] }
+              })
+              .from(element)
+              .save();
+            showToast(`Berhasil mengunduh "${filename}" (Ukuran A4, 1 Halaman).`, 'success');
+          } finally {
+            if (stage) stage.style.transform = prevTransform;
+            if (viewport) viewport.style.height = prevViewportHeight;
+            updateA4PreviewScale();
+          }
         } else {
           window.print();
         }
