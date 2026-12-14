@@ -448,16 +448,16 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Memindahkan \"Tuton_Semester-3\" ke Sampah",
+    "action": "Membuka Status Tuton & Surat Semester 3",
     "device": "HP Android",
-    "updatedAt": 1797256581148
+    "updatedAt": 1797257139859
   },
   "latestNavigation": {
     "currentPathIds": [
       "root"
     ],
-    "activeTab": "database",
+    "activeTab": "certificate",
     "selectedCertSemester": 3
   },
-  "updatedAt": 1797256581148
+  "updatedAt": 1797257139859
 }
