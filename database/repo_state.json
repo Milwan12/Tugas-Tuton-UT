@@ -590,21 +590,23 @@
     }
   ],
   "activeCurriculum": {
-    "label": "Tuton_Semester-2",
-    "semesterNumber": 2,
+    "label": "Tuton_Semester-1",
+    "semesterNumber": 1,
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Membuka folder \"Database Utama\"",
+    "action": "Membuka direktori \"Tugas_Tuton\"",
     "device": "Laptop Windows",
-    "updatedAt": 1797254950273
+    "updatedAt": 1797254953865
   },
   "latestNavigation": {
     "currentPathIds": [
-      "root"
+      "root",
+      "folder-1797254060054-e1hob",
+      "folder-1797254060054-75kkl"
     ],
     "activeTab": "database",
-    "selectedCertSemester": 2
+    "selectedCertSemester": 1
   },
-  "updatedAt": 1797254950273
+  "updatedAt": 1797254953865
 }
