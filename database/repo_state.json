@@ -531,17 +531,18 @@
     "semesterNum": 1
   },
   "lastActivity": {
-    "action": "Membuka direktori \"Format_UT-S1\"",
-    "device": "HP Android",
-    "updatedAt": 1797254173800
+    "action": "Membuka direktori \"Tugas_Tuton\"",
+    "device": "Laptop Windows",
+    "updatedAt": 1797254193862
   },
   "latestNavigation": {
     "currentPathIds": [
       "root",
-      "folder-1797254060054-e1hob"
+      "folder-1797254060054-e1hob",
+      "folder-1797254060054-75kkl"
     ],
     "activeTab": "database",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797254173800
+  "updatedAt": 1797254193862
 }
