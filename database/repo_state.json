@@ -269,17 +269,16 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Membuka direktori \"Format_UT-S1\"",
+    "action": "Membuka folder \"Database Utama\"",
     "device": "Laptop Windows",
-    "updatedAt": 1797279466952
+    "updatedAt": 1797279469783
   },
   "latestNavigation": {
     "currentPathIds": [
-      "root",
-      "folder-1797279371101-8p9k2"
+      "root"
     ],
     "activeTab": "database",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797279466952
+  "updatedAt": 1797279469783
 }
