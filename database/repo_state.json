@@ -270,16 +270,16 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Mengosongkan seluruh folder Sampah",
+    "action": "Membuka Penjelajah Database Tugas",
     "device": "Laptop Windows",
-    "updatedAt": 1797254984321
+    "updatedAt": 1797255035054
   },
   "latestNavigation": {
     "currentPathIds": [
       "root"
     ],
-    "activeTab": "trash",
+    "activeTab": "database",
     "selectedCertSemester": 2
   },
-  "updatedAt": 1797254984321
+  "updatedAt": 1797255035054
 }
