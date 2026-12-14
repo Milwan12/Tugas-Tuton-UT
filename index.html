@@ -144,15 +144,15 @@
           </p>
         </div>
 
-        <!-- Kartu Informasi Arsip -->
+        <!-- Kartu Informasi Arsip & Keamanan Auto-Lock -->
         <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 mb-6 flex items-start gap-3.5">
           <div class="w-10 h-10 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center shrink-0 mt-0.5">
             <i data-lucide="folder-lock" class="w-5 h-5"></i>
           </div>
           <div class="text-xs sm:text-sm text-slate-600 space-y-1">
-            <p class="font-semibold text-slate-800">Akses Publik Terproteksi</p>
+            <p class="font-semibold text-slate-800">Akses Publik Terproteksi (Auto-Lock)</p>
             <p class="leading-relaxed">
-              Arsip tugas Tutorial Online (Tuton) terstruktur berdasarkan kurikulum resmi dan kode mata kuliah. Masukkan sandi akses untuk membuka direktori file.
+              Demi keamanan sesi, database otomatis terkunci dan sambungan GitHub terputus setiap kali Anda keluar dari website atau menutup aplikasi browser.
             </p>
           </div>
         </div>
@@ -231,7 +231,7 @@
         <div id="transition-progress-bar" class="h-full bg-gradient-to-r from-gold-400 via-emerald-400 to-gold-500 rounded-full"></div>
       </div>
 
-      <!-- Notifikasi Utama Sesuai Permintaan -->
+      <!-- Notifikasi Utama -->
       <div class="pt-2">
         <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-navy-950/70 border border-gold-500/40 shadow-inner">
           <i data-lucide="cpu" class="w-4 h-4 text-gold-400 shrink-0"></i>
@@ -259,7 +259,7 @@
           </div>
           <div
             id="navbar-secret-logout-trigger"
-            title="Database Akademik Mahasiswa"
+            title="Klik 3x untuk mengunci database & memutuskan GitHub"
             class="min-w-0 select-none cursor-pointer group"
           >
             <h2 class="text-sm sm:text-base font-bold tracking-tight truncate text-white group-hover:text-gold-400 transition-colors">
@@ -271,9 +271,9 @@
           </div>
         </div>
 
-        <!-- Aksi Navbar Kanan: Tombol Integrasi GitHub, Kurikulum Aktif & Reset -->
-        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-          <!-- Tombol Integrasi GitHub Repository (Tampil Jelas di Navbar) -->
+        <!-- Aksi Navbar Kanan: Tombol Integrasi GitHub, Kurikulum Aktif, Reset & Keluar -->
+        <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <!-- Tombol Integrasi GitHub Repository -->
           <button
             type="button"
             id="github-sync-badge"
@@ -286,7 +286,7 @@
           </button>
 
           <!-- Indikator Kurikulum / Semester Otomatis -->
-          <div id="navbar-curriculum-pill" class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-gold-500/30 text-xs">
+          <div id="navbar-curriculum-pill" class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-gold-500/30 text-xs">
             <i data-lucide="graduation-cap" class="w-4 h-4 text-gold-400"></i>
             <span class="text-slate-300">Kurikulum:</span>
             <span id="navbar-curriculum-text" class="font-mono font-semibold text-gold-400">Tuton_Semester-1</span>
@@ -299,7 +299,17 @@
             class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-navy-800 hover:bg-navy-700 text-slate-200 border border-white/10 transition-colors cursor-pointer"
           >
             <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-            <span class="hidden sm:inline">Reset</span>
+            <span class="hidden md:inline">Reset</span>
+          </button>
+
+          <button
+            type="button"
+            id="btn-manual-logout"
+            title="Keluar, kunci database & putuskan sambungan GitHub"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-rose-600/90 hover:bg-rose-600 text-white border border-rose-400/30 transition-colors cursor-pointer"
+          >
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Keluar</span>
           </button>
         </div>
       </div>
@@ -310,7 +320,7 @@
           <button
             type="button"
             data-tab="database"
-            class="nav-tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-navy-900 shadow-xs transition-all shrink-0 cursor-pointer"
+            class="nav-tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-navy-900 shadow-sm transition-all shrink-0 cursor-pointer"
           >
             <i data-lucide="hard-drive" class="w-4 h-4 text-navy-800"></i>
             <span>Penjelajah Database</span>
@@ -359,7 +369,7 @@
               </span>
             </div>
             <p class="text-xs text-slate-300 mt-1 leading-relaxed">
-              Hubungkan <strong>Repository GitHub</strong> Anda sekali saja agar setiap file PDF/Word yang diunggah, folder semester baru, penghapusan, maupun aktivitas terakhir langsung tersimpan ke GitHub dan otomatis tersinkron saat dibuka dari HP atau laptop lain.
+              Hubungkan <strong>Repository GitHub</strong> Anda untuk menyinkronkan file tugas dan struktur folder. Demi keamanan, sambungan GitHub otomatis terputus saat Anda keluar dari website atau menutup aplikasi browser.
             </p>
           </div>
         </div>
@@ -374,7 +384,7 @@
       </div>
 
       <!-- Bar Status Aktivitas Terakhir Real-Time Lintas Perangkat -->
-      <div id="live-activity-bar" class="bg-white px-4 py-2.5 rounded-2xl border border-slate-200/90 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+      <div id="live-activity-bar" class="bg-white px-4 py-2.5 rounded-2xl border border-slate-200/90 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
         <div class="flex items-center gap-2 min-w-0">
           <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-navy-800/10 text-navy-800 shrink-0">
             <i data-lucide="activity" class="w-3 h-3"></i>
@@ -400,7 +410,7 @@
 
       <!-- Ringkasan Statistik & Metadata Koleksi + Kurikulum Otomatis -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-3.5">
+        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm flex items-center gap-3.5">
           <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
             <i data-lucide="folder" class="w-5 h-5"></i>
           </div>
@@ -410,7 +420,7 @@
           </div>
         </div>
 
-        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-3.5">
+        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm flex items-center gap-3.5">
           <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
             <i data-lucide="file-text" class="w-5 h-5"></i>
           </div>
@@ -420,7 +430,7 @@
           </div>
         </div>
 
-        <div class="bg-white p-4 rounded-2xl border border-gold-500/40 shadow-xs flex items-center gap-3.5 relative overflow-hidden">
+        <div class="bg-white p-4 rounded-2xl border border-gold-500/40 shadow-sm flex items-center gap-3.5 relative overflow-hidden">
           <div class="w-11 h-11 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center shrink-0">
             <i data-lucide="book-open-check" class="w-5 h-5"></i>
           </div>
@@ -431,7 +441,7 @@
           </div>
         </div>
 
-        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-3.5">
+        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm flex items-center gap-3.5">
           <div class="w-11 h-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
             <i data-lucide="database" class="w-5 h-5"></i>
           </div>
@@ -443,7 +453,7 @@
       </div>
 
       <!-- Toolbar: Breadcrumb, Pencarian, Upload File/Folder, Template Semester & Tampilan -->
-      <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
+      <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <!-- Navigasi Breadcrumb -->
           <nav aria-label="Breadcrumb" class="flex items-center flex-wrap gap-1.5 text-sm bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200/70 min-h-[42px]">
@@ -476,7 +486,7 @@
                 type="button"
                 id="view-grid-btn"
                 title="Tampilan Grid"
-                class="p-1.5 rounded-lg bg-white text-navy-900 shadow-xs transition-all cursor-pointer"
+                class="p-1.5 rounded-lg bg-white text-navy-900 shadow-sm transition-all cursor-pointer"
               >
                 <i data-lucide="layout-grid" class="w-4 h-4"></i>
               </button>
@@ -513,7 +523,7 @@
             <!-- Upload Folder Utuh dari Perangkat -->
             <label
               for="folder-upload-input"
-              class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-navy-800 hover:bg-navy-700 text-white shadow-xs transition-colors cursor-pointer"
+              class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-navy-800 hover:bg-navy-700 text-white shadow-sm transition-colors cursor-pointer"
             >
               <i data-lucide="folder-up" class="w-4 h-4 text-gold-400"></i>
               <span>Upload Folder</span>
@@ -523,7 +533,7 @@
             <!-- Upload File ke Folder Aktif -->
             <label
               for="file-upload-input"
-              class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-navy-900 hover:bg-navy-800 text-white shadow-xs transition-colors cursor-pointer"
+              class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-navy-900 hover:bg-navy-800 text-white shadow-sm transition-colors cursor-pointer"
             >
               <i data-lucide="upload" class="w-4 h-4 text-gold-400"></i>
               <span>Upload File</span>
@@ -559,7 +569,7 @@
     <!-- =================================================================== -->
     <div id="view-tab-certificate" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
       <!-- Panel Pilihan Semester 1 - 8 -->
-      <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
+      <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
             <h2 class="text-base sm:text-lg font-bold text-navy-900 flex items-center gap-2">
@@ -586,7 +596,7 @@
     <!-- KONTEN TAB 3: SAMPAH (RECYCLE BIN & PEMULIHAN FILE/FOLDER)          -->
     <!-- =================================================================== -->
     <div id="view-tab-trash" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
-      <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div class="flex items-start gap-3.5">
           <div class="w-11 h-11 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
             <i data-lucide="trash-2" class="w-5 h-5"></i>
@@ -602,7 +612,7 @@
         <button
           type="button"
           id="btn-empty-trash"
-          class="hidden inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white shadow-xs transition-colors shrink-0 cursor-pointer"
+          class="hidden inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition-colors shrink-0 cursor-pointer"
         >
           <i data-lucide="flame" class="w-4 h-4"></i>
           <span>Kosongkan Sampah Permanen</span>
@@ -625,7 +635,7 @@
   <!-- ===================================================================== -->
   <!-- MODAL INTEGRASI GITHUB REPOSITORY & SINKRONISASI LINTAS PERANGKAT      -->
   <!-- ===================================================================== -->
-  <div id="github-config-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="github-config-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[92vh]">
       <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
         <h3 class="text-sm sm:text-base font-bold flex items-center gap-2.5">
@@ -643,7 +653,7 @@
           <div class="space-y-1">
             <p class="font-bold text-slate-900 text-sm" id="github-modal-status-title">Belum Terhubung ke GitHub Repository</p>
             <p class="text-slate-600 leading-relaxed" id="github-modal-status-desc">
-              Hubungkan repository GitHub Anda di bawah ini agar seluruh file tugas, folder baru, penghapusan, dan aktivitas terakhir tersimpan otomatis ke GitHub.
+              Hubungkan repository GitHub Anda di bawah ini. Sambungan bersifat sementara per sesi dan otomatis terputus saat Anda keluar dari website atau browser.
             </p>
           </div>
           <span id="github-modal-badge" class="px-2.5 py-1 rounded-lg font-mono font-bold text-[11px] bg-amber-600 text-white shrink-0">
@@ -674,6 +684,7 @@
               <input
                 type="text"
                 id="gh-owner-input"
+                autocomplete="off"
                 placeholder="contoh: milwankurniawan"
                 class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl font-mono text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-navy-800 focus:bg-white"
                 required
@@ -687,6 +698,7 @@
               <input
                 type="text"
                 id="gh-repo-input"
+                autocomplete="off"
                 placeholder="contoh: database-tugas-ut"
                 class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl font-mono text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-navy-800 focus:bg-white"
                 required
@@ -702,6 +714,7 @@
               <input
                 type="text"
                 id="gh-branch-input"
+                autocomplete="off"
                 value="main"
                 placeholder="main"
                 class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl font-mono text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-navy-800 focus:bg-white"
@@ -716,6 +729,7 @@
                 <input
                   type="password"
                   id="gh-token-input"
+                  autocomplete="off"
                   placeholder="ghp_xxxxxxxxxxxxxxxxxxxx"
                   class="w-full pl-3 pr-10 py-2.5 bg-slate-50 border border-slate-300 rounded-xl font-mono text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-navy-800 focus:bg-white"
                   required
@@ -736,7 +750,7 @@
             <button
               type="submit"
               id="btn-save-github-config"
-              class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl font-bold bg-navy-900 hover:bg-navy-800 text-white shadow-xs cursor-pointer"
+              class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl font-bold bg-navy-900 hover:bg-navy-800 text-white shadow-sm cursor-pointer"
             >
               <i data-lucide="github" class="w-4 h-4 text-gold-400"></i>
               <span>Hubungkan &amp; Sinkronkan GitHub</span>
@@ -755,28 +769,28 @@
 
         <!-- Alat Akses Lintas Perangkat (Link Auto-Connect HP & Unduh index.html) -->
         <div id="github-share-tools" class="hidden pt-4 border-t border-slate-200 space-y-3">
-          <p class="font-bold text-slate-800">Akses Otomatis dari HP &amp; Upload ke GitHub Pages:</p>
+          <p class="font-bold text-slate-800">Akses Cepat Sesi Ini &amp; Upload ke GitHub Pages:</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <button
               type="button"
               id="btn-copy-github-autoconnect"
-              class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs cursor-pointer"
+              class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm cursor-pointer"
             >
               <i data-lucide="link" class="w-4 h-4"></i>
-              <span>Salin Link Auto-Connect HP</span>
+              <span>Salin Link Sesi Cepat</span>
             </button>
 
             <button
               type="button"
               id="btn-download-github-html"
-              class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl font-bold bg-slate-800 hover:bg-slate-700 text-white shadow-xs cursor-pointer"
+              class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl font-bold bg-slate-800 hover:bg-slate-700 text-white shadow-sm cursor-pointer"
             >
               <i data-lucide="download" class="w-4 h-4 text-gold-400"></i>
               <span>Download index.html (Upload GitHub)</span>
             </button>
           </div>
           <p class="text-[11px] text-slate-500 leading-relaxed">
-            *<strong>Salin Link Auto-Connect HP</strong> menyertakan kredensial Anda secara lokal di tautan URL untuk dibuka langsung di HP. Sementara file <strong>index.html</strong> yang diunduh aman di-upload ke GitHub tanpa membocorkan token rahasia Anda.
+            *Demi keamanan, setiap kali halaman ditutup atau browser ditutup, sesi login dan koneksi GitHub akan terputus otomatis. File <strong>index.html</strong> yang diunduh aman di-upload ke GitHub tanpa menyertakan token rahasia Anda.
           </p>
         </div>
       </div>
@@ -797,7 +811,7 @@
   <!-- ===================================================================== -->
   <!-- MODAL PRATINJAU & UNDUH DOKUMEN                                       -->
   <!-- ===================================================================== -->
-  <div id="file-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="file-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90vh]">
       <div class="px-5 py-4 bg-navy-900 text-white flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
@@ -828,7 +842,7 @@
           <button
             type="button"
             id="modal-download-btn"
-            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-navy-900 hover:bg-navy-800 text-white shadow-xs transition-colors cursor-pointer"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-navy-900 hover:bg-navy-800 text-white shadow-sm transition-colors cursor-pointer"
           >
             <i data-lucide="download" class="w-4 h-4 text-gold-400"></i>
             <span>Unduh Berkas</span>
@@ -842,7 +856,7 @@
   <!-- ===================================================================== -->
   <!-- MODAL BUAT / UBAH NAMA FOLDER                                         -->
   <!-- ===================================================================== -->
-  <div id="folder-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="folder-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
       <div class="px-5 py-4 bg-navy-900 text-white flex items-center justify-between">
         <h3 id="folder-modal-title" class="text-sm font-bold flex items-center gap-2">
@@ -885,7 +899,7 @@
   <!-- ===================================================================== -->
   <!-- MODAL GENERATOR TEMPLATE SEMESTER 1-8 (SESUAI LKAM 20252)             -->
   <!-- ===================================================================== -->
-  <div id="template-sem-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="template-sem-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
       <div class="px-5 py-4 bg-navy-900 text-white flex items-center justify-between">
         <h3 class="text-sm font-bold flex items-center gap-2">
@@ -909,7 +923,7 @@
   <!-- ===================================================================== -->
   <!-- MODAL KONFIRMASI HAPUS (PINDAH KE SAMPAH / HAPUS PERMANEN)            -->
   <!-- ===================================================================== -->
-  <div id="delete-confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="delete-confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
       <div class="px-5 py-4 bg-rose-600 text-white flex items-center justify-between">
         <h3 id="delete-modal-title" class="text-sm font-bold flex items-center gap-2">
@@ -928,7 +942,7 @@
           <button type="button" id="cancel-delete-btn" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">
             Batal
           </button>
-          <button type="button" id="confirm-delete-btn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white shadow-xs cursor-pointer">
+          <button type="button" id="confirm-delete-btn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white shadow-sm cursor-pointer">
             Ya, Lanjutkan
           </button>
         </div>
@@ -944,16 +958,16 @@
 
 
   <!-- ===================================================================== -->
-  <!-- JAVASCRIPT LOGIC: GITHUB API REAL-TIME SYNC, KURIKULUM LKAM & SURAT   -->
+  <!-- JAVASCRIPT LOGIC: AUTO-LOCK SESSION, GITHUB SYNC, LKAM & SURAT        -->
   <!-- ===================================================================== -->
   <script>
     // =========================================================================
     // 1. KONFIGURASI IDENTITAS MAHASISWA, NIM & KURIKULUM LKAM 20252 (SEM 1-8)
     // =========================================================================
     const VALID_NIM = '059888616';
-    const PERSISTENT_AUTH_KEY = 'milwan_ut_persistent_auth_v1';
+    const LEGACY_PERSISTENT_AUTH_KEY = 'milwan_ut_persistent_auth_v1';
     const STORAGE_KEY_CURRICULUM = 'milwan_ut_curriculum_v1';
-    const STORAGE_KEY_GITHUB_CFG = 'milwan_ut_github_config_v1';
+    const LEGACY_STORAGE_KEY_GITHUB_CFG = 'milwan_ut_github_config_v1';
     const MAX_GITHUB_FILE_BYTES = 20 * 1024 * 1024;
     const DEVICE_FINGERPRINT = detectDeviceLabel();
 
@@ -1163,40 +1177,27 @@
     }
 
     // =========================================================================
-    // 3. STATE APLIKASI & KONFIGURASI GITHUB REPOSITORY REAL-TIME
+    // 3. STATE SESI VOLATILE (AUTO-LOCK & AUTO-DISCONNECT GITHUB SAAT KELUAR)
     // =========================================================================
-    function parseIncomingGitHubHash() {
+    function purgeStoredCredentials() {
+      try {
+        localStorage.removeItem(LEGACY_PERSISTENT_AUTH_KEY);
+        localStorage.removeItem(LEGACY_STORAGE_KEY_GITHUB_CFG);
+        sessionStorage.removeItem(LEGACY_PERSISTENT_AUTH_KEY);
+        sessionStorage.removeItem(LEGACY_STORAGE_KEY_GITHUB_CFG);
+      } catch (e) {}
+    }
+
+    purgeStoredCredentials();
+
+    function parseIncomingGitHubHashOnce() {
       try {
         const hash = window.location.hash || '';
         if (hash.startsWith('#gh=')) {
           const encoded = hash.slice(4);
-          const decoded = decodeURIComponent(escape(atob(encoded)));
+          const decoded = base64ToUtf8(encoded);
           const parsed = JSON.parse(decoded);
-          if (parsed && parsed.owner && parsed.repo && parsed.token) {
-            const cfg = {
-              owner: parsed.owner.trim(),
-              repo: parsed.repo.trim(),
-              branch: (parsed.branch || 'main').trim(),
-              token: parsed.token.trim()
-            };
-            localStorage.setItem(STORAGE_KEY_GITHUB_CFG, JSON.stringify(cfg));
-            history.replaceState(null, '', window.location.pathname + window.location.search);
-            return cfg;
-          }
-        }
-      } catch (e) {
-        console.warn('Gagal membaca konfigurasi GitHub dari URL:', e);
-      }
-      return null;
-    }
-
-    function loadGitHubConfig() {
-      const fromHash = parseIncomingGitHubHash();
-      if (fromHash) return fromHash;
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY_GITHUB_CFG);
-        if (saved) {
-          const parsed = JSON.parse(saved);
+          history.replaceState(null, '', window.location.pathname + window.location.search);
           if (parsed && parsed.owner && parsed.repo && parsed.token) {
             return {
               owner: parsed.owner.trim(),
@@ -1206,15 +1207,24 @@
             };
           }
         }
-      } catch (e) {}
+      } catch (e) {
+        console.warn('Gagal membaca parameter GitHub dari URL:', e);
+      }
       return null;
     }
 
-    let githubConfig = loadGitHubConfig();
+    let isAuthenticated = false;
+    let isInternalFilePickerOpen = false;
+    let currentPreviewBlobUrl = null;
+
+    let githubConfig = parseIncomingGitHubHashOnce();
     let githubConnected = false;
     let lastKnownRemoteUpdatedAt = 0;
     let githubPollTimer = null;
     let isSyncingGitHub = false;
+    let hasPendingSync = false;
+    let pendingSyncDesc = null;
+    let pendingSyncFollowNav = true;
 
     const memoryBlobCache = new Map();
     const broadcastChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('milwan_ut_github_sync') : null;
@@ -1422,13 +1432,15 @@
       } catch (e) {}
     }
 
-    // Helper Konversi Base64 Aman untuk UTF-8 & Binary File
+    // Helper Konversi Base64 Modern (Aman untuk UTF-8 & Binary File)
     function utf8ToBase64(str) {
-      return btoa(unescape(encodeURIComponent(str)));
+      const bytes = new TextEncoder().encode(str);
+      return arrayBufferToBase64(bytes.buffer);
     }
 
     function base64ToUtf8(b64) {
-      return decodeURIComponent(escape(atob(b64.replace(/\s/g, ''))));
+      const bytes = base64ToUint8Array(b64);
+      return new TextDecoder('utf-8').decode(bytes);
     }
 
     function arrayBufferToBase64(buffer) {
@@ -1442,8 +1454,10 @@
     }
 
     function base64ToUint8Array(b64) {
-      const clean = b64.replace(/\s/g, '');
-      const binary = atob(clean);
+      const normalized = b64.replace(/[\r\n\s]/g, '').replace(/-/g, '+').replace(/_/g, '/');
+      const padLen = (4 - (normalized.length % 4)) % 4;
+      const padded = normalized + '='.repeat(padLen);
+      const binary = atob(padded);
       const bytes = new Uint8Array(binary.length);
       for (let i = 0; i < binary.length; i++) {
         bytes[i] = binary.charCodeAt(i);
@@ -1462,7 +1476,7 @@
     // GitHub REST API Request Helper
     async function githubApiRequest(endpoint, options = {}) {
       if (!githubConfig || !githubConfig.owner || !githubConfig.repo || !githubConfig.token) {
-        throw new Error('Konfigurasi GitHub belum lengkap.');
+        throw new Error('Konfigurasi GitHub belum terhubung.');
       }
       const url = `https://api.github.com/repos/${encodeURIComponent(githubConfig.owner)}/${encodeURIComponent(githubConfig.repo)}${endpoint}`;
       const res = await fetch(url, {
@@ -1577,7 +1591,6 @@
           if (meta && meta.content) {
             bytes = base64ToUint8Array(meta.content);
           } else if (meta && meta.sha) {
-            // Untuk file > 1MB, GitHub API mengembalikan blob via Git Blobs endpoint
             const blobRes = await githubApiRequest(`/git/blobs/${meta.sha}`);
             if (blobRes.ok) {
               const blobJson = await blobRes.json();
@@ -1594,6 +1607,7 @@
               png: 'image/png',
               jpg: 'image/jpeg',
               jpeg: 'image/jpeg',
+              webp: 'image/webp',
               docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
               doc: 'application/msword'
             };
@@ -1639,18 +1653,24 @@
         localStorage.setItem(STORAGE_KEY_CURRICULUM, JSON.stringify(activeCurriculum));
       } catch (e) {}
 
-      if (broadcastChannel) {
+      if (broadcastChannel && isAuthenticated) {
         broadcastChannel.postMessage({
           type: 'STATE_UPDATED',
           dbTree,
           trashItems,
           activeCurriculum,
-          lastActivityState,
-          latestNavigation: followNav ? { currentPathIds, activeTab, selectedCertSemester } : null
+          lastActivityState
         });
       }
 
-      if (!githubConnected || !githubConfig || isSyncingGitHub) return;
+      if (!githubConnected || !githubConfig || !isAuthenticated) return;
+
+      if (isSyncingGitHub) {
+        hasPendingSync = true;
+        pendingSyncDesc = activityDescription;
+        pendingSyncFollowNav = followNav;
+        return;
+      }
 
       isSyncingGitHub = true;
       try {
@@ -1682,17 +1702,27 @@
           `Sync DB [${DEVICE_FINGERPRINT}]: ${lastActivityState.action}`
         );
         lastKnownRemoteUpdatedAt = now;
-        updateGitHubSyncUI('connected', 'GitHub Tersinkron');
+        if (githubConnected) {
+          updateGitHubSyncUI('connected', 'GitHub Tersinkron');
+        }
       } catch (err) {
         console.error('Gagal menyimpan state ke GitHub:', err);
-        updateGitHubSyncUI('error', 'Gagal Sync GitHub');
-        showToast(`Gagal menyimpan ke GitHub: ${err.message}`, 'error');
+        if (githubConnected) {
+          updateGitHubSyncUI('error', 'Gagal Sync GitHub');
+          showToast(`Gagal menyimpan ke GitHub: ${err.message}`, 'error');
+        }
       } finally {
         isSyncingGitHub = false;
+        if (hasPendingSync && githubConnected && isAuthenticated) {
+          hasPendingSync = false;
+          const nextDesc = pendingSyncDesc;
+          const nextNav = pendingSyncFollowNav;
+          await syncFullStateToGitHub(nextDesc, nextNav);
+        }
       }
     }
 
-    function applyRemotePayload(data) {
+    function applyRemotePayload(data, applyNav = false) {
       if (!data) return;
       if (data.dbTree) dbTree = data.dbTree;
       if (Array.isArray(data.trashItems)) trashItems = data.trashItems;
@@ -1701,7 +1731,7 @@
         lastActivityState = data.lastActivity;
         renderLastActivityBar();
       }
-      if (data.latestNavigation) {
+      if (applyNav && data.latestNavigation) {
         if (Array.isArray(data.latestNavigation.currentPathIds) && data.latestNavigation.currentPathIds.length > 0) {
           currentPathIds = [...data.latestNavigation.currentPathIds];
         }
@@ -1717,18 +1747,17 @@
       saveLocalMeta('trashItems', trashItems);
       renderCurriculumUI();
 
-      if (!pageDatabase.classList.contains('hidden')) {
+      if (isAuthenticated && !pageDatabase.classList.contains('hidden')) {
         switchMainTab(activeTab, false);
       }
     }
 
-    async function pullLatestFromGitHub(silent = true) {
+    async function pullLatestFromGitHub(silent = true, isInitialPull = false) {
       if (!githubConnected || !githubConfig || isSyncingGitHub) return false;
       try {
         if (!silent) updateGitHubSyncUI('syncing', 'Memeriksa Pembaruan...');
         const meta = await getGitHubFileMeta('database/repo_state.json');
         if (!meta) {
-          // Repository baru kosong -> unggah state awal ke GitHub
           await syncFullStateToGitHub('Inisialisasi Database Utama di GitHub Repository', true);
           return true;
         }
@@ -1749,17 +1778,21 @@
           const remoteTime = remoteData.updatedAt || 0;
           if (remoteTime > lastKnownRemoteUpdatedAt) {
             lastKnownRemoteUpdatedAt = remoteTime;
-            applyRemotePayload(remoteData);
+            applyRemotePayload(remoteData, isInitialPull);
             if (!silent) {
               showToast('Data terbaru berhasil ditarik dari GitHub Repository.', 'success');
             }
           }
         }
-        updateGitHubSyncUI('connected', 'GitHub Tersinkron');
+        if (githubConnected) {
+          updateGitHubSyncUI('connected', 'GitHub Tersinkron');
+        }
         return true;
       } catch (err) {
         console.warn('Gagal memeriksa pembaruan GitHub:', err);
-        updateGitHubSyncUI('error', 'Koneksi Terputus');
+        if (githubConnected) {
+          updateGitHubSyncUI('error', 'Koneksi Terputus');
+        }
         return false;
       }
     }
@@ -1767,8 +1800,8 @@
     function startGitHubAutoPolling() {
       if (githubPollTimer) clearInterval(githubPollTimer);
       githubPollTimer = setInterval(() => {
-        if (githubConnected && !document.hidden) {
-          pullLatestFromGitHub(true);
+        if (githubConnected && isAuthenticated && !document.hidden) {
+          pullLatestFromGitHub(true, false);
         }
       }, 8000);
     }
@@ -1779,7 +1812,6 @@
       if (localTree) dbTree = localTree;
       if (Array.isArray(localTrash)) trashItems = localTrash;
 
-      githubConfig = loadGitHubConfig();
       if (!githubConfig) {
         githubConnected = false;
         updateGitHubSyncUI('disconnected', 'Hubungkan GitHub');
@@ -1789,15 +1821,15 @@
 
       try {
         updateGitHubSyncUI('syncing', 'Menghubungkan GitHub...');
-        // Uji akses repository via GitHub API
         const repoRes = await githubApiRequest('');
         if (!repoRes.ok) {
           const errJson = await repoRes.json().catch(() => ({}));
           throw new Error(errJson.message || `Repository tidak ditemukan atau token ditolak (${repoRes.status})`);
         }
         githubConnected = true;
+        lastKnownRemoteUpdatedAt = 0;
         updateGitHubSyncUI('connected', 'GitHub Tersinkron');
-        await pullLatestFromGitHub(true);
+        await pullLatestFromGitHub(true, true);
         startGitHubAutoPolling();
         if (showFeedback) {
           showToast(`Terhubung ke GitHub: ${githubConfig.owner}/${githubConfig.repo}`, 'success');
@@ -1815,14 +1847,14 @@
 
     if (broadcastChannel) {
       broadcastChannel.onmessage = (event) => {
-        if (event.data && event.data.type === 'STATE_UPDATED') {
-          applyRemotePayload(event.data);
+        if (isAuthenticated && event.data && event.data.type === 'STATE_UPDATED') {
+          applyRemotePayload(event.data, false);
         }
       };
     }
 
     // =========================================================================
-    // 5. LOGIKA LOGIN, AUTO-LOGIN PERSISTEN & KUNCI 3X KLIK NAVBAR
+    // 5. LOGIKA LOGIN, AUTO-LOCK & AUTO-DISCONNECT GITHUB SAAT KELUAR BROWSER
     // =========================================================================
     const pageHome = document.getElementById('page-home');
     const loginTransitionOverlay = document.getElementById('login-transition-overlay');
@@ -1841,17 +1873,63 @@
       lucide.createIcons();
     });
 
-    function enterDashboardDirectly() {
-      localStorage.setItem(PERSISTENT_AUTH_KEY, VALID_NIM);
-      pageHome.classList.add('hidden');
+    function disconnectGitHubSession() {
+      githubConfig = null;
+      githubConnected = false;
+      lastKnownRemoteUpdatedAt = 0;
+      hasPendingSync = false;
+      if (githubPollTimer) {
+        clearInterval(githubPollTimer);
+        githubPollTimer = null;
+      }
+      purgeStoredCredentials();
+
+      const ownerEl = document.getElementById('gh-owner-input');
+      const repoEl = document.getElementById('gh-repo-input');
+      const branchEl = document.getElementById('gh-branch-input');
+      const tokenEl = document.getElementById('gh-token-input');
+      if (ownerEl) ownerEl.value = '';
+      if (repoEl) repoEl.value = '';
+      if (branchEl) branchEl.value = 'main';
+      if (tokenEl) {
+        tokenEl.value = '';
+        tokenEl.type = 'password';
+      }
+
+      updateGitHubSyncUI('disconnected', 'Hubungkan GitHub');
+    }
+
+    function lockDatabaseAndDisconnectGitHub(notify = false) {
+      isAuthenticated = false;
+      disconnectGitHubSession();
+
+      if (currentPreviewBlobUrl) {
+        URL.revokeObjectURL(currentPreviewBlobUrl);
+        currentPreviewBlobUrl = null;
+      }
+
+      ['file-modal', 'folder-modal', 'template-sem-modal', 'delete-confirm-modal', 'github-config-modal'].forEach(modalId => {
+        const el = document.getElementById(modalId);
+        if (el) el.classList.add('hidden');
+      });
+
+      passwordInput.value = '';
+      passwordInput.type = 'password';
+      eyeIcon.setAttribute('data-lucide', 'eye');
+      loginError.classList.add('hidden');
+
+      pageDatabase.classList.add('hidden');
       loginTransitionOverlay.classList.add('hidden');
-      pageDatabase.classList.remove('hidden');
-      switchMainTab(activeTab || 'database', false);
-      renderLastActivityBar();
+      pageHome.classList.remove('hidden');
+      lucide.createIcons();
+
+      if (notify) {
+        showToast('Sesi dikunci & sambungan GitHub diputuskan. Masukkan sandi kembali untuk masuk.', 'info');
+      }
     }
 
     function unlockWithTransitionNotification() {
-      localStorage.setItem(PERSISTENT_AUTH_KEY, VALID_NIM);
+      isAuthenticated = true;
       pageHome.classList.add('hidden');
       loginTransitionOverlay.classList.remove('hidden');
 
@@ -1860,27 +1938,24 @@
       transitionProgressBar.classList.add('animate-progress-sweep');
       lucide.createIcons();
 
-      setTimeout(() => {
+      setTimeout(async () => {
+        if (!isAuthenticated) return;
         loginTransitionOverlay.classList.add('hidden');
         pageDatabase.classList.remove('hidden');
+
+        if (githubConfig && !githubConnected) {
+          await initGitHubConnection(false);
+        }
+
         switchMainTab(activeTab || 'database', false);
         renderLastActivityBar();
+
         if (githubConnected) {
           showToast(`Selamat datang! Terhubung dengan GitHub (${githubConfig.owner}/${githubConfig.repo}).`, 'success');
         } else {
-          showToast('Berhasil masuk. Klik "Hubungkan GitHub" untuk menyimpan otomatis ke GitHub Repository Anda.', 'info');
+          showToast('Berhasil masuk. Klik "Hubungkan GitHub" untuk menyambungkan repository GitHub Anda.', 'info');
         }
       }, 2000);
-    }
-
-    function lockDatabaseAndLogout() {
-      localStorage.removeItem(PERSISTENT_AUTH_KEY);
-      passwordInput.value = '';
-      loginError.classList.add('hidden');
-      pageDatabase.classList.add('hidden');
-      loginTransitionOverlay.classList.add('hidden');
-      pageHome.classList.remove('hidden');
-      showToast('Database dikunci. Silakan masukkan sandi akses untuk masuk kembali.', 'info');
     }
 
     loginForm.addEventListener('submit', (e) => {
@@ -1896,7 +1971,12 @@
       }
     });
 
-    // Klik 3x berturut-turut pada nama di navbar -> Kunci & kembali ke tampilan awal
+    // Tombol Keluar eksplisit di Navbar
+    document.getElementById('btn-manual-logout').addEventListener('click', () => {
+      lockDatabaseAndDisconnectGitHub(true);
+    });
+
+    // Klik 3x berturut-turut pada nama di navbar -> Kunci & Putuskan GitHub
     const navbarSecretTrigger = document.getElementById('navbar-secret-logout-trigger');
     let navbarClickCount = 0;
     let navbarClickTimer = null;
@@ -1907,13 +1987,45 @@
 
       if (navbarClickCount >= 3) {
         navbarClickCount = 0;
-        lockDatabaseAndLogout();
+        lockDatabaseAndDisconnectGitHub(true);
         return;
       }
 
       navbarClickTimer = setTimeout(() => {
         navbarClickCount = 0;
       }, 900);
+    });
+
+    // Deteksi otomatis saat keluar dari website, menutup tab, atau keluar dari aplikasi browser
+    window.addEventListener('pagehide', () => {
+      lockDatabaseAndDisconnectGitHub(false);
+    });
+
+    window.addEventListener('beforeunload', () => {
+      lockDatabaseAndDisconnectGitHub(false);
+    });
+
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) {
+        lockDatabaseAndDisconnectGitHub(false);
+      }
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && isAuthenticated) {
+        const isGitHubModalOpen = !document.getElementById('github-config-modal').classList.contains('hidden');
+        if (!isInternalFilePickerOpen && !isGitHubModalOpen) {
+          lockDatabaseAndDisconnectGitHub(false);
+        }
+      }
+    });
+
+    window.addEventListener('focus', () => {
+      if (isInternalFilePickerOpen) {
+        setTimeout(() => {
+          isInternalFilePickerOpen = false;
+        }, 500);
+      }
     });
 
     // =========================================================================
@@ -2073,7 +2185,7 @@
       document.querySelectorAll('.nav-tab-btn').forEach(btn => {
         const isCurrent = btn.getAttribute('data-tab') === tabName;
         if (isCurrent) {
-          btn.className = 'nav-tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-navy-900 shadow-xs transition-all shrink-0 cursor-pointer';
+          btn.className = 'nav-tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-navy-900 shadow-sm transition-all shrink-0 cursor-pointer';
         } else {
           btn.className = 'nav-tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition-all shrink-0 cursor-pointer';
         }
@@ -2131,7 +2243,7 @@
         btn.type = 'button';
         btn.textContent = node.name;
         btn.className = isLast
-          ? 'font-bold text-navy-900 px-2 py-0.5 rounded-lg bg-white shadow-2xs border border-slate-200/80 cursor-default'
+          ? 'font-bold text-navy-900 px-2 py-0.5 rounded-lg bg-white shadow-sm border border-slate-200/80 cursor-default'
           : 'text-slate-600 hover:text-navy-900 hover:bg-slate-200/60 px-2 py-0.5 rounded-lg transition-colors cursor-pointer';
 
         if (!isLast) {
@@ -2231,7 +2343,7 @@
         `;
       } else {
         container.innerHTML = `
-          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden animate-fade-up">
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden animate-fade-up">
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse">
                 <thead>
@@ -2280,7 +2392,7 @@
           <div
             data-item-id="${item.id}"
             data-item-type="folder"
-            class="explorer-item group bg-white hover:bg-amber-50/40 p-4 rounded-2xl border border-slate-200/90 hover:border-amber-300 shadow-2xs hover:shadow-md transition-all cursor-pointer flex flex-col justify-between gap-3"
+            class="explorer-item group bg-white hover:bg-amber-50/40 p-4 rounded-2xl border border-slate-200/90 hover:border-amber-300 shadow-sm hover:shadow-md transition-all cursor-pointer flex flex-col justify-between gap-3"
           >
             <div class="flex items-start justify-between gap-2">
               <div class="w-11 h-11 rounded-xl bg-amber-100/80 text-amber-600 group-hover:bg-amber-500 group-hover:text-white flex items-center justify-center transition-colors shrink-0">
@@ -2335,7 +2447,7 @@
           <div
             data-item-id="${item.id}"
             data-item-type="file"
-            class="explorer-item group bg-white hover:bg-blue-50/30 p-4 rounded-2xl border border-slate-200/90 hover:border-blue-300 shadow-2xs hover:shadow-md transition-all cursor-pointer flex flex-col justify-between gap-3"
+            class="explorer-item group bg-white hover:bg-blue-50/30 p-4 rounded-2xl border border-slate-200/90 hover:border-blue-300 shadow-sm hover:shadow-md transition-all cursor-pointer flex flex-col justify-between gap-3"
           >
             <div class="flex items-start justify-between gap-2">
               <div class="w-11 h-11 rounded-xl ${meta.bg} ${meta.text} flex items-center justify-center shrink-0">
@@ -2682,7 +2794,7 @@
 
       emptyBtn.classList.remove('hidden');
       container.innerHTML = `
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden animate-fade-up">
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden animate-fade-up">
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
               <thead>
@@ -2728,7 +2840,7 @@
                           <button
                             type="button"
                             data-restore-trash="${entry.trashId}"
-                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-2xs transition-colors cursor-pointer"
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-colors cursor-pointer"
                           >
                             <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
                             <span>Pulihkan</span>
@@ -2826,7 +2938,7 @@
             data-select-cert-sem="${sem}"
             class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
               isSelected
-                ? 'bg-navy-900 text-white border-navy-900 shadow-xs'
+                ? 'bg-navy-900 text-white border-navy-900 shadow-sm'
                 : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'
             }"
           >
@@ -2914,7 +3026,7 @@
               <button
                 type="button"
                 id="btn-quick-prepare-sem"
-                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-navy-900 hover:bg-navy-800 text-white shadow-xs transition-colors cursor-pointer"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-navy-900 hover:bg-navy-800 text-white shadow-sm transition-colors cursor-pointer"
               >
                 <i data-lucide="folder-plus" class="w-4 h-4 text-gold-400"></i>
                 <span>Siapkan / Buka Folder Semester ${status.semester} di Database</span>
@@ -2956,7 +3068,7 @@
               <button
                 type="button"
                 id="btn-print-certificate"
-                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 shadow-2xs transition-colors cursor-pointer"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 shadow-sm transition-colors cursor-pointer"
               >
                 <i data-lucide="printer" class="w-4 h-4"></i>
                 <span>Cetak</span>
@@ -3240,6 +3352,11 @@
 
     async function openFilePreviewModal(fileNode) {
       activeFileNode = fileNode;
+      if (currentPreviewBlobUrl) {
+        URL.revokeObjectURL(currentPreviewBlobUrl);
+        currentPreviewBlobUrl = null;
+      }
+
       modalFileName.textContent = fileNode.name;
       const syncSourceLabel = fileNode.githubPath ? ' • Tersimpan di GitHub' : '';
       modalFileMeta.textContent = `${fileNode.course ? fileNode.course + ' • ' : ''}Ukuran: ${formatBytes(fileNode.size)}${syncSourceLabel}`;
@@ -3257,11 +3374,11 @@
       const ext = (fileNode.ext || '').toLowerCase();
 
       if (realBlob) {
-        const blobUrl = URL.createObjectURL(realBlob);
+        currentPreviewBlobUrl = URL.createObjectURL(realBlob);
         if (ext === 'pdf') {
-          modalPreviewBody.innerHTML = `<iframe src="${blobUrl}" class="w-full h-[420px] rounded-xl border border-slate-200 bg-white"></iframe>`;
+          modalPreviewBody.innerHTML = `<iframe src="${currentPreviewBlobUrl}" class="w-full h-[420px] rounded-xl border border-slate-200 bg-white"></iframe>`;
         } else if (['png', 'jpg', 'jpeg', 'webp'].includes(ext)) {
-          modalPreviewBody.innerHTML = `<img src="${blobUrl}" alt="${escapeHtml(fileNode.name)}" class="max-h-[400px] rounded-xl shadow-md object-contain" />`;
+          modalPreviewBody.innerHTML = `<img src="${currentPreviewBlobUrl}" alt="${escapeHtml(fileNode.name)}" class="max-h-[400px] rounded-xl shadow-md object-contain" />`;
         } else {
           modalPreviewBody.innerHTML = `
             <div class="text-center space-y-3 p-6">
@@ -3276,7 +3393,7 @@
       } else {
         const meta = getFileVisualMeta(ext);
         modalPreviewBody.innerHTML = `
-          <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 max-w-lg w-full text-center space-y-4 shadow-xs">
+          <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 max-w-lg w-full text-center space-y-4 shadow-sm">
             <div class="w-16 h-16 rounded-2xl ${meta.bg} ${meta.text} flex items-center justify-center mx-auto">
               <i data-lucide="${meta.icon}" class="w-8 h-8"></i>
             </div>
@@ -3305,11 +3422,20 @@
     }
 
     document.getElementById('close-modal-btn').addEventListener('click', () => {
+      if (currentPreviewBlobUrl) {
+        URL.revokeObjectURL(currentPreviewBlobUrl);
+        currentPreviewBlobUrl = null;
+      }
       fileModal.classList.add('hidden');
       activeFileNode = null;
     });
 
+    replaceFileInput.addEventListener('click', () => {
+      isInternalFilePickerOpen = true;
+    });
+
     replaceFileInput.addEventListener('change', async (e) => {
+      isInternalFilePickerOpen = false;
       const file = e.target.files[0];
       if (!file || !activeFileNode) return;
       await saveFileBlob(activeFileNode.id, file, activeFileNode);
@@ -3423,8 +3549,13 @@
       folderModal.classList.add('hidden');
     });
 
+    folderUploadInput.addEventListener('click', () => {
+      isInternalFilePickerOpen = true;
+    });
+
     // Upload Folder Utuh beserta seluruh sub-folder dan berkasnya
     folderUploadInput.addEventListener('change', async (e) => {
+      isInternalFilePickerOpen = false;
       const files = Array.from(e.target.files || []);
       if (files.length === 0) return;
 
@@ -3495,8 +3626,13 @@
       folderUploadInput.value = '';
     });
 
+    fileUploadInput.addEventListener('click', () => {
+      isInternalFilePickerOpen = true;
+    });
+
     // Upload File Satuan / Banyak File
     fileUploadInput.addEventListener('change', async (e) => {
+      isInternalFilePickerOpen = false;
       const files = Array.from(e.target.files || []);
       if (files.length === 0) return;
 
@@ -3562,14 +3698,14 @@
 
     viewGridBtn.addEventListener('click', () => {
       viewMode = 'grid';
-      viewGridBtn.className = 'p-1.5 rounded-lg bg-white text-navy-900 shadow-xs transition-all cursor-pointer';
+      viewGridBtn.className = 'p-1.5 rounded-lg bg-white text-navy-900 shadow-sm transition-all cursor-pointer';
       viewListBtn.className = 'p-1.5 rounded-lg text-slate-500 hover:text-slate-800 transition-all cursor-pointer';
       renderDatabaseView();
     });
 
     viewListBtn.addEventListener('click', () => {
       viewMode = 'list';
-      viewListBtn.className = 'p-1.5 rounded-lg bg-white text-navy-900 shadow-xs transition-all cursor-pointer';
+      viewListBtn.className = 'p-1.5 rounded-lg bg-white text-navy-900 shadow-sm transition-all cursor-pointer';
       viewGridBtn.className = 'p-1.5 rounded-lg text-slate-500 hover:text-slate-800 transition-all cursor-pointer';
       renderDatabaseView();
     });
@@ -3634,7 +3770,7 @@
     }
 
     // =========================================================================
-    // 15. MODAL PENGATURAN GITHUB REPOSITORY & AUTO-CONNECT HP
+    // 15. MODAL PENGATURAN GITHUB REPOSITORY & SALIN / UNDUH BERSIH
     // =========================================================================
     const githubConfigModal = document.getElementById('github-config-modal');
     const ghOwnerInput = document.getElementById('gh-owner-input');
@@ -3662,12 +3798,17 @@
         ghRepoInput.value = githubConfig.repo || '';
         ghBranchInput.value = githubConfig.branch || 'main';
         ghTokenInput.value = githubConfig.token || '';
+      } else {
+        ghOwnerInput.value = '';
+        ghRepoInput.value = '';
+        ghBranchInput.value = 'main';
+        ghTokenInput.value = '';
       }
 
       if (githubConnected && githubConfig) {
         statusBox.className = 'p-4 rounded-xl border bg-emerald-50 border-emerald-200 flex items-start justify-between gap-3';
         statusTitle.textContent = `Terhubung ke GitHub: ${githubConfig.owner}/${githubConfig.repo}`;
-        statusDesc.textContent = `Branch "${githubConfig.branch}" aktif. Setiap upload file/folder, pembuatan folder, maupun navigasi otomatis tersimpan ke database/repo_state.json di repository GitHub Anda.`;
+        statusDesc.textContent = `Branch "${githubConfig.branch}" aktif untuk sesi ini. Sambungan akan otomatis terputus saat Anda keluar dari website atau aplikasi browser.`;
         statusBadge.textContent = 'ONLINE • SYNC';
         statusBadge.className = 'px-2.5 py-1 rounded-lg font-mono font-bold text-[11px] bg-emerald-600 text-white shrink-0';
         clearBtn.classList.remove('hidden');
@@ -3675,7 +3816,7 @@
       } else {
         statusBox.className = 'p-4 rounded-xl border bg-amber-50 border-amber-200 flex items-start justify-between gap-3';
         statusTitle.textContent = 'Belum Terhubung ke GitHub Repository';
-        statusDesc.textContent = 'Masukkan Username GitHub, Nama Repository, dan Personal Access Token (izin repo) di bawah ini untuk mengaktifkan penyimpanan langsung ke GitHub.';
+        statusDesc.textContent = 'Masukkan Username GitHub, Nama Repository, dan Personal Access Token (izin repo) di bawah ini untuk menyambungkan sesi aktif ke GitHub.';
         statusBadge.textContent = 'OFFLINE';
         statusBadge.className = 'px-2.5 py-1 rounded-lg font-mono font-bold text-[11px] bg-amber-600 text-white shrink-0';
         clearBtn.classList.toggle('hidden', !githubConfig);
@@ -3696,7 +3837,7 @@
         openGitHubConfigModal();
         return;
       }
-      await pullLatestFromGitHub(false);
+      await pullLatestFromGitHub(false, false);
       await syncFullStateToGitHub('Sinkronisasi manual dengan GitHub Repository', true);
     });
 
@@ -3712,60 +3853,104 @@
         return;
       }
 
-      const newCfg = { owner, repo, branch, token };
-      localStorage.setItem(STORAGE_KEY_GITHUB_CFG, JSON.stringify(newCfg));
+      githubConfig = { owner, repo, branch, token };
       const ok = await initGitHubConnection(true);
       if (ok) {
         await syncFullStateToGitHub(`Menghubungkan perangkat ${DEVICE_FINGERPRINT} ke GitHub`, true);
         openGitHubConfigModal();
+      } else {
+        githubConfig = null;
       }
     });
 
     document.getElementById('btn-clear-github-config').addEventListener('click', () => {
-      localStorage.removeItem(STORAGE_KEY_GITHUB_CFG);
-      githubConfig = null;
-      githubConnected = false;
-      if (githubPollTimer) clearInterval(githubPollTimer);
-      updateGitHubSyncUI('disconnected', 'Hubungkan GitHub');
+      disconnectGitHubSession();
       openGitHubConfigModal();
       showToast('Koneksi GitHub Repository diputuskan.', 'info');
     });
 
-    document.getElementById('btn-copy-github-autoconnect').addEventListener('click', () => {
+    document.getElementById('btn-copy-github-autoconnect').addEventListener('click', async () => {
       if (!githubConfig) return;
       const encoded = utf8ToBase64(JSON.stringify(githubConfig));
       const baseUrl = window.location.origin + window.location.pathname;
       const fullUrl = `${baseUrl}#gh=${encoded}`;
 
-      const tempInput = document.createElement('input');
-      tempInput.value = fullUrl;
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      document.execCommand('copy');
-      tempInput.remove();
-
-      showToast('Link Auto-Connect GitHub berhasil disalin! Buka link ini di HP Anda agar langsung terhubung otomatis.', 'success');
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(fullUrl);
+        } else {
+          const tempInput = document.createElement('input');
+          tempInput.value = fullUrl;
+          githubConfigModal.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          tempInput.remove();
+        }
+        showToast('Link sesi cepat berhasil disalin ke clipboard.', 'success');
+      } catch (err) {
+        showToast('Gagal menyalin link secara otomatis.', 'error');
+      }
     });
 
-    document.getElementById('btn-download-github-html').addEventListener('click', () => {
-      const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    document.getElementById('btn-download-github-html').addEventListener('click', async () => {
+      try {
+        if (window.location.protocol.startsWith('http')) {
+          const resp = await fetch(window.location.href, { cache: 'no-store' });
+          if (resp.ok) {
+            const cleanSource = await resp.text();
+            const blob = new Blob([cleanSource], { type: 'text/html;charset=utf-8' });
+            triggerDownload(blob, 'index.html');
+            showToast('File index.html bersih berhasil diunduh! Siap di-upload ke GitHub.', 'success');
+            return;
+          }
+        }
+      } catch (e) {}
+
+      // Fallback bersih dari clone DOM jika dibuka secara lokal (file://)
+      const clonedDoc = document.documentElement.cloneNode(true);
+      const cloneHome = clonedDoc.querySelector('#page-home');
+      const cloneDb = clonedDoc.querySelector('#page-database');
+      const cloneOverlay = clonedDoc.querySelector('#login-transition-overlay');
+      const cloneGhModal = clonedDoc.querySelector('#github-config-modal');
+      const cloneToast = clonedDoc.querySelector('#toast-container');
+
+      if (cloneHome) cloneHome.classList.remove('hidden');
+      if (cloneDb) cloneDb.classList.add('hidden');
+      if (cloneOverlay) cloneOverlay.classList.add('hidden');
+      if (cloneGhModal) cloneGhModal.classList.add('hidden');
+      if (cloneToast) cloneToast.innerHTML = '';
+
+      clonedDoc.querySelectorAll('input').forEach(inp => {
+        if (inp.id === 'gh-branch-input') {
+          inp.setAttribute('value', 'main');
+        } else {
+          inp.removeAttribute('value');
+        }
+      });
+
+      const fullHtml = '<!DOCTYPE html>\n' + clonedDoc.outerHTML;
       const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
       triggerDownload(blob, 'index.html');
-      showToast('File index.html berhasil diunduh! Upload file ini ke repository GitHub Anda.', 'success');
+      showToast('File index.html bersih berhasil diunduh! Siap di-upload ke GitHub.', 'success');
     });
 
     // =========================================================================
-    // 16. INISIALISASI SAAT HALAMAN DIMUAT
+    // 16. INISIALISASI SAAT HALAMAN DIMUAT (SELALU MULAI DALAM KONDISI TERKUNCI)
     // =========================================================================
     async function bootstrapApp() {
-      lucide.createIcons();
-      await initGitHubConnection(false);
+      purgeStoredCredentials();
+      isAuthenticated = false;
+      githubConnected = false;
+
+      const localTree = await loadLocalMeta('dbTree');
+      const localTrash = await loadLocalMeta('trashItems');
+      if (localTree) dbTree = localTree;
+      if (Array.isArray(localTrash)) trashItems = localTrash;
+
+      updateGitHubSyncUI('disconnected', 'Hubungkan GitHub');
       renderCurriculumUI();
       renderLastActivityBar();
-
-      if (localStorage.getItem(PERSISTENT_AUTH_KEY) === VALID_NIM) {
-        enterDashboardDirectly();
-      }
+      lucide.createIcons();
     }
 
     if (document.readyState === 'loading') {
