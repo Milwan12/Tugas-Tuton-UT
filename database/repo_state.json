@@ -260,6 +260,50 @@
             ]
           }
         ]
+      },
+      {
+        "id": "tuton-sem-2-1797256425901",
+        "name": "Tuton_Semester-2",
+        "type": "folder",
+        "children": [
+          {
+            "id": "tugas-tuton-sem-2-1797256425901",
+            "name": "Tugas_Tuton",
+            "type": "folder",
+            "children": [
+              {
+                "id": "mk-fsih4104-1797256425901-ce7",
+                "name": "Hukum Perdata_FSIH4104",
+                "type": "folder",
+                "children": []
+              },
+              {
+                "id": "mk-fsih4105-1797256425902-nug",
+                "name": "Hukum Pidana_FSIH4105",
+                "type": "folder",
+                "children": []
+              },
+              {
+                "id": "mk-fsih4106-1797256425902-kf5",
+                "name": "Hukum Tata Negara_FSIH4106",
+                "type": "folder",
+                "children": []
+              },
+              {
+                "id": "mk-fsih4107-1797256425902-9jf",
+                "name": "Hukum Administrasi Negara_FSIH4107",
+                "type": "folder",
+                "children": []
+              },
+              {
+                "id": "mk-mkdi4203-1797256425902-957",
+                "name": "Kewirausahaan di Era Digital_MKDI4203",
+                "type": "folder",
+                "children": []
+              }
+            ]
+          }
+        ]
       }
     ]
   },
@@ -270,17 +314,18 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Menghubungkan perangkat Laptop Windows ke GitHub",
+    "action": "Menyiapkan struktur folder Tuton_Semester-2 (5 MK baru)",
     "device": "Laptop Windows",
-    "updatedAt": 1797256407416
+    "updatedAt": 1797256425902
   },
   "latestNavigation": {
     "currentPathIds": [
       "root",
-      "folder-1797254060054-e1hob"
+      "tuton-sem-2-1797256425901",
+      "tugas-tuton-sem-2-1797256425901"
     ],
     "activeTab": "database",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797256407416
+  "updatedAt": 1797256425902
 }
